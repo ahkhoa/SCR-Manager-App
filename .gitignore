@@ -1,0 +1,13 @@
+# Prevent leaking secrets, environment files, or legacy metadata
+.env
+*.env
+.env.*
+local.properties
+version.json
+*.bak
+*.log
+*.keystore
+*.jks
+*.p12
+.DS_Store
+Thumbs.db

@@ -1,0 +1,57 @@
+name: Publish APK Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Prepare Release Assets & Notes
+        id: meta
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if [[ "$TAG" != v* ]]; then
+            TAG="v1.0.0"
+          fi
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          cp SCR01-Manager-latest.apk "SCR01-Manager-${TAG}.apk"
+
+          NOTES=$(git tag -l --format='%(contents)' "$TAG" | sed '/^$/d')
+          if [ -z "$NOTES" ]; then
+            NOTES="SCR01 Manager ${TAG} — Tải APK bên dưới hoặc cập nhật trực tiếp trong ứng dụng."
+          fi
+          cat <<EOF > release_notes.md
+          ## SCR01 Manager ${TAG}
+
+          ${NOTES}
+
+          ---
+          **Tải APK trực tiếp bên dưới (Assets)** hoặc vào **Tab Tiện ích → Cập nhật** trong ứng dụng SCR01 Manager.
+          EOF
+
+      - name: Create or Update GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ steps.meta.outputs.tag }}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "SCR01-Manager-${TAG}.apk" SCR01-Manager-latest.apk --clobber
+            gh release edit "$TAG" --title "SCR01 Manager ${TAG}" --notes-file release_notes.md
+          else
+            gh release create "$TAG" "SCR01-Manager-${TAG}.apk" SCR01-Manager-latest.apk \
+              --title "SCR01 Manager ${TAG}" \
+              --notes-file release_notes.md \
+              --latest
+          fi
