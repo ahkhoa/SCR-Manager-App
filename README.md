@@ -3,13 +3,14 @@
 > **🇻🇳 Ứng dụng quản trị All-in-One dành riêng cho bộ phát Samsung Galaxy 5G Mobile Wi-Fi (SCR01)**  
 > **🇬🇧 All-in-One Custom Launcher & Management Suite for Samsung Galaxy 5G Mobile Wi-Fi (SCR01)**
 
-[![Latest Release](https://img.shields.io/github/v/release/ahkhoa/SCR-Manager-App?label=Release&color=0ea5e9)](https://github.com/ahkhoa/SCR-Manager-App/releases/latest)
-[![Platform](https://img.shields.io/badge/Device-Samsung%20SCR01%20(Android%2011)-22c55e)](#)
-[![Mode](https://img.shields.io/badge/Mode-Root%20%26%20Non--Root-a855f7)](#)
+[![Online Installer](https://img.shields.io/badge/🌐%20Web%20Installer-Cài%20qua%20cáp%20USB-38bdf8?style=for-the-badge)](https://ahkhoa.github.io/SCR-Manager-App/)
+[![Latest Release](https://img.shields.io/github/v/release/ahkhoa/SCR-Manager-App?label=Release&color=22c55e&style=for-the-badge)](https://github.com/ahkhoa/SCR-Manager-App/releases/latest)
+[![Device](https://img.shields.io/badge/Device-Samsung%20SCR01%20(Android%2011)-818cf8?style=for-the-badge)](#)
 
-- **📥 Tải file APK mới nhất / Download Latest APK:** **[GitHub Releases](https://github.com/ahkhoa/SCR-Manager-App/releases/latest)** (`SCR01-Manager-latest.apk`)
-- **⚡ All-in-One:** Đóng gói sẵn toàn bộ script tự động ngay bên trong APK — chỉ cần cài đặt và sử dụng, không cần chép file thủ công từ máy tính.
-- **🌐 Song ngữ / Bilingual:** Chuyển đổi trực tiếp giữa **Tiếng Việt** và **English** trong ứng dụng.
+- **🌐 Cài đặt Online 1 chạm (khuyên dùng / recommended):** **[https://ahkhoa.github.io/SCR-Manager-App/](https://ahkhoa.github.io/SCR-Manager-App/)** *(chỉ cần bật USB Debugging, cắm cáp và bấm cài ngay trên Chrome/Edge/Brave — không cần cài ADB)*
+- **📥 Tải file APK trực tiếp / Direct APK:** **[GitHub Releases](https://github.com/ahkhoa/SCR-Manager-App/releases/latest)** (`SCR01-Manager-latest.apk`)
+- **⚡ All-in-One:** Đóng gói sẵn toàn bộ **6 script lõi**, cầu nối tự chạy khi khởi động, **module nền `SCR01-SMS-Receive v0.1.2` (MIT)** và bản vá IMS cho **4 nhà mạng Việt Nam** ngay bên trong APK.
+- **🌐 Song ngữ / Bilingual:** Chuyển đổi trực tiếp giữa **Tiếng Việt** và **English** trong ứng dụng và ngay trên trang cài Online.
 
 ---
 
@@ -19,57 +20,60 @@
 | :---: | :---: | :---: |
 | <img src="docs/screenshots/01_dashboard.png" alt="Dashboard" width="230" /> | <img src="docs/screenshots/02_tweaks_top.png" alt="Tweaks Theme & AdBlock" width="230" /> | <img src="docs/screenshots/03_tweaks_network.png" alt="Tweaks VPN & Network Tools" width="230" /> |
 
-| Tweaks — Auto 5GHz, APN & USB | Tin nhắn / Messages | Tiện ích / Utilities |
+| Tweaks — TTL, Auto 5GHz & Scripts | Tin nhắn / Messages | Tiện ích / Utilities |
 | :---: | :---: | :---: |
-| <img src="docs/screenshots/04_tweaks_ttl_scripts.png" alt="Tweaks APN & System" width="230" /> | <img src="docs/screenshots/05_sms.png" alt="Messages" width="230" /> | <img src="docs/screenshots/06_tools.png" alt="Tools & Utilities" width="230" /> |
+| <img src="docs/screenshots/04_tweaks_ttl_scripts.png" alt="Tweaks TTL & System" width="230" /> | <img src="docs/screenshots/05_sms.png" alt="Messages" width="230" /> | <img src="docs/screenshots/06_tools.png" alt="Tools & Utilities" width="230" /> |
 
 ---
 
-## 🇻🇳 PHẦN 1: TIẾNG VIỆT — HƯỚNG DẪN CÀI ĐẶT & SỬ DỤNG
+## 🇻🇳 PHẦN 1: TIẾNG VIỆT — HƯỚNG DẪN CHI TIẾT
 
-### 1. Tính năng nổi bật trên 4 Tab
+### 1. Tổng hợp All-in-One: Cái gì đã có sẵn & cái gì cần cài ngoài?
 
-#### 🏠 Tab 1 — Tổng quan (Dashboard & Launcher)
-* **Biểu đồ tốc độ 60 giây & 2 Vòng Data:** Theo dõi trực tiếp tốc độ Tải xuống / Tải lên theo thời gian thực và dung lượng Data (khớp 100% với giao diện gốc, tự lưu bền vững qua các lần khởi động lại; chạm vào vòng Data để chỉnh hạn mức `GB / Unlimited` và chu kỳ **Tháng / Tuần / 3 ngày / Ngày**).
-* **Thông tin Sóng 5G/4G & Pin:** Hiển thị nhà mạng, sóng thực tế (`5G SA / 5G NSA / 4G+ / 4G LTE`), % pin, nhiệt độ (`°C`), điện áp (`mV`), ngày **Âm lịch + Uptime**, và bật/tắt nhanh **Ngắt sạc bảo vệ pin** khi cắm nguồn 24/7.
-* **Wi-Fi Hotspot & Mã QR trực tiếp:** Bật/tắt phát Wi-Fi, đổi nhanh `2.4 GHz ⇄ 5 GHz`, mã **QR Wi-Fi tự động cập nhật** khi đổi tên/mật khẩu (chạm để phóng to), xem thiết bị đang kết nối & khóa máy lạ.
-* **Kiểm soát thiết bị Wi-Fi *(ngay dưới thanh Độ sáng)*:** Giới hạn tốc độ Download/Upload từng thiết bị (`1 / 3 / 5 / 10 / 20 Mbps`), hẹn giờ tự ngắt Wi-Fi (`30p / 1h / 2h` có đếm ngược trực tiếp), chế độ **Chỉ cho máy quen (Whitelist)** và cảnh báo máy lạ qua Telegram.
-* **Khóa nút Home về SCR01 Manager & Phím tắt tùy chỉnh:** Chuyển đổi Launcher mặc định (`SCR01` ⇄ `MHSHome`), 5 phím tắt ứng dụng tự chọn và giữ nút Home tròn ở giữa luôn quay về thẳng SCR01 Manager an toàn.
+#### ✅ Đã tích hợp sẵn 100% bên trong `SCR01-Manager-latest.apk`
+Chỉ cần cài **1 file APK duy nhất** là có đủ:
+* **6 script hệ thống lõi** (tự bảo vệ chống xóa nhầm, có nút khôi phục mặc định):
+  1. `scr01_system_boot.sh` — Tự sửa lỗi bắt Wi-Fi client (`wpa_supplicant`) + chờ module khởi động + daemon khóa nút Home 0% CPU.
+  2. `scr01_sms_vn.sh` — Tự vá IMS SMS 4 nhà mạng VN + phát hiện lệch SIM tự rollback.
+  3. `set_ttl.sh` — Đổi TTL IPv4/IPv6 (Kernel + `iptables`/`ip6tables mangle`).
+  4. `auto_5ghz.sh` — Tự chuyển phát Wi-Fi 5 GHz sau khi khởi động.
+  5. `adblock_hosts.sh` — Chặn quảng cáo dual-stack IPv4/IPv6.
+  6. `auto_vpn.sh` — Tự khởi động lại VPN / Proxy sau reboot.
+* **Cầu nối `scr01_manager_boot`** — Tự sinh khi có Root để chạy toàn bộ script trong `/data/adb/service.d/` sau mỗi lần kích hoạt Root.
+* **Module `SCR01-SMS-Receive v0.1.2`** *(MIT License © 2026 Aaron / Earrmouth)* — Đã đóng gói sẵn (~40 KB) và tự cài offline vào `/data/adb/modules/scr01_sms_receive/` ngay khi máy có Root, không cần tải rời hay flash thủ công.
+* **Lớp vá IMS SMS cho cả 4 nhà mạng Việt Nam:**
+  * **VinaPhone (`45202`)** — Dùng IMS gốc của máy + đảm bảo bật `volte` & `smsip`.
+  * **Viettel (`45204`)** — Bind-mount `imsupdate.json` (không ghi đè `/prism`).
+  * **MobiFone (`45201`)** — Bind-mount `mnomap_update` + `imsprofile_update` + `imsswitch_update`.
+  * **Vietnamobile (`45205`)** — Bind-mount `imsprofile_update` + `imsswitch_update`.
 
-#### 🔧 Tab 2 — Tweaks & Mạng
-* **6 Giao diện phẳng hiện đại:** Đổi 1 chạm giữa `Tối`, `Sáng`, `❄️ Băng`, `🏮 Đỏ Tết`, `🌿 Lục Bảo`, `Custom`, chọn 7 màu nhấn và chuyển đổi ngôn ngữ **Tiếng Việt ⇄ English**.
-* **Chặn quảng cáo tích hợp:** Không cần cài ứng dụng ngoài, hỗ trợ ép lọc quảng cáo cho toàn bộ thiết bị kết nối Wi-Fi, tùy chỉnh bộ lọc, Blacklist / Whitelist, Private DNS và công tắc **`Tắt IPv6`** (chỉ cấp IPv4 giúp chặn quảng cáo đồng đều trên iPhone/Android & bóp tốc độ chính xác).
-* **Khóa Band & Chế độ mạng:** Mở nhanh Samsung Band Selection, `*#2263#` và chuyển nhanh `Auto / 5G+4G / Chỉ 4G / Chỉ 5G`, `Standard (ST) / Plus Area (+A)`.
-* **VPN, V2Ray / Shadowrocket & Mẫu nhanh:**
-  * **Mẫu nhanh 1 chạm:** Cloudflare `1.1.1.1`, Google DNS, AdGuard DNS, Quad9, Mullvad, ControlD, Mặc định nhà mạng.
-  * **VPN tùy chỉnh:** Nhập link `vless://`, `vmess://`, `trojan://`, `ss://`, `hy2://` hoặc **URL Subscription**, đo Ping (ms), chia sẻ VPN cho toàn bộ máy bắt Wi-Fi, tự kết nối khi khởi động và hỗ trợ **Tailscale** truy cập quản trị từ xa.
-* **7 Công cụ Mạng & Chẩn đoán:** `Proxy & Đổi IP`, `Radar dò sóng 5G/4G`, `Tự cứu mạng & Chống nóng`, `Đo tốc độ mạng`, `Ping Game VN`, `Tính tốc độ tải`, và `Truyền File LAN (AirDrop 5 GHz)`.
-* **Cấu hình hệ thống chuyên sâu:** TTL Changer (`64 / 65 / 128` hoặc tự nhập), Auto 5 GHz, Auto SIM Rollback, Bảo vệ Pin, cài nhanh **APN 6 nhà mạng VN**, USB Tethering & Debugging, ServiceMode, Terminal gõ lệnh, tự động sửa lỗi bắt Wi-Fi sau Root và Quản lý Script khởi động *(7 script lõi đóng gói sẵn, bảo vệ không thể xóa nhầm)*.
+#### 📦 2 ứng dụng ngoài KHÔNG đóng gói vào APK (tải miễn phí từ GitHub)
+| Ứng dụng | Vai trò | Link tải chính thức | Cách cài nhanh |
+| --- | --- | --- | --- |
+| **SCRoot** | **Bắt buộc** nếu muốn dùng Root, AdBlock, SMS VN, TTL, bóp băng thông & script tự động | [hackintoanetwork/SCRoot Releases](https://github.com/hackintoanetwork/SCRoot/releases) | Kéo-thả file `.apk` vào [Trang cài Online](https://ahkhoa.github.io/SCR-Manager-App/) hoặc tải qua Web Quản trị `192.168.1.2` |
+| **Fossify Messages** | **Khuyến nghị** để đọc/nhắn tin SMS giao diện đầy đủ, nhẹ và sạch quảng cáo | [FossifyOrg/Messages Releases](https://github.com/FossifyOrg/Messages/releases) | Kéo-thả file `.apk` vào [Trang cài Online](https://ahkhoa.github.io/SCR-Manager-App/) hoặc bấm nút trong Tab Tin nhắn |
 
-#### 💬 Tab 3 — Tin nhắn & Telegram
-* Mở nhanh **Fossify Messages** 1 chạm, cấu hình tự động chuyển tiếp SMS / mã OTP và cảnh báo **Pin yếu / Quá nhiệt** về **Telegram Bot**, kèm nhật ký 30 tin gần nhất.
-* **🇻🇳 Tự sửa lỗi SMS Việt Nam (4 nhà mạng):** Hỗ trợ đầy đủ **VinaPhone (`45202`)**, **Viettel (`45204`)**, **MobiFone (`45201`)** và **Vietnamobile (`45205`)** — tích hợp sẵn bản vá **IMS SMS (`smsip`)** hoàn toàn không ghi đè `/prism` (tự động kích hoạt theo đúng SIM đang gắn, giữ nguyên bản gốc cho VinaPhone), tự động phát hiện đổi SIM cần Rollback, cài nhanh module nền `SCR01-SMS-Receive` 1 chạm và kiểm tra trạng thái đăng ký IMS trực tiếp *(Ghi nhận đóng góp cộng đồng: DUY NGUYỄN — SCR01-SMS-Vietnam & 27Aaron/SCR01-SMS-Receive)*.
-
-#### 🧰 Tab 4 — Tiện ích & Cập nhật
-* **Hệ thống:** **`⬇ Cập nhật`** trực tiếp trong ứng dụng, **`⇄ Chia sẻ Config`** (mã ngắn hiệu lực 7 ngày, đóng gói kèm script), **`🌐 Web Quản trị`** (`http://192.168.1.2` đồng bộ 2 chiều, quét QR vào thẳng không cần mật khẩu, hỗ trợ cài `.APK / .XAPK` không dây), **`🖼 Khung ảnh`** để bàn, **`📖 HDSD`**, **`☕ Cafe`** và **`⚠ Pháp lý`**.
-* **16 Tiện ích đời sống & Để bàn:** Tra giá vàng, Giá xăng dầu, Kết quả & Dò vé số 3 miền, Tỷ giá ngoại tệ, Lịch Âm – Dương, Thời tiết theo tỉnh/thành, Pomodoro & Bấm giờ, Tạo mã QR nhanh, Ghi chú & Tạo mật khẩu, LED chạy chữ & Quầy QR, Tính tiền điện EVN, Biển số & Đầu số VN, Quay số may mắn, Tính Lãi suất & Chia bill, Tính BMI & Nước uống, Giờ Thế giới.
-* **Chế độ để bàn (xoay ngang):** 8 giao diện toàn màn hình (`Flip Clock`, `Digital`, `Analog`, `Tech HUD`, `Khung ảnh`, `Bảng LED Neon`, `Quầy QR`, `Bể cá Cyber tương tác`).
+*(Ghi chú: **`scr01_overview_bridge`** không cần cho SCR01 Manager. Nếu bạn muốn giữ 2 nút Home/Back căn đều y hệt zin SCR01, hãy để module này ở trạng thái tắt.)*
 
 ---
 
-### 2. Hướng dẫn cài đặt từng bước
+### 2. Ba cách cài đặt SCR01 Manager
 
-#### Bước 1: Tải file APK
-Tải file **`SCR01-Manager-latest.apk`** tại mục **[Releases](https://github.com/ahkhoa/SCR-Manager-App/releases/latest)**.
+#### 🌟 Cách 1 — Cài Online qua cáp USB (nhanh nhất, không cần cài ADB)
+1. **Bật Gỡ lỗi USB (USB Debugging) trên SCR01:**
+   * Trên màn hình `MHSHome` gốc, vào **Menu (☰) → Status**.
+   * Chạm liên tiếp **10 lần vào dòng IMEI** để mở khóa **Developer Options**.
+   * Vào **Developer Options** → bật **USB Debugging**.
+2. Cắm cáp USB truyền dữ liệu từ SCR01 vào máy tính *(hoặc điện thoại Android qua OTG)*.
+3. Mở **[https://ahkhoa.github.io/SCR-Manager-App/](https://ahkhoa.github.io/SCR-Manager-App/)** bằng **Chrome, Edge hoặc Brave**.
+4. Bấm **🔌 Kết nối SCR01** → chọn thiết bị → bấm **Allow / Cho phép** trên màn hình SCR01.
+5. Bấm **⚡ Cài SCR01 Manager + Cấp đủ quyền** → chờ thanh tiến trình đạt 100%.
+6. *(Tùy chọn)* Kéo-thả thêm file **SCRoot `.apk`** và **Fossify Messages `.apk`** vào khung bên cạnh để cài luôn qua cùng cáp USB đó!
 
-#### Bước 2: Bật USB Debugging trên SCR01
-1. Trên màn hình `MHSHome` gốc, vào **Menu (☰) → Status**.
-2. Chạm liên tiếp **10 lần vào dòng IMEI** để mở **Developer Options**.
-3. Vào **Developer Options** → bật **USB Debugging**, cắm cáp vào máy tính và bấm **Allow**.
-
-#### Bước 3: Cài đặt & cấp đủ quyền bằng ADB
+#### 💻 Cách 2 — Cài thủ công bằng ADB
+Tải **`SCR01-Manager-latest.apk`** từ **[Releases](https://github.com/ahkhoa/SCR-Manager-App/releases/latest)** rồi chạy:
 ```bash
-adb install -r SCR01-Manager-latest.apk
+adb install -r -d -g SCR01-Manager-latest.apk
 adb shell pm grant com.scr01.manager android.permission.READ_PHONE_STATE
 adb shell pm grant com.scr01.manager android.permission.ACCESS_FINE_LOCATION
 adb shell pm grant com.scr01.manager android.permission.ACCESS_COARSE_LOCATION
@@ -78,67 +82,127 @@ adb shell pm grant com.scr01.manager android.permission.RECEIVE_SMS
 adb shell pm grant com.scr01.manager android.permission.SEND_SMS
 adb shell appops set com.scr01.manager GET_USAGE_STATS allow
 adb shell appops set com.scr01.manager WRITE_SETTINGS allow
+adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow
+adb shell am start -n com.scr01.manager/.MainActivity
 ```
 
-#### Bước 4: Kích hoạt & sử dụng
-1. Mở **SCR01 Manager**, xác nhận miễn trừ trách nhiệm (chỉ hiện lần đầu) và cấp quyền Root nếu máy đã Root.
-2. Tại **Tab Tổng quan → Launcher mặc định**, bấm **`SCR01`** để đặt làm màn hình chính *(có thể bấm **`MHSHome`** bất cứ lúc nào để quay lại giao diện gốc)*.
-3. **Lưu ý quan trọng:** **KHÔNG** tắt hay gỡ `MHSHome`, vì ứng dụng gốc quản lý dịch vụ nền modem 5G của SCR01.
+#### 📶 Cách 3 — Cập nhật / Cài app phụ trợ không dây qua Web Quản trị
+1. Trên SCR01 Manager, vào **Tab Tiện ích → `🌐 Web Quản trị`** và bật công tắc.
+2. Quét mã QR trên SCR01 bằng điện thoại để vào thẳng không cần mật khẩu, hoặc mở **`http://192.168.1.2`** *(tài khoản mặc định: `admin` / `scr01@2026`, nên đổi mật khẩu sau khi đăng nhập)*.
+3. Vào mục **Cài đặt ứng dụng (`.APK / .XAPK`)** để cài hoặc cập nhật ứng dụng không cần cáp USB.
 
-#### Bước 5: Dùng Web Quản trị trên điện thoại / máy tính
-1. Vào **Tab Tiện ích → `🌐 Web Quản trị`** và bật công tắc.
-2. Quét mã QR trên SCR01 để vào thẳng không cần mật khẩu, hoặc mở trình duyệt gõ **`http://192.168.1.2`** (tài khoản mặc định `admin` / `scr01@2026`, nên đổi mật khẩu sau khi đăng nhập).
+---
 
-### 3. Quy ước màu sắc mức độ an toàn
+### 3. Thiết lập lần đầu sau khi cài
+1. Mở **SCR01 Manager**, xác nhận tuyên bố miễn trừ trách nhiệm (chỉ hiện 1 lần).
+2. Nếu máy đã cài **SCRoot**, mở SCRoot để kích hoạt Root rồi quay lại SCR01 Manager (chạm huy hiệu **Root** ở góc trên nếu muốn kiểm tra lại).
+3. Tại **Tab Tổng quan → Launcher mặc định**, bấm **`SCR01`** để đặt làm màn hình chính *(giữ nút Home tròn luôn quay về SCR01 Manager; vẫn có thể bấm **`MHSHome`** khi cần về giao diện gốc)*.
+4. **CẢNH BÁO:** **KHÔNG** tắt hoặc gỡ `MHSHome`, vì ứng dụng gốc điều khiển dịch vụ nền modem 5G của SCR01.
+
+---
+
+### 4. Tính năng chi tiết trên 4 Tab
+
+* **🏠 Tab 1 — Tổng quan (Dashboard & Launcher):**
+  * Biểu đồ tốc độ mạng realtime 60 giây (`↓ / ↑`), 2 vòng Data (tự chống cộng dồn khi đổi SIM; chạm vòng để chỉnh hạn mức `GB / Unlimited` & chu kỳ Tháng / Tuần / 3 ngày / Ngày).
+  * Thông tin sóng 5G/4G & nhà mạng, Pin / Nhiệt độ / Điện áp, **Ngắt sạc bảo vệ pin**, Âm lịch & Uptime.
+  * Wi-Fi Hotspot (`2.4 GHz ⇄ 5 GHz`), **mã QR Wi-Fi tự cập nhật**, khóa máy lạ.
+  * **Kiểm soát thiết bị Wi-Fi** *(ngay dưới thanh Độ sáng)*: giới hạn tốc độ `1 / 3 / 5 / 10 / 20 Mbps`, hẹn giờ ngắt tự động có đếm ngược, Whitelist và báo máy lạ qua Telegram.
+  * 5 phím tắt nhanh tùy chỉnh & chế độ **Để bàn ngang** (8 kiểu: `Flip Clock`, `Digital`, `Analog`, `Tech HUD`, `Khung ảnh`, `Bảng LED Neon`, `Quầy QR`, `Bể cá Cyber`).
+* **🔧 Tab 2 — Tweaks & Mạng:**
+  * 6 giao diện phẳng (`Tối`, `Sáng`, `❄️ Băng`, `🏮 Đỏ Tết`, `🌿 Lục Bảo`, `Custom`), 7 màu nhấn, đổi nhanh VI/EN.
+  * **Chặn quảng cáo tích hợp:** 600.000+ tên miền dual-stack (IPv4 + IPv6), ép lọc DNS mọi máy Wi-Fi, tự phục hồi file hosts, Blacklist/Whitelist, Private DNS, công tắc **`Tắt IPv6`** (ép IPv4 để chặn QC đồng đều trên iPhone).
+  * **Khóa Band & Chế độ mạng:** Samsung Band Selection, `*#2263#`, chọn nhanh `Auto / 5G+4G / Chỉ 4G / Chỉ 5G`, `ST / +A`.
+  * **VPN, V2Ray / Shadowrocket & Tailscale:** Mẫu nhanh 1 chạm (`1.1.1.1`, `Google`, `AdGuard`, `Quad9`, `Mullvad`, `ControlD`) + nhập node `vless://`, `vmess://`, `trojan://`, `ss://`, `hy2://`, Subscription URL, đo Ping và chia sẻ VPN cho Wi-Fi Hotspot.
+  * **7 công cụ mạng:** Proxy & Đổi IP 5G, Radar dò sóng, Tự cứu mạng & Chống nóng, Đo tốc độ, Ping Game VN, Tính thời gian tải file, Truyền File LAN (Mini AirDrop 5 GHz).
+  * **Hệ thống:** Set TTL (`64 / 65 / 128` hoặc tự nhập), Auto 5 GHz, cài nhanh APN 6 nhà mạng VN, USB Tethering/Debugging, ServiceMode, Terminal, tự sửa Wi-Fi sau Root và Quản lý Script.
+* **💬 Tab 3 — Tin nhắn & SMS Việt Nam:**
+  * **Tự sửa lỗi SMS 4 nhà mạng VN** (VinaPhone, Viettel, MobiFone, Vietnamobile) với màn hình `%` tiến trình riêng trên tab Tin nhắn khi đổi SIM (các tab khác vẫn dùng bình thường).
+  * Nút mở nhanh **Fossify Messages** *(nếu chưa cài sẽ hiện hướng dẫn & link tải GitHub)*.
+  * Tự động chuyển tiếp SMS/OTP và cảnh báo Pin yếu / Quá nhiệt về **Telegram Bot**.
+* **🧰 Tab 4 — Tiện ích & Quản trị:**
+  * **`⬇ Cập nhật`** trong app, **`⇄ Chia sẻ Config`** (mã 7 ngày kèm script), **`🌐 Web Quản trị`** (`http://192.168.1.2`), **`🖼 Khung ảnh`**, **`📖 HDSD`**, **`☕ Cafe`**, **`⚠ Pháp lý`**.
+  * **16 tiện ích đời sống:** Giá vàng, Giá xăng, **Kết quả & Dò vé số 3 miền (30 ngày liên tục + chọn lịch bất kỳ)**, Tỷ giá ngoại tệ, Lịch Âm – Dương, Thời tiết theo vị trí, Pomodoro nổi (tự sáng màn hình khi hết giờ), Tạo QR, Ghi chú & Mật khẩu, LED chạy chữ / Quầy QR, Tiền điện EVN, Biển số & Đầu số VN, Quay số may mắn, Lãi suất & Chia bill, BMI & Nước uống, Giờ thế giới.
+
+---
+
+### 5. Quy ước màu mức độ an toàn
 | Nhãn màu | Ý nghĩa |
 | :---: | --- |
-| 🟢 **`• An toàn`** | Giao diện, hiển thị, pin, Wi-Fi, Chặn QC, VPN mẫu nhanh, Công cụ mạng, Khung ảnh — chỉnh thoải mái. |
-| 🟡 **`• Cẩn thận`** | Khóa Band 4G/5G, TTL, APN nhà mạng, SIM Rollback, cài gói APK/XAPK — kiểm tra kỹ trước khi áp dụng. |
-| 🔴 **`• Nâng cao`** | ServiceMode, Terminal gõ lệnh, Script khởi động — chỉ dùng khi nắm rõ thao tác. |
-
-### 4. Tuyên bố miễn trừ trách nhiệm
-Ứng dụng được phát triển và chia sẻ **miễn phí theo nguyên trạng (AS-IS)**. Tác giả **không có nghĩa vụ hỗ trợ kỹ thuật** và **không chịu trách nhiệm** đối với bất kỳ rủi ro phần cứng, phần mềm, mất dữ liệu hay treo/brick thiết bị nào trong quá trình sử dụng.
+| 🟢 **`• An toàn`** | Giao diện, pin, Wi-Fi, Chặn QC, VPN mẫu nhanh, Công cụ mạng, Khung ảnh — bật/tắt thoải mái. |
+| 🟡 **`• Cẩn thận`** | Khóa Band 4G/5G, TTL, APN, SIM Rollback, cài gói APK/XAPK — kiểm tra kỹ trước khi áp dụng. |
+| 🔴 **`• Nâng cao`** | ServiceMode, Terminal, Script khởi động — chỉ dùng khi nắm rõ thao tác. |
 
 ---
 
-## 🇬🇧 PART 2: ENGLISH — INSTALLATION & USER GUIDE
+### 6. Giải đáp lỗi thường gặp (FAQ / Troubleshooting)
+* **WebUSB báo `Unable to claim interface` trên Windows:** Tiến trình `adb.exe` hoặc Android Studio / scrcpy đang giữ cổng USB. Chạy `adb kill-server` trong Command Prompt / PowerShell rồi bấm **Kết nối SCR01** lại.
+* **Trang cài Online không hiện thiết bị:** Kiểm tra đã bật **USB Debugging** chưa, thử **cáp USB khác** (có dây truyền dữ liệu, không phải cáp chỉ sạc), và mở bằng **Chrome / Edge / Brave**. Nếu driver Samsung cũ vẫn chặn, hãy dùng **Cách 2 (cài thủ công bằng `.bat` / ADB)**.
+* **Mới khởi động lại máy chưa thấy Root OK:** `SCRoot` cần ~15–35 giây sau khi boot để kích hoạt Root. Chờ một chút hoặc mở app `SCRoot` kiểm tra.
+* **Đổi SIM khác nhà mạng bị lỗi gửi/nhận SMS:** Vào **Tab Tin nhắn**, app tự phát hiện lệch SIM và chạy cập nhật cấu hình SMS kèm thanh `%` tiến trình. Nếu máy yêu cầu khởi động lại 1 lần để làm mới bộ đệm IMS, hãy khởi động lại rồi chờ 1–2 phút.
+* **iPhone chặn quảng cáo kém hơn Android:** Bật công tắc **`Tắt IPv6`** trong mục Chặn quảng cáo (Tab Tweaks) để chỉ cấp IPv4 qua bộ phát.
+* **2 nút điều hướng dưới đáy bị lệch sang phải:** Do module `scr01_overview_bridge` của SCRoot đổi layout thành 3 nút rồi ẩn nút đa nhiệm. Để về **2 nút Home/Back căn đều y như zin SCR01**, tạo file `/data/adb/modules/scr01_overview_bridge/disable` và chạy `/data/adb/modules/scr01_overview_bridge/uninstall.sh` (hoặc tắt module đó trong KernelSU-Next rồi reboot).
+* **Không được tắt/gỡ `MHSHome`:** `MHSHome` quản lý dịch vụ nền 5G/Hotspot của SCR01; gỡ nhầm có thể mất Wi-Fi/sóng.
 
-### 1. Key Highlights Across 4 Tabs
+---
 
-* **🏠 Dashboard & Custom Launcher:**
-  * Live **60-second dual-wave speed chart** (Download/Upload) + accurate dual Data Usage rings (custom `GB / Unlimited` caps and Month / Week / 3-Day / Day cycles).
-  * Real-time 5G/4G signal info, battery level/temperature/voltage, 1-tap **Battery Charge Bypass** for 24/7 plug-in use, and Lunar Date + Uptime header.
-  * Hotspot switch (`2.4 GHz ⇄ 5 GHz`), live auto-updating **Wi-Fi QR code**, device lock, and a dedicated **Wi-Fi Client Control** section (per-device bandwidth caps `1–20 Mbps`, auto-disconnect countdown timers, Whitelist mode, Telegram intruder alerts).
-  * Safe default launcher switcher (`SCR01` ⇄ `MHSHome`), Home button redirect back to SCR01 Manager (zero `/system` modifications), and 5 customizable quick app shortcuts.
-* **🔧 Tweaks & Network:**
-  * **6 Modern Flat Themes** (`Dark`, `Light`, `Frost`, `Crimson`, `Emerald`, `Custom`), 7 accent colors, and instant **Vietnamese ⇄ English** switching.
-  * **Built-in AdBlocker:** Systemless ad filtering with Wi-Fi client DNS enforcement, custom filters, Blacklist/Whitelist, Private DNS, and an **IPv4-Only (`Disable IPv6`)** toggle for uniform iPhone/Android filtering.
-  * **VPN, V2Ray / Shadowrocket & Quick Templates:** 1-tap encrypted DNS templates (`1.1.1.1`, `Google`, `AdGuard`, `Quad9`, `Mullvad`, `ControlD`) plus full custom node support (`vless://`, `vmess://`, `trojan://`, `ss://`, `hy2://` & Subscription URLs), live TCP Ping, VPN Hotspot Sharing, Auto-Start on boot, and **Tailscale** remote access.
-  * **7 Built-in Network Tools:** LAN Proxy & 1-Tap 5G IP Rotate, Live Signal Radar, Auto Network Watchdog & Thermal Guard, Speedtest, Ping Monitor, Download Time Calculator, and 5 GHz LAN File Transfer (Mini AirDrop).
-  * **System Tweaks:** Band Lock (`5G / 4G / Auto`), Communication Mode (`ST / +A`), TTL Changer, Auto 5 GHz, Carrier APN presets, USB Tethering/ADB, Shell Terminal, automatic post-root Wi-Fi Client repair, and **6 consolidated All-in-One boot scripts** (protected against accidental deletion).
-* **💬 Messages & Telegram:** Quick **Fossify Messages** launcher, automated SMS/OTP forwarding, Low Battery / Overheat Telegram alerts, plus built-in **Vietnam SMS Auto-Fix (4 carriers)** — native IMS for **VinaPhone (`45202`)**, systemless `smsip` bind-mount patches for **Viettel (`45204`)**, **MobiFone (`45201`)**, and **Vietnamobile (`45205`)**, automatic SIM-swap rollback detection & 1-tap `SCR01-SMS-Receive` module installer (credit: DUY NGUYEN & 27Aaron).
-* **🧰 Utilities & Web Admin:**
-  * Direct in-app **Update**, 7-day **Config & Script Sharing**, independent **Web Dashboard (`http://192.168.1.2`)** with QR auto-login & wireless `.APK / .XAPK` installer, **8 Landscape Desk Modes** (Flip/Digital/Analog/HUD clocks, Photo Frame, Neon LED Marquee, QR Counter, Interactive Cyber Aquarium), plus **16 daily utilities**.
+### 7. Bảng quyền ứng dụng cần thiết
+| Quyền | Mục đích |
+| --- | --- |
+| `READ_PHONE_STATE` | Đọc trạng thái SIM, nhà mạng, sóng 4G/5G |
+| `ACCESS_FINE_LOCATION` / `COARSE_LOCATION` | Thời tiết theo vị trí, thông tin trạm sóng / Wi-Fi |
+| `READ_SMS` / `RECEIVE_SMS` / `SEND_SMS` | Chuyển tiếp SMS/OTP sang Telegram và chẩn đoán SMS |
+| `GET_USAGE_STATS` | Thống kê dung lượng Data chính xác theo chu kỳ |
+| `WRITE_SETTINGS` | Điều chỉnh độ sáng màn hình & chế độ hệ thống |
+| `SYSTEM_ALERT_WINDOW` | Hiện đồng hồ đếm ngược Pomodoro nổi |
 
-### 2. Quick Installation (ADB)
+---
 
-1. Download **`SCR01-Manager-latest.apk`** from **[GitHub Releases](https://github.com/ahkhoa/SCR-Manager-App/releases/latest)**.
-2. Enable **USB Debugging** on SCR01 (`MHSHome → Menu → Status → tap IMEI 10 times → Developer Options → USB Debugging`).
-3. Install and grant permissions:
-```bash
-adb install -r SCR01-Manager-latest.apk
-adb shell pm grant com.scr01.manager android.permission.READ_PHONE_STATE
-adb shell pm grant com.scr01.manager android.permission.ACCESS_FINE_LOCATION
-adb shell pm grant com.scr01.manager android.permission.ACCESS_COARSE_LOCATION
-adb shell pm grant com.scr01.manager android.permission.READ_SMS
-adb shell pm grant com.scr01.manager android.permission.RECEIVE_SMS
-adb shell pm grant com.scr01.manager android.permission.SEND_SMS
-adb shell appops set com.scr01.manager GET_USAGE_STATS allow
-adb shell appops set com.scr01.manager WRITE_SETTINGS allow
-```
-4. Launch **SCR01 Manager**, accept the one-time disclaimer, grant Root access if rooted, and tap **`SCR01`** under *Default Launcher* on the Dashboard.
-   * **Important:** Never disable or uninstall the stock `MHSHome` app, as it manages SCR01's 5G modem background services.
-5. **Web Dashboard:** Go to **Tools → Web Admin**, switch it ON, and either scan the QR code for instant login or visit `http://192.168.1.2` (`admin` / `scr01@2026`).
+## 🇬🇧 PART 2: ENGLISH — DETAILED GUIDE
 
-### 3. Disclaimer
-SCR01 Manager is shared **100% free and AS-IS** with no warranty or support obligation. The author assumes **zero liability** for any hardware/software issues, data loss, or device bricking resulting from using Root or system modification features.
+### 1. All-in-One Checklist: Bundled vs External Companion Apps
+
+#### ✅ Bundled Inside `SCR01-Manager-latest.apk`
+* **6 protected core scripts** (`scr01_system_boot.sh`, `scr01_sms_vn.sh`, `set_ttl.sh`, `auto_5ghz.sh`, `adblock_hosts.sh`, `auto_vpn.sh`).
+* **`scr01_manager_boot` runner** — auto-created when Root is available so `/data/adb/service.d/*.sh` runs after every boot.
+* **`SCR01-SMS-Receive v0.1.2`** *(MIT License © 2026 Aaron / Earrmouth)* — bundled inside APK assets (~40 KB) and auto-extracted to `/data/adb/modules/scr01_sms_receive/` offline when Root is active.
+* **4-carrier Vietnam IMS Auto-Fix** (VinaPhone `45202`, Viettel `45204`, MobiFone `45201`, Vietnamobile `45205`) using systemless bind-mounts (zero `/prism` or `/system` permanent edits).
+
+#### 📦 External Companion Apps (not bundled — official GitHub links)
+| App | Role | Official Download |
+| --- | --- | --- |
+| **SCRoot** | Required for Root, AdBlock, VN SMS fix, TTL, bandwidth control & boot scripts | [hackintoanetwork/SCRoot Releases](https://github.com/hackintoanetwork/SCRoot/releases) |
+| **Fossify Messages** | Recommended clean SMS client for SCR01 | [FossifyOrg/Messages Releases](https://github.com/FossifyOrg/Messages/releases) |
+
+---
+
+### 2. Three Ways to Install
+
+1. **🌐 Online USB Installer (Recommended — Zero ADB setup):**
+   * Enable **USB Debugging** on SCR01: `MHSHome → Menu (☰) → Status → tap IMEI 10 times → Developer Options → USB Debugging`.
+   * Connect SCR01 with a data USB cable to your PC *(or Android phone via OTG)*.
+   * Open **[https://ahkhoa.github.io/SCR-Manager-App/](https://ahkhoa.github.io/SCR-Manager-App/)** in **Chrome, Edge, or Brave**.
+   * Click **Connect SCR01** → tap **Allow** on SCR01 → click **Install SCR01 Manager + Grant Permissions**.
+   * Optionally drop **SCRoot** / **Fossify Messages** `.apk` files into the companion dropzone to install them over the same cable!
+2. **💻 Manual ADB:** Download `SCR01-Manager-latest.apk` from **[Releases](https://github.com/ahkhoa/SCR-Manager-App/releases/latest)** and run the commands shown in Section 2 of the Vietnamese guide (or download `install_scr01_manager.bat` from the Online Installer).
+3. **📶 Wireless Web Admin (`http://192.168.1.2`):** Open **Tools → Web Admin**, turn it ON, scan the QR code for instant access (or sign in with `admin` / `scr01@2026`), and upload `.APK / .XAPK` packages wirelessly.
+
+---
+
+### 3. Quick FAQ
+* **Windows `Unable to claim interface`:** Run `adb kill-server` and close Android Studio / scrcpy, then reconnect.
+* **Never uninstall/disable `MHSHome`:** It powers SCR01's stock 5G modem background services.
+* **Waiting for Root after reboot:** SCRoot takes ~15–35 seconds after boot to activate Root.
+* **Restoring symmetrical stock 2-button nav bar:** Disable `scr01_overview_bridge` (`/data/adb/modules/scr01_overview_bridge/disable` + run its `uninstall.sh`).
+
+---
+
+## 🙏 Credits & Licenses
+* **SCR01-SMS-Receive v0.1.2** — MIT License © 2026 Aaron / Earrmouth.
+* **SCR01-SMS-Vietnam** — DUY NGUYỄN.
+* **SCRoot** — [hackintoanetwork/SCRoot](https://github.com/hackintoanetwork/SCRoot).
+* **Fossify Messages** — [FossifyOrg/Messages](https://github.com/FossifyOrg/Messages).
+* **Tango ADB (WebUSB)** — [yume-chan/ya-webadb](https://github.com/yume-chan/ya-webadb).
+
+## ⚠ Disclaimer / Miễn trừ trách nhiệm
+SCR01 Manager is developed and shared **100% free and AS-IS**. The author has **no obligation to provide technical support** and assumes **zero liability** for any hardware, software, data loss, or device bricking caused by using Root or system modification features.
