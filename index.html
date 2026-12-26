@@ -231,7 +231,7 @@
 
     <div id="browserWarn" class="banner">
       <span>⚠️</span>
-      <span data-i18n-html="browserWarn">Trình duyệt hiện tại chưa hỗ trợ WebUSB. Hãy mở bằng <strong>Chrome, Edge hoặc Brave</strong>. Bạn vẫn có thể tải lệnh thủ công ở mục dự phòng bên dưới.</span>
+      <span data-i18n-html="browserWarn">Trình duyệt hiện tại chưa hỗ trợ WebUSB. Hãy mở <strong>https://ahkhoa.github.io/scr-manager/</strong> trực tiếp bằng <strong>Chrome, Edge hoặc Brave</strong> (không dùng trình duyệt nhúng). Bạn vẫn có thể tải file <code>.bat</code> dự phòng bên dưới.</span>
     </div>
 
     <!-- Single Minimalist Control Card -->
@@ -242,6 +242,11 @@
           <button id="btnConnect" class="btn btn-primary btn-sm" type="button" data-i18n="btnConnect">🔌 Kết nối SCR01</button>
           <button id="btnDisconnect" class="btn btn-sm" type="button" disabled data-i18n="btnDisconnect">Ngắt kết nối</button>
         </div>
+      </div>
+
+      <div id="connHint" class="banner" style="margin-top:12px;margin-bottom:0;">
+        <span id="connHintIcon">ℹ️</span>
+        <span id="connHintText"></span>
       </div>
 
       <!-- Device Info Grid (auto-shown after connect) -->
@@ -336,11 +341,14 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
   </div>
 
   <script type="module">
-    import { Adb, AdbDaemonTransport } from "https://esm.sh/@yume-chan/adb@2.1.0";
-    import { AdbDaemonWebUsbDeviceManager } from "https://esm.sh/@yume-chan/adb-daemon-webusb@2.1.0";
-    import AdbWebCredentialStore from "https://esm.sh/@yume-chan/adb-credential-web@2.1.0";
-    import { PackageManager } from "https://esm.sh/@yume-chan/android-bin@2.1.0";
-    import { ReadableStream as TangoReadableStream } from "https://esm.sh/@yume-chan/stream-extra@2.1.0";
+    import {
+      Adb,
+      AdbDaemonTransport,
+      AdbDaemonWebUsbDeviceManager,
+      AdbWebCredentialStore,
+      PackageManager,
+      TangoReadableStream
+    } from "./vendor/tango-adb.bundle.mjs";
 
     const I18N = {
       vi: {
@@ -348,10 +356,14 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
         badgeFree: "100% Miễn phí",
         heroTitle: "Cài trọn bộ SCR01 chỉ với 1 nút bấm",
         heroDesc: "Bật USB Debugging, cắm cáp vào SCR01 rồi bấm Kết nối. Nếu đã cài sẵn, hệ thống tự động cập nhật bản mới nhất và giữ nguyên toàn bộ cấu hình cũ.",
-        browserWarn: "Trình duyệt hiện tại chưa hỗ trợ WebUSB. Hãy mở bằng <strong>Chrome, Edge hoặc Brave</strong>. Bạn vẫn có thể tải lệnh thủ công ở mục dự phòng bên dưới.",
+        browserWarn: "Trình duyệt hiện tại chưa hỗ trợ WebUSB. Hãy mở <strong>https://ahkhoa.github.io/scr-manager/</strong> trực tiếp bằng <strong>Chrome, Edge hoặc Brave</strong> (không dùng trình duyệt nhúng). Bạn vẫn có thể tải file <code>.bat</code> dự phòng bên dưới.",
         statusOff: "Chưa kết nối thiết bị",
+        statusPick: "Đang mở danh sách USB...",
         statusWait: "Đang chờ bấm Allow trên SCR01...",
         statusOk: "Kết nối thành công",
+        hintNoDevice: "Chưa chọn thiết bị hoặc chưa thấy SCR01. Kiểm tra: (1) đang cắm cáp USB truyền dữ liệu (không phải cáp chỉ sạc), (2) đã bật <strong>USB Debugging</strong> (chạm 10 lần vào dòng IMEI), (3) thử cổng USB khác trên máy tính.",
+        hintDriverBusy: "Cổng USB đang bị chiếm hoặc driver chặn WebUSB. Trên Windows: (1) chạy <code>adb kill-server</code> trong CMD rồi bấm kết nối lại, (2) nếu dùng Samsung USB Driver cũ hãy chuyển giao diện ADB sang WinUSB bằng Zadig — hoặc bấm <strong>⬇ Tải file .bat tự cài</strong> ở mục dự phòng bên dưới (hoạt động 100% với Samsung Driver & <code>adb.exe</code> gốc).",
+        hintWebUsbOff: "Trình duyệt không hỗ trợ WebUSB. Vui lòng mở <strong>https://ahkhoa.github.io/scr-manager/</strong> trực tiếp trong Chrome, Edge hoặc Brave.",
         btnConnect: "🔌 Kết nối SCR01",
         btnDisconnect: "Ngắt kết nối",
         kModel: "Thiết bị",
@@ -380,10 +392,14 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
         badgeFree: "100% Free",
         heroTitle: "Install full SCR01 suite in 1 click",
         heroDesc: "Enable USB Debugging, plug in your SCR01, and click Connect. If already installed, it automatically updates to the latest version while keeping your config.",
-        browserWarn: "Your browser does not support WebUSB. Please open with <strong>Chrome, Edge, or Brave</strong>. Manual ADB fallback is available below.",
+        browserWarn: "Your browser does not support WebUSB. Please open <strong>https://ahkhoa.github.io/scr-manager/</strong> directly in <strong>Chrome, Edge, or Brave</strong> (not an embedded browser). Manual <code>.bat</code> fallback is available below.",
         statusOff: "Disconnected",
+        statusPick: "Opening USB device picker...",
         statusWait: "Waiting for Allow prompt on SCR01...",
         statusOk: "Connected successfully",
+        hintNoDevice: "No device selected or SCR01 not detected. Check: (1) data USB cable (not charge-only), (2) <strong>USB Debugging</strong> enabled (tap IMEI 10 times), (3) try another USB port.",
+        hintDriverBusy: "USB interface is busy or blocked by driver. On Windows: (1) run <code>adb kill-server</code> and reconnect, (2) if Samsung USB Driver blocks WebUSB, switch ADB interface to WinUSB via Zadig — or click <strong>⬇ Download Windows .bat</strong> below (works 100% natively with Samsung Driver & <code>adb.exe</code>).",
+        hintWebUsbOff: "WebUSB is unavailable in this browser. Open <strong>https://ahkhoa.github.io/scr-manager/</strong> directly in Chrome, Edge, or Brave.",
         btnConnect: "🔌 Connect SCR01",
         btnDisconnect: "Disconnect",
         kModel: "Device",
@@ -450,9 +466,23 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
     $("btnVi").addEventListener("click", () => applyLang("vi"));
     $("btnEn").addEventListener("click", () => applyLang("en"));
 
-    if (!AdbDaemonWebUsbDeviceManager.BROWSER) {
+    const hasWebUsb = Boolean(AdbDaemonWebUsbDeviceManager.BROWSER && navigator.usb);
+    function showConnHint(html, icon = "⚠️") {
+      const box = $("connHint");
+      if (!html) {
+        box.classList.remove("show");
+        $("connHintText").innerHTML = "";
+        return;
+      }
+      $("connHintIcon").textContent = icon;
+      $("connHintText").innerHTML = html;
+      box.classList.add("show");
+    }
+
+    if (!hasWebUsb) {
       $("browserWarn").classList.add("show");
       $("btnConnect").disabled = true;
+      log("WebUSB unavailable in current browser.");
     }
 
     function setUi(state, text) {
@@ -542,11 +572,25 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
 
     $("btnConnect").addEventListener("click", async () => {
       const mgr = AdbDaemonWebUsbDeviceManager.BROWSER;
-      if (!mgr) return;
+      if (!mgr || !navigator.usb) {
+        showConnHint(t("hintWebUsbOff"));
+        $("browserWarn").classList.add("show");
+        log("WebUSB unavailable.");
+        return;
+      }
+      showConnHint("");
       try {
+        log("Opening WebUSB device picker...");
+        setUi("busy", t("statusPick"));
         const device = await mgr.requestDevice();
-        if (!device) return;
+        if (!device) {
+          setUi("off", t("statusOff"));
+          showConnHint(t("hintNoDevice"));
+          log("No USB device selected.");
+          return;
+        }
         setUi("busy", t("statusWait"));
+        log(`Selected USB device: ${device.name || "SCR01"} (${device.serial || "no-serial"}). Opening ADB interface...`);
         const connection = await device.connect();
         const credentialStore = new AdbWebCredentialStore("SCR-Manager-Installer");
         const transport = await AdbDaemonTransport.authenticate({
@@ -558,15 +602,24 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
           setUi("off", t("statusOff"));
           log("Disconnected.");
         }).catch(() => {});
+        showConnHint("");
         setUi("ok", t("statusOk"));
         log(`Connected to ${device.serial}`);
         await refreshInfo();
       } catch (e) {
         adb = null;
         setUi("off", t("statusOff"));
-        log(`Connect error: ${e.message}`);
+        const msg = String((e && e.message) || e || "");
+        const name = String((e && e.name) || "");
+        log(`Connect error [${name}]: ${msg}`);
         $("logPanel").open = true;
-        alert((lang === "vi" ? "Không kết nối được: " : "Connection failed: ") + e.message);
+        if (/NotFoundError/i.test(name) || /No device selected/i.test(msg)) {
+          showConnHint(t("hintNoDevice"));
+        } else if (/SecurityError|NetworkError|InvalidStateError|claim interface|Access denied|DeviceBusy|busy/i.test(`${name} ${msg}`)) {
+          showConnHint(`${t("hintDriverBusy")}<br><span style="opacity:0.8;font-size:11.5px;">${name || "Error"}: ${msg}</span>`);
+        } else {
+          showConnHint(`${lang === "vi" ? "Không kết nối được" : "Connection failed"}: <code>${name || "Error"}</code> — ${msg}<br>${t("hintDriverBusy")}`);
+        }
       }
     });
 
