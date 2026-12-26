@@ -272,7 +272,7 @@
         <div class="stat"><div class="k" data-i18n="kBatt">Pin</div><div class="v" id="devBatt">—</div></div>
         <div class="stat"><div class="k">Serial</div><div class="v" id="devSerial">—</div></div>
         <div class="stat"><div class="k">SCR01 Manager</div><div class="v" id="stMgr">—</div></div>
-        <div class="stat"><div class="k">SCRoot / Fossify</div><div class="v" id="stComp">—</div></div>
+        <div class="stat"><div class="k" data-i18n="kComp">Root &amp; Fossify</div><div class="v" id="stComp">—</div></div>
       </div>
 
       <!-- ONLY 2 Primary Buttons -->
@@ -312,11 +312,11 @@
 
       <!-- Inline Reboot / Reset Notice (shown after install or uninstall) -->
       <div id="rebootPrompt" class="launcher-prompt reboot">
-        <h4 data-i18n="rebootTitle">🔄 Hoàn tất — Hãy khởi động lại (Reset) máy SCR01 ngay!</h4>
-        <p data-i18n-html="rebootDesc">Khởi động lại máy giúp nạp đầy đủ quyền &amp; dịch vụ nền. <strong>Lần cài đầu:</strong> bấm <strong>⚡ Mở SCRoot</strong> để bật <code>Run at boot</code> &amp; kích hoạt Root 1 lần trước khi khởi động lại.</p>
+        <h4 id="rebootTitleEl" data-i18n="rebootTitle">🔄 Hoàn tất — Hãy khởi động lại (Reset) máy SCR01 ngay!</h4>
+        <p id="rebootDescEl" data-i18n-html="rebootDesc">Khởi động lại máy giúp nạp đầy đủ quyền &amp; dịch vụ nền. <strong>SCRoot Lite đã tích hợp sẵn trong SCR01 Manager:</strong> sau khi mở app, chạm huy hiệu Root góc trên → bấm <strong>⚡ Kích hoạt / Tự sửa Root ngay</strong> (tự bật <code>Run at boot</code>).</p>
         <div class="launcher-actions">
           <button id="btnRebootPromptNow" class="btn btn-primary btn-sm" type="button" data-i18n="btnRebootNow">🔄 Khởi động lại SCR01 ngay</button>
-          <button id="btnOpenScrootNow" class="btn btn-sm" type="button" data-i18n="btnOpenScroot">⚡ Mở SCRoot</button>
+          <button id="btnOpenScrootNow" class="btn btn-sm" type="button" data-i18n="btnOpenScroot">▶ Mở SCR01 Manager</button>
         </div>
       </div>
 
@@ -332,7 +332,7 @@
       <div class="panel-body">
         <ol style="padding-left:18px;display:grid;gap:7px;">
           <li data-i18n-html="pg0"><strong>Khởi động lại (Reset) máy SCR01 ngay sau khi cài xong</strong> để hệ thống nạp đầy đủ quyền và dịch vụ nền ổn định nhất.</li>
-          <li data-i18n-html="pg1">Mở <strong>SCRoot Lite</strong> để kích hoạt Root (bản Lite đã <strong>tự bật <code>Run at boot</code></strong> sau lần Root đầu, không vá UI nên boot nhanh hơn ~15–20 giây). Sau đó vào <strong>KernelSU Next → Siêu người dùng (Superuser) → bật công tắc cho <code>SCR01 Manager</code></strong> đúng 1 lần duy nhất.</li>
+          <li data-i18n-html="pg1"><strong>SCRoot Lite đã tích hợp All-in-One trong SCR01 Manager</strong> (không cần cài rời). Mở app → chạm huy hiệu <strong>Root</strong> góc trên → bấm <strong>⚡ Kích hoạt / Tự sửa Root ngay</strong> (tự bật <code>Run at boot</code>, bỏ vá UI để boot nhanh). Sau đó vào <strong>KernelSU Next → Siêu người dùng → bật công tắc cho <code>SCR01 Manager</code></strong> đúng 1 lần duy nhất.</li>
           <li data-i18n-html="pg2">Đặt <strong>SCR01 Manager</strong> làm màn hình chính (ngay ở hộp thoại hỏi phía trên hoặc vào <strong>Tab Tổng quan → Launcher mặc định → SCR01</strong>). <strong>Cảnh báo:</strong> KHÔNG tắt hoặc gỡ <code>MHSHome</code> gốc vì nó quản lý modem 5G của máy.</li>
           <li data-i18n-html="pg3"><strong>Nhắn tin SMS 4 nhà mạng VN:</strong> vào <strong>Tab Tin nhắn</strong> để app tự cập nhật cấu hình khi đổi SIM (khởi động lại 1 lần nếu có yêu cầu). Dùng nút <strong>Mở Fossify Messages</strong> để đọc và nhắn tin.</li>
           <li data-i18n-html="pg4"><strong>Mục nên xem thêm:</strong> <strong>Tab Tweak → 📖 HDSD</strong> (hướng dẫn chi tiết &amp; bảng màu an toàn), <strong>Tab Tiện ích → 🌐 Web Quản trị</strong> (<code>http://192.168.1.2</code>), <strong>Tab Tiện ích → Góp Ý</strong> (góp ý 2 chiều với Admin), và nút <strong>Gỡ cài đặt</strong> trên web / cuối Tab Tweak khi muốn về nguyên bản.</li>
@@ -360,7 +360,7 @@
         <div style="background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.3);border-radius:12px;padding:11px 13px;font-size:12.5px;color:#e2e8f0;line-height:1.6;">
           <div style="font-weight:800;color:#86efac;margin-bottom:4px;" data-i18n="mOpt1Title">Cách 1 — Chạy file .bat tự động (Khuyên dùng • KHÔNG cần tải sẵn file APK)</div>
           <ol style="padding-left:18px;display:grid;gap:4px;">
-            <li data-i18n-html="mOpt1s1">File <code>install_scr_manager.bat</code> sẽ <strong>tự động tải</strong> cả 3 APK (<em>SCR01 Manager, SCRoot, Fossify</em>) từ trang web này vào thư mục tạm <code>%TEMP%</code> — <strong>bạn KHÔNG cần tải trước APK</strong>. Tự bỏ qua app nào máy đã có sẵn, cấp 9 quyền, miễn tối ưu pin cho SCRoot, hỏi đặt Launcher chính và hỏi khởi động lại máy.</li>
+            <li data-i18n-html="mOpt1s1">File <code>install_scr_manager.bat</code> sẽ <strong>tự động tải</strong> <em>SCR01 Manager (đã tích hợp sẵn SCRoot Lite)</em> và <em>Fossify Messages</em> từ trang web này vào thư mục tạm <code>%TEMP%</code> — <strong>bạn KHÔNG cần tải trước APK</strong>. Tự gỡ SCRoot rời tránh xung đột, cấp 9 quyền, miễn tối ưu pin cho SCR01 Manager, hỏi đặt Launcher chính và hỏi khởi động lại máy.</li>
             <li data-i18n-html="mOpt1s2">Chỉ cần máy tính có <strong>Internet</strong> và công cụ <code>adb.exe</code>: tải <a href="https://developer.android.com/tools/releases/platform-tools" target="_blank" rel="noopener"><strong>Android Platform-Tools (Google)</strong></a> → giải nén → chép file <code>install_scr_manager.bat</code> vào <strong>cùng thư mục chứa <code>adb.exe</code></strong> rồi nhấn đúp để chạy.</li>
           </ol>
         </div>
@@ -397,7 +397,7 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
     <footer>
       <div class="credits" data-i18n-html="credits">
         <strong>Nguồn & Ghi nhận bản quyền:</strong>
-        <a href="https://github.com/hackintoanetwork/SCRoot" target="_blank" rel="noopener">SCRoot Lite v1.1.1-lite (dựa trên SCRoot © 2026 hackintoanetwork • PolyForm Noncommercial)</a> •
+        <a href="https://github.com/hackintoanetwork/SCRoot" target="_blank" rel="noopener">SCRoot Lite tích hợp All-in-One (dựa trên SCRoot © 2026 hackintoanetwork • PolyForm Noncommercial 1.0.0)</a> •
         <a href="https://github.com/FossifyOrg/Messages" target="_blank" rel="noopener">Fossify Messages (v1.10.3)</a> •
         <a href="https://github.com/27Aaron/SCR01-SMS-Receive" target="_blank" rel="noopener">SCR01-SMS-Receive v0.1.2 (MIT © Aaron / Earrmouth)</a> •
         <a href="https://www.facebook.com/share/1ACSpCZwwE/" target="_blank" rel="noopener">DUY NGUYỄN (Nguồn module Fix SMS VN)</a> •
@@ -437,6 +437,7 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
         btnDisconnect: "Ngắt kết nối",
         kModel: "Thiết bị",
         kBatt: "Pin",
+        kComp: "Root & Fossify",
         btnInstallAll: "⚡ Cài App",
         btnUpdateAll: "⚡ Cập nhật / Cài phần còn thiếu",
         btnAllDone: "✅ Đã đủ bộ — Kiểm tra quyền",
@@ -449,8 +450,10 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
         btnSetHomeLater: "Để sau (chỉ mở app)",
         rebootTitle: "🔄 Hoàn tất — Hãy khởi động lại (Reset) máy SCR01 ngay!",
         rebootDesc: "Khởi động lại máy giúp nạp đầy đủ quyền &amp; dịch vụ nền. <strong>SCRoot Lite đã tích hợp sẵn trong SCR01 Manager:</strong> sau khi mở app, chạm huy hiệu Root góc trên → bấm <strong>⚡ Kích hoạt / Tự sửa Root ngay</strong> (tự bật <code>Run at boot</code>).",
+        rebootTitleUninstall: "🔄 Đã gỡ cài đặt — Hãy khởi động lại (Reset) SCR01!",
+        rebootDescUninstall: "Đã khôi phục MHSHome gốc, dọn sạch module và gỡ SCR01 Manager. Hãy khởi động lại máy SCR01 ngay để hoàn tất.",
         btnRebootNow: "🔄 Khởi động lại SCR01 ngay",
-        btnOpenScroot: "⚡ Mở SCR01 Manager",
+        btnOpenScroot: "▶ Mở SCR01 Manager",
         postGuideTitle: "📖 Hướng dẫn sử dụng sau khi cài xong",
         pg0: "<strong>Khởi động lại (Reset) máy SCR01 ngay sau khi cài xong</strong> để hệ thống nạp đầy đủ quyền và dịch vụ nền ổn định nhất.",
         pg1: "<strong>SCRoot Lite đã tích hợp All-in-One trong SCR01 Manager</strong> (không cần cài rời). Mở app → chạm huy hiệu <strong>Root</strong> góc trên → bấm <strong>⚡ Kích hoạt / Tự sửa Root ngay</strong> (tự bật <code>Run at boot</code>, bỏ vá UI để boot nhanh). Sau đó vào <strong>KernelSU Next → Siêu người dùng → bật công tắc cho <code>SCR01 Manager</code></strong> đúng 1 lần duy nhất.",
@@ -477,7 +480,7 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
         logTitle: "🧾 Nhật ký thao tác",
         credits: "<strong>Nguồn & Ghi nhận bản quyền:</strong> <a href=\"https://github.com/hackintoanetwork/SCRoot\" target=\"_blank\" rel=\"noopener\">SCRoot Lite tích hợp All-in-One (dựa trên SCRoot © 2026 hackintoanetwork • PolyForm Noncommercial 1.0.0)</a> • <a href=\"https://github.com/FossifyOrg/Messages\" target=\"_blank\" rel=\"noopener\">Fossify Messages (v1.10.3)</a> • <a href=\"https://github.com/27Aaron/SCR01-SMS-Receive\" target=\"_blank\" rel=\"noopener\">SCR01-SMS-Receive v0.1.2 (MIT © Aaron / Earrmouth)</a> • <a href=\"https://www.facebook.com/share/1ACSpCZwwE/\" target=\"_blank\" rel=\"noopener\">DUY NGUYỄN (Nguồn module Fix SMS VN)</a> • <a href=\"https://github.com/yume-chan/ya-webadb\" target=\"_blank\" rel=\"noopener\">Tango ADB</a>",
         disc: "Miễn trừ trách nhiệm: Phần mềm được chia sẻ miễn phí theo nguyên trạng (AS-IS). Tác giả không chịu trách nhiệm đối với mọi rủi ro phát sinh trong quá trình sử dụng.",
-        confirmUninstall: "Bạn chắc chắn muốn gỡ toàn bộ SCR01 Manager, SCRoot, các module & khôi phục về MHSHome gốc?"
+        confirmUninstall: "Bạn chắc chắn muốn gỡ toàn bộ SCR01 Manager (kèm thành phần Root/KernelSU nếu có), các module & khôi phục về MHSHome gốc?"
       },
       en: {
         sub: "Online USB Browser Installer",
@@ -496,6 +499,7 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
         btnDisconnect: "Disconnect",
         kModel: "Device",
         kBatt: "Battery",
+        kComp: "Root & Fossify",
         btnInstallAll: "⚡ Install App",
         btnUpdateAll: "⚡ Update / Install Missing",
         btnAllDone: "✅ All Installed — Verify Permissions",
@@ -508,8 +512,10 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
         btnSetHomeLater: "Later (just open app)",
         rebootTitle: "🔄 Complete — Please restart (reboot) your SCR01 now!",
         rebootDesc: "Rebooting ensures permissions &amp; background services load cleanly. <strong>SCRoot Lite is integrated inside SCR01 Manager:</strong> open the app, tap the Root badge → <strong>⚡ Activate / Repair Root</strong> (auto-enables <code>Run at boot</code>).",
+        rebootTitleUninstall: "🔄 Uninstalled — Please restart (reboot) your SCR01!",
+        rebootDescUninstall: "Restored stock MHSHome, cleaned up modules, and uninstalled SCR01 Manager. Restart your SCR01 now to finish.",
         btnRebootNow: "🔄 Reboot SCR01 Now",
-        btnOpenScroot: "⚡ Open SCR01 Manager",
+        btnOpenScroot: "▶ Open SCR01 Manager",
         postGuideTitle: "📖 Post-Install Quick Guide",
         pg0: "<strong>Restart (reboot) your SCR01 right after installation finishes</strong> so all permissions and background services load cleanly.",
         pg1: "<strong>SCRoot Lite is built right into SCR01 Manager</strong> (no separate APK). Tap the <strong>Root</strong> badge → <strong>⚡ Activate / Repair Root</strong> (auto-enables <code>Run at boot</code>, skips UI patches for faster boot). Then open <strong>KernelSU Next → Superuser → enable <code>SCR01 Manager</code></strong> once.",
@@ -536,7 +542,7 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
         logTitle: "🧾 Action Log",
         credits: "<strong>Credits & Licenses:</strong> <a href=\"https://github.com/hackintoanetwork/SCRoot\" target=\"_blank\" rel=\"noopener\">Integrated SCRoot Lite (based on SCRoot © 2026 hackintoanetwork • PolyForm Noncommercial 1.0.0)</a> • <a href=\"https://github.com/FossifyOrg/Messages\" target=\"_blank\" rel=\"noopener\">Fossify Messages (v1.10.3)</a> • <a href=\"https://github.com/27Aaron/SCR01-SMS-Receive\" target=\"_blank\" rel=\"noopener\">SCR01-SMS-Receive v0.1.2 (MIT © Aaron / Earrmouth)</a> • <a href=\"https://www.facebook.com/share/1ACSpCZwwE/\" target=\"_blank\" rel=\"noopener\">DUY NGUYỄN (Vietnam SMS Fix module source)</a> • <a href=\"https://github.com/yume-chan/ya-webadb\" target=\"_blank\" rel=\"noopener\">Tango ADB</a>",
         disc: "Disclaimer: Provided 100% free and AS-IS. The author assumes zero liability for any issues arising from use." ,
-        confirmUninstall: "Uninstall SCR01 Manager, SCRoot, modules and restore stock MHSHome?"
+        confirmUninstall: "Uninstall SCR01 Manager (including Root/KernelSU components if present), modules and restore stock MHSHome?"
       }
     };
 
@@ -563,12 +569,12 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
       mgrCode: 0,
       mgrVer: "",
       mgrDebug: false,
+      hasRoot: false,
       scroot: false,
-      scrootVer: "",
-      scrootLite: false,
       fossify: false,
       isDefaultHome: false
     };
+    let rebootMode = "install";
 
     const $ = (id) => document.getElementById(id);
     const t = (k) => (I18N[lang] && I18N[lang][k]) || k;
@@ -579,8 +585,17 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
       box.scrollTop = box.scrollHeight;
     }
 
+    function showRebootPrompt(mode = "install") {
+      rebootMode = mode;
+      const isUninstall = mode === "uninstall";
+      $("rebootTitleEl").textContent = t(isUninstall ? "rebootTitleUninstall" : "rebootTitle");
+      $("rebootDescEl").innerHTML = t(isUninstall ? "rebootDescUninstall" : "rebootDesc");
+      $("btnOpenScrootNow").style.display = isUninstall ? "none" : "";
+      $("rebootPrompt").classList.add("show");
+    }
+
     function updateInstallBtnLabel() {
-      const allReady = pkgFlags.mgr && !pkgFlags.mgrDebug && pkgFlags.mgrCode >= TARGET_MGR_CODE && pkgFlags.scroot && pkgFlags.scrootLite && pkgFlags.fossify;
+      const allReady = pkgFlags.mgr && !pkgFlags.mgrDebug && pkgFlags.mgrCode >= TARGET_MGR_CODE && !pkgFlags.scroot && pkgFlags.fossify;
       if (allReady) {
         $("btnInstallAll").textContent = t("btnAllDone");
       } else if (pkgFlags.mgr) {
@@ -597,6 +612,9 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
       $("btnEn").classList.toggle("active", next === "en");
       document.querySelectorAll("[data-i18n]").forEach((el) => el.textContent = t(el.dataset.i18n));
       document.querySelectorAll("[data-i18n-html]").forEach((el) => el.innerHTML = t(el.dataset.i18nHtml));
+      if ($("rebootPrompt").classList.contains("show")) {
+        showRebootPrompt(rebootMode);
+      }
       if (adb) {
         $("connText").textContent = t("statusOk");
         updateInstallBtnLabel();
@@ -604,6 +622,7 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
     }
     $("btnVi").addEventListener("click", () => applyLang("vi"));
     $("btnEn").addEventListener("click", () => applyLang("en"));
+    applyLang("vi");
 
     const hasWebUsb = Boolean(AdbDaemonWebUsbDeviceManager.BROWSER && navigator.usb);
     function showConnHint(html, icon = "⚠️") {
@@ -672,30 +691,28 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
 
     async function refreshInfo() {
       if (!adb) return;
-      const [model, androidVer, batt, pkgs, mgrDump, scrootDump, homeOut] = await Promise.all([
+      const [model, androidVer, batt, pkgs, mgrDump, uidOut, homeOut] = await Promise.all([
         shell("getprop ro.product.model"),
         shell("getprop ro.build.version.release"),
         shell("dumpsys battery"),
         shell("pm list packages"),
         shell("dumpsys package com.scr01.manager | grep -E 'versionCode=|versionName=|pkgFlags=' || true"),
-        shell("dumpsys package com.scr01.scroot | grep -E 'versionCode=|versionName=' || true"),
+        shell("su -c id 2>/dev/null || true"),
         shell("cmd role get-role-holders android.app.role.HOME 2>/dev/null || cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME 2>/dev/null || true")
       ]);
       const lv = (batt.match(/level:\s*(\d+)/i) || [])[1];
       const mgrVer = (mgrDump.match(/versionName=([^\s]+)/) || [])[1] || "";
       const mgrCode = parseInt((mgrDump.match(/versionCode=(\d+)/) || [])[1] || "0", 10);
       const mgrDebug = /DEBUGGABLE/i.test(mgrDump);
-      const scrootVer = (scrootDump.match(/versionName=([^\s]+)/) || [])[1] || "";
-      const scrootLite = /lite/i.test(scrootVer);
+      const hasRoot = /uid=0\b/.test(uidOut);
       const isDefaultHome = /com\.scr01\.manager/.test(homeOut);
       pkgFlags = {
         mgr: pkgs.includes("package:com.scr01.manager"),
         mgrCode,
         mgrVer,
         mgrDebug,
+        hasRoot,
         scroot: pkgs.includes("package:com.scr01.scroot"),
-        scrootVer,
-        scrootLite,
         fossify: pkgs.includes("package:org.fossify.messages"),
         isDefaultHome
       };
@@ -706,8 +723,14 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
       $("stMgr").textContent = pkgFlags.mgr
         ? `✅ v${mgrVer || TARGET_MGR_VER}${mgrDebug ? " (Debug)" : ""}${isDefaultHome ? " • 🏠" : ""}`
         : (lang === "vi" ? "Chưa cài" : "Not installed");
-      const scTag = !pkgFlags.scroot ? "○ SCRoot" : (scrootLite ? "✅ SCRoot Lite" : "⚠ SCRoot gốc");
-      $("stComp").textContent = `${scTag} • ${pkgFlags.fossify ? "✅" : "○"} Fossify`;
+      const rootTag = pkgFlags.scroot
+        ? (lang === "vi" ? "⚠ SCRoot rời (sẽ gỡ)" : "⚠ Legacy SCRoot")
+        : pkgFlags.hasRoot
+          ? "✅ Root OK"
+          : pkgFlags.mgr
+            ? (lang === "vi" ? "✅ Lite tích hợp" : "✅ Lite built-in")
+            : (lang === "vi" ? "○ Chưa cài" : "○ Not installed");
+      $("stComp").textContent = `${rootTag} • ${pkgFlags.fossify ? "✅" : "○"} Fossify`;
       $("optForceMgrRow").classList.toggle("show", pkgFlags.mgr && !pkgFlags.mgrDebug);
       updateInstallBtnLabel();
       $("openRow").classList.toggle("show", pkgFlags.mgr);
@@ -791,10 +814,10 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
       setUi("off", t("statusOff"));
     });
 
-    // ONE button installs/updates ALL (SCR01 Manager Release + auto-migrate if Debug-signed + Permissions + SCRoot + Fossify Messages)
+    // ONE button installs/updates ALL (All-in-One SCR01 Manager Release with integrated SCRoot Lite + auto-migrate + Permissions + legacy SCRoot cleanup + Fossify Messages)
     async function installScr01WithAutoMigrate() {
       try {
-        await installUrl("./SCR01-Manager-latest.apk", "SCR01 Manager (Release)", 5, 38, true);
+        await installUrl("./SCR01-Manager-latest.apk", "SCR01 Manager (Release)", 5, 40, true);
       } catch (err) {
         const msg = String((err && err.message) || err);
         if (!/UPDATE_INCOMPATIBLE|signatures do not match/i.test(msg)) {
@@ -822,7 +845,7 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
         }
 
         await shell("pm uninstall com.scr01.manager || true");
-        await installUrl("./SCR01-Manager-latest.apk", "SCR01 Manager (Release)", 10, 33, true);
+        await installUrl("./SCR01-Manager-latest.apk", "SCR01 Manager (Release)", 10, 35, true);
 
         if (hasRoot && backedUp) {
           log("Restoring shared_prefs after Release migration...");
@@ -854,16 +877,16 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
           installedItems.push("SCR01 Manager");
         } else {
           log(`SCR01 Manager v${pkgFlags.mgrVer || TARGET_MGR_VER} (Release) already installed — skipped.`);
-          setProg(38, lang === "vi" ? "SCR01 Manager đã có bản mới nhất — bỏ qua." : "SCR01 Manager already up to date — skipped.");
+          setProg(45, lang === "vi" ? "SCR01 Manager đã có bản mới nhất — bỏ qua." : "SCR01 Manager already up to date — skipped.");
           skippedItems.push("SCR01 Manager");
         }
 
-        setProg(46, lang === "vi" ? "Đang kiểm tra & cấp đủ quyền hệ thống..." : "Verifying & granting permissions...");
+        setProg(50, lang === "vi" ? "Đang kiểm tra & cấp đủ quyền hệ thống..." : "Verifying & granting permissions...");
         for (const c of PERMISSION_CMDS) {
           try { await shell(c); } catch (_) {}
         }
 
-        setProg(50, lang === "vi" ? "Đang kiểm tra & gỡ SCRoot rời cũ (tránh xung đột)..." : "Removing legacy standalone SCRoot (avoiding conflict)...");
+        setProg(58, lang === "vi" ? "Đang gỡ SCRoot rời cũ (nếu có) & miễn tối ưu pin..." : "Removing legacy standalone SCRoot & whitelisting...");
         if (pkgFlags.scroot) {
           try {
             await shell("pm uninstall com.scr01.scroot || true");
@@ -884,7 +907,7 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
         }
 
         if (!pkgFlags.fossify) {
-          await installUrl("./apps/fossify-messages.apk", "Fossify Messages v1.10.3", 70, 26, false);
+          await installUrl("./apps/fossify-messages.apk", "Fossify Messages v1.10.3", 65, 31, false);
           installedItems.push("Fossify Messages");
         } else {
           log("Fossify Messages already installed — skipped.");
@@ -900,7 +923,7 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
 
         await refreshInfo();
         $("postGuidePanel").open = true;
-        $("rebootPrompt").classList.add("show");
+        showRebootPrompt("install");
         if (pkgFlags.mgr && !pkgFlags.isDefaultHome) {
           const lp = $("launcherPrompt");
           lp.classList.add("show");
@@ -996,7 +1019,7 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
         await shell("cmd role remove-role-holder --user 0 android.app.role.HOME com.scr01.manager || true");
         await shell("settings put secure enabled_accessibility_services '' || true");
 
-        setProg(65, lang === "vi" ? "Đang gỡ SCR01 Manager, SCRoot & KernelSU..." : "Uninstalling SCR01 Manager, SCRoot & KernelSU...", true);
+        setProg(65, lang === "vi" ? "Đang gỡ SCR01 Manager & thành phần Root (KernelSU / SCRoot cũ)..." : "Uninstalling SCR01 Manager & Root components...", true);
         const pkgsToDrop = ["com.scr01.manager", "com.scr01.scroot", "com.rifsxd.ksunext", "me.weishu.kernelsu"];
         if (removeFossify) pkgsToDrop.push("org.fossify.messages");
         for (const p of pkgsToDrop) {
@@ -1025,7 +1048,7 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
           await shell("su -c 'cmd role add-role-holder --user 0 android.app.role.HOME com.samsung.android.mhshome; cmd package set-home-activity --user 0 com.samsung.android.mhshome/.MainActivity; input keyevent KEYCODE_HOME' 2>/dev/null || true");
         } catch (_) {}
         setProg(100, lang === "vi" ? "✅ Đã gỡ sạch & quay về MHSHome! Hãy khởi động lại SCR01." : "✅ Restored MHSHome & uninstalled! Please reboot SCR01.");
-        $("rebootPrompt").classList.add("show");
+        showRebootPrompt("uninstall");
         await refreshInfo();
       } catch (e) {
         setProg(0, `❌ ${e.message}`, true);
@@ -1173,6 +1196,8 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
         "echo.",
         "echo ==========================================================",
         "echo   CAI DAT HOAN TAT! KHUYEN NGHI KHOI DONG LAI (RESET) SCR01",
+        "echo   SCRoot Lite da tich hop san trong SCR01 Manager - Mo app",
+        "echo   -> cham huy hieu Root goc tren de kich hoat Root.",
         "echo ==========================================================",
         "set /p DOREBOOT=Khoi dong lai (Reset) SCR01 ngay bay gio? (Y/N): ",
         "if /I \"%DOREBOOT%\"==\"Y\" adb reboot",

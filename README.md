@@ -67,7 +67,7 @@ Chỉ cần cài **1 file APK duy nhất** là có đủ:
 2. Cắm cáp USB truyền dữ liệu từ SCR01 vào máy tính *(hoặc điện thoại Android qua OTG)*.
 3. Mở **[https://ahkhoa.github.io/scr-manager/](https://ahkhoa.github.io/scr-manager/)** bằng **Chrome, Edge hoặc Brave**.
 4. Bấm **🔌 Kết nối SCR01** → chọn thiết bị → bấm **Allow / Cho phép** trên màn hình SCR01.
-5. Bấm **`⚡ Cài App`** → hệ thống tự động tải và cài/cập nhật bản Release mới nhất (tự giữ nguyên config cũ nếu đã cài bản Release; tự chuyển chữ ký nếu nâng từ bản Debug), cấp đủ 9 quyền, đồng thời tự cài kèm **`SCRoot v1.1.1`** và **`Fossify Messages v1.10.3`** chung 1 thanh tiến trình `%`.
+5. Bấm **`⚡ Cài App`** → hệ thống tự động tải và cài/cập nhật bản Release mới nhất (tự giữ nguyên config cũ nếu đã cài bản Release; tự chuyển chữ ký nếu nâng từ bản Debug), cấp đủ 9 quyền, tự cài kèm **`Fossify Messages v1.10.3`** và tự gỡ **`SCRoot` rời cũ** (nếu có) do **`SCRoot Lite`** đã tích hợp sẵn All-in-One trong APK, tất cả chung 1 thanh tiến trình `%`.
 6. Khi cần gỡ bỏ hoàn toàn về zin, chỉ cần bấm **`🗑 Gỡ cài đặt`** để khôi phục `MHSHome` gốc, dọn tweak/module và gỡ app *(có tùy chọn gỡ luôn Fossify)*.
 
 #### 💻 Cách 2 — Cài thủ công bằng ADB
@@ -95,7 +95,7 @@ adb shell am start -n com.scr01.manager/.MainActivity
 
 ### 3. Thiết lập lần đầu sau khi cài
 1. Mở **SCR01 Manager**, xác nhận tuyên bố miễn trừ trách nhiệm (chỉ hiện 1 lần).
-2. Nếu máy đã cài **SCRoot**, mở SCRoot để kích hoạt Root rồi quay lại SCR01 Manager (chạm huy hiệu **Root** ở góc trên nếu muốn kiểm tra lại).
+2. Chạm huy hiệu **Root** ở góc trên màn hình chính → bấm **⚡ Kích hoạt / Tự sửa Root ngay** *(lõi `SCRoot Lite` tích hợp sẵn All-in-One trong APK, có thanh tiến trình trực tiếp, tự bật `Run at boot` và bỏ vá UI `MHSHome` để boot nhanh)*. Sau đó mở **KernelSU Next → Siêu người dùng (Superuser) → bật công tắc cho `SCR01 Manager`** đúng 1 lần duy nhất.
 3. Tại **Tab Tổng quan → Launcher mặc định**, bấm **`SCR01`** để đặt làm màn hình chính *(giữ nút Home tròn luôn quay về SCR01 Manager; vẫn có thể bấm **`MHSHome`** khi cần về giao diện gốc)*.
 4. **CẢNH BÁO:** **KHÔNG** tắt hoặc gỡ `MHSHome`, vì ứng dụng gốc điều khiển dịch vụ nền modem 5G của SCR01.
 
@@ -141,7 +141,7 @@ adb shell am start -n com.scr01.manager/.MainActivity
 ### 6. Giải đáp lỗi thường gặp (FAQ / Troubleshooting)
 * **WebUSB báo `Unable to claim interface` trên Windows:** Tiến trình `adb.exe` hoặc Android Studio / scrcpy đang giữ cổng USB. Chạy `adb kill-server` trong Command Prompt / PowerShell rồi bấm **Kết nối SCR01** lại.
 * **Trang cài Online không hiện thiết bị:** Kiểm tra đã bật **USB Debugging** chưa, thử **cáp USB khác** (có dây truyền dữ liệu, không phải cáp chỉ sạc), và mở bằng **Chrome / Edge / Brave**. Nếu driver Samsung cũ vẫn chặn, hãy dùng **Cách 2 (cài thủ công bằng `.bat` / ADB)**.
-* **Mới khởi động lại máy chưa thấy Root OK:** `SCRoot` cần ~15–35 giây sau khi boot để kích hoạt Root. Chờ một chút hoặc mở app `SCRoot` kiểm tra.
+* **Mới khởi động lại máy chưa thấy Root OK:** Lõi `SCRoot Lite` tích hợp sẵn cần ~15–25 giây sau khi boot để kích hoạt Root. Chờ một chút hoặc chạm huy hiệu **Root** ngay trong `SCR01 Manager` để xem tiến trình / bấm **⚡ Kích hoạt / Tự sửa Root ngay**.
 * **Đổi SIM khác nhà mạng bị lỗi gửi/nhận SMS:** Vào **Tab Tin nhắn**, app tự phát hiện lệch SIM và chạy cập nhật cấu hình SMS kèm thanh `%` tiến trình. Nếu máy yêu cầu khởi động lại 1 lần để làm mới bộ đệm IMS, hãy khởi động lại rồi chờ 1–2 phút.
 * **iPhone chặn quảng cáo kém hơn Android:** Bật công tắc **`Tắt IPv6`** trong mục Chặn quảng cáo (Tab Tweaks) để chỉ cấp IPv4 qua bộ phát.
 * **2 nút điều hướng dưới đáy bị lệch sang phải:** Do module `scr01_overview_bridge` của SCRoot đổi layout thành 3 nút rồi ẩn nút đa nhiệm. Để về **2 nút Home/Back căn đều y như zin SCR01**, tạo file `/data/adb/modules/scr01_overview_bridge/disable` và chạy `/data/adb/modules/scr01_overview_bridge/uninstall.sh` (hoặc tắt module đó trong KernelSU-Next rồi reboot).
@@ -185,9 +185,9 @@ adb shell am start -n com.scr01.manager/.MainActivity
    * Enable **USB Debugging** on SCR01: `MHSHome → Menu (☰) → Status → tap IMEI 10 times → Developer Options → USB Debugging`.
    * Connect SCR01 with a data USB cable to your PC *(or Android phone via OTG)*.
    * Open **[https://ahkhoa.github.io/scr-manager/](https://ahkhoa.github.io/scr-manager/)** in **Chrome, Edge, or Brave**.
-   * Click **Connect SCR01** → tap **Allow** on SCR01 → click **`⚡ Install App`** to automatically install/update `SCR01 Manager (Release v1.0.0)`, grant all 9 permissions, and auto-install `SCRoot v1.1.1` + `Fossify Messages v1.10.3` with one unified `%` progress bar (preserving old config).
+   * Click **Connect SCR01** → tap **Allow** on SCR01 → click **`⚡ Install App`** to automatically install/update `SCR01 Manager (Release v1.0.0)` with integrated `SCRoot Lite`, grant all 9 permissions, auto-remove legacy standalone `SCRoot` (if present), and auto-install `Fossify Messages v1.10.3` with one unified `%` progress bar (preserving old config).
    * Click **`🗑 Uninstall`** anytime to cleanly restore stock `MHSHome`, remove tweaks/modules, and uninstall the suite (optional checkbox for Fossify).
-2. **💻 Manual ADB:** Download `SCR01-Manager-latest.apk` from **[Releases](https://github.com/ahkhoa/scr-manager/releases/latest)** and run the commands shown in Section 2 of the Vietnamese guide (or download `install_scr_manager.bat` from the Online Installer — it auto-downloads and installs all 3 APKs).
+2. **💻 Manual ADB:** Download `SCR01-Manager-latest.apk` from **[Releases](https://github.com/ahkhoa/scr-manager/releases/latest)** and run the commands shown in Section 2 of the Vietnamese guide (or download `install_scr_manager.bat` from the Online Installer — it auto-downloads both APKs: All-in-One `SCR01 Manager` + `Fossify Messages`, and auto-removes legacy standalone `SCRoot`).
 3. **📶 Wireless Web Admin (`http://192.168.1.2`):** Open **Tools → Web Admin**, turn it ON, scan the QR code for instant access (or sign in with `admin` / `scr01@2026`), and upload `.APK / .XAPK` packages wirelessly.
 
 ### 3. Highlights (Release v1.0.0)
@@ -197,10 +197,10 @@ adb shell am start -n com.scr01.manager/.MainActivity
 
 ---
 
-### 3. Quick FAQ
+### 4. Quick FAQ
 * **Windows `Unable to claim interface`:** Run `adb kill-server` and close Android Studio / scrcpy, then reconnect.
 * **Never uninstall/disable `MHSHome`:** It powers SCR01's stock 5G modem background services.
-* **Waiting for Root after reboot:** SCRoot takes ~15–35 seconds after boot to activate Root.
+* **Waiting for Root after reboot:** Integrated `SCRoot Lite` takes ~15–25 seconds after boot to activate Root. Tap the **Root** badge inside `SCR01 Manager` to check live progress or trigger **Activate / Repair Root**.
 * **Restoring symmetrical stock 2-button nav bar:** Disable `scr01_overview_bridge` (`/data/adb/modules/scr01_overview_bridge/disable` + run its `uninstall.sh`).
 
 ---
@@ -208,7 +208,7 @@ adb shell am start -n com.scr01.manager/.MainActivity
 ## 🙏 Credits & Licenses
 * **SCR01-SMS-Receive v0.1.2** — MIT License © 2026 Aaron / Earrmouth.
 * **SCR01-SMS-Vietnam (Nguồn module Fix SMS VN / Vietnam SMS Fix module source)** — [DUY NGUYỄN](https://www.facebook.com/share/1ACSpCZwwE/).
-* **SCRoot Lite v1.1.1-lite** — Noncommercial Lite build derived from [hackintoanetwork/SCRoot](https://github.com/hackintoanetwork/SCRoot) (`Copyright 2026 hackintoanetwork`, PolyForm Noncommercial License 1.0.0).
+* **Integrated SCRoot Lite (All-in-One)** — Noncommercial Lite build derived from [hackintoanetwork/SCRoot](https://github.com/hackintoanetwork/SCRoot) (`Copyright 2026 hackintoanetwork`, PolyForm Noncommercial License 1.0.0).
 * **Fossify Messages** — [FossifyOrg/Messages](https://github.com/FossifyOrg/Messages).
 * **Tango ADB (WebUSB)** — [yume-chan/ya-webadb](https://github.com/yume-chan/ya-webadb).
 
