@@ -576,13 +576,57 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
       setUi("off", t("statusOff"));
     });
 
-    // ONE button installs/updates ALL (SCR01 Manager Release + Permissions + SCRoot + Fossify Messages)
+    // ONE button installs/updates ALL (SCR01 Manager Release + auto-migrate if Debug-signed + Permissions + SCRoot + Fossify Messages)
+    async function installScr01WithAutoMigrate() {
+      try {
+        await installUrl("./SCR01-Manager-latest.apk", "SCR01 Manager (Release)", 5, 38, true);
+      } catch (err) {
+        const msg = String((err && err.message) || err);
+        if (!/UPDATE_INCOMPATIBLE|signatures do not match/i.test(msg)) {
+          throw err;
+        }
+        log("Detected older build with different signature (Debug -> Release). Migrating...");
+        setProg(8, lang === "vi" ? "Phát hiện bản cũ khác chữ ký — đang chuyển sang bản Release..." : "Different signature detected — migrating to Release...");
+        let hasRoot = false;
+        try {
+          const uidCheck = await shell("su -c id 2>/dev/null || true");
+          hasRoot = uidCheck.includes("uid=0");
+        } catch (_) {}
+
+        let backedUp = false;
+        if (hasRoot) {
+          log("Root available — backing up shared_prefs before uninstalling old build...");
+          try {
+            const bakOut = await shell("su -c 'rm -rf /data/local/tmp/scr01_prefs_migrate; if [ -d /data/data/com.scr01.manager/shared_prefs ]; then mkdir -p /data/local/tmp/scr01_prefs_migrate && cp -a /data/data/com.scr01.manager/shared_prefs/. /data/local/tmp/scr01_prefs_migrate/ && echo BAK_OK; fi'");
+            backedUp = bakOut.includes("BAK_OK");
+          } catch (be) {
+            log(`Prefs backup warning: ${be.message}`);
+          }
+        } else {
+          log("No root shell — performing clean reinstall to switch to Release signature.");
+        }
+
+        await shell("pm uninstall com.scr01.manager || true");
+        await installUrl("./SCR01-Manager-latest.apk", "SCR01 Manager (Release)", 10, 33, true);
+
+        if (hasRoot && backedUp) {
+          log("Restoring shared_prefs after Release migration...");
+          try {
+            await shell("su -c 'mkdir -p /data/data/com.scr01.manager/shared_prefs && cp -f /data/local/tmp/scr01_prefs_migrate/*.xml /data/data/com.scr01.manager/shared_prefs/ 2>/dev/null || true; UG=$(stat -c \"%u:%g\" /data/data/com.scr01.manager 2>/dev/null || true); if [ -n \"$UG\" ]; then chown -R \"$UG\" /data/data/com.scr01.manager/shared_prefs; fi; chmod 660 /data/data/com.scr01.manager/shared_prefs/*.xml 2>/dev/null || true; restorecon -RF /data/data/com.scr01.manager/shared_prefs 2>/dev/null || true; rm -rf /data/local/tmp/scr01_prefs_migrate'");
+            log("Preferences restored successfully.");
+          } catch (re) {
+            log(`Prefs restore warning: ${re.message}`);
+          }
+        }
+      }
+    }
+
     $("btnInstallAll").addEventListener("click", async () => {
       if (!adb || busy) return;
       busy = true;
       setUi("ok", t("statusOk"));
       try {
-        await installUrl("./SCR01-Manager-latest.apk", "SCR01 Manager (Release)", 5, 38, true);
+        await installScr01WithAutoMigrate();
         setProg(46, lang === "vi" ? "Đang cấp đủ quyền hệ thống..." : "Granting permissions...");
         for (const c of PERMISSION_CMDS) {
           try { await shell(c); } catch (_) {}
@@ -688,11 +732,34 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
     });
 
     $("btnDlBat").addEventListener("click", () => {
+      const baseUrl = new URL("./", window.location.href).href;
+      const mgrUrl = `${baseUrl}SCR01-Manager-latest.apk`;
+      const scrootUrl = `${baseUrl}apps/scroot.apk`;
+      const fossifyUrl = `${baseUrl}apps/fossify-messages.apk`;
       const bat = [
         "@echo off",
-        "title SCR Manager Installer",
+        "title SCR Manager One-Click ADB Installer",
+        "set \"TMPDIR=%TEMP%\\scr_mgr_install\"",
+        "if exist \"%TMPDIR%\" rmdir /s /q \"%TMPDIR%\"",
+        "mkdir \"%TMPDIR%\"",
+        "echo [1/4] Checking ADB devices...",
         "adb devices",
-        "adb install -r -d -g SCR01-Manager-latest.apk",
+        "echo [2/4] Downloading SCR01 Manager, SCRoot, and Fossify Messages...",
+        `curl.exe -fL "${mgrUrl}" -o "%TMPDIR%\\SCR01-Manager-latest.apk" || goto :err`,
+        `curl.exe -fL "${scrootUrl}" -o "%TMPDIR%\\scroot.apk" || goto :err`,
+        `curl.exe -fL "${fossifyUrl}" -o "%TMPDIR%\\fossify-messages.apk" || goto :err`,
+        "echo [3/4] Installing APKs...",
+        "adb install -r -d -g \"%TMPDIR%\\SCR01-Manager-latest.apk\" > \"%TMPDIR%\\install_mgr.log\" 2>&1",
+        "type \"%TMPDIR%\\install_mgr.log\"",
+        "findstr /I \"UPDATE_INCOMPATIBLE\" \"%TMPDIR%\\install_mgr.log\" >nul",
+        "if %ERRORLEVEL%==0 (",
+        "  echo Older signature detected - reinstalling Release build...",
+        "  adb uninstall com.scr01.manager",
+        "  adb install -r -d -g \"%TMPDIR%\\SCR01-Manager-latest.apk\" || goto :err",
+        ")",
+        "adb install -r -d \"%TMPDIR%\\scroot.apk\"",
+        "adb install -r -d \"%TMPDIR%\\fossify-messages.apk\"",
+        "echo [4/4] Granting permissions and launching SCR01 Manager...",
         "adb shell pm grant com.scr01.manager android.permission.READ_PHONE_STATE",
         "adb shell pm grant com.scr01.manager android.permission.ACCESS_FINE_LOCATION",
         "adb shell pm grant com.scr01.manager android.permission.ACCESS_COARSE_LOCATION",
@@ -703,7 +770,15 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
         "adb shell appops set com.scr01.manager WRITE_SETTINGS allow",
         "adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow",
         "adb shell am start -n com.scr01.manager/.MainActivity",
-        "pause"
+        "rmdir /s /q \"%TMPDIR%\"",
+        "echo Done!",
+        "pause",
+        "exit /b 0",
+        ":err",
+        "echo Download or install failed!",
+        "if exist \"%TMPDIR%\" rmdir /s /q \"%TMPDIR%\"",
+        "pause",
+        "exit /b 1"
       ].join("\r\n");
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([bat], { type: "application/octet-stream" }));
