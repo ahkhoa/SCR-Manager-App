@@ -50,7 +50,7 @@ Chỉ cần cài **1 file APK duy nhất** là có đủ:
 #### 📦 2 ứng dụng phụ trợ tự động cài kèm qua WebUSB (lưu sẵn tại `apps/` kèm đầy đủ nguồn tác giả)
 | Ứng dụng | Vai trò | Link tải chính thức | Cách cài nhanh |
 | --- | --- | --- | --- |
-| **SCRoot (v1.1.1)** | **Bắt buộc** nếu muốn dùng Root, AdBlock, SMS VN, TTL, bóp băng thông & script tự động | [hackintoanetwork/SCRoot Releases](https://github.com/hackintoanetwork/SCRoot/releases) | Tự động cài kèm khi bấm **`⚡ Cài App`** trên [Trang cài Online](https://ahkhoa.github.io/scr-manager/) |
+| **SCRoot Lite (v1.1.1-lite)** | **Bắt buộc** nếu muốn dùng Root, AdBlock, SMS VN, TTL, bóp băng thông & script tự động. Dựa trên [hackintoanetwork/SCRoot](https://github.com/hackintoanetwork/SCRoot) (PolyForm Noncommercial 1.0.0) — **bỏ vá UI `MHSHome`/Recents, boot nhanh hơn, không lỗi `Repair launcher integration`, tự bật `Run at boot` sau lần Root đầu** | [hackintoanetwork/SCRoot](https://github.com/hackintoanetwork/SCRoot) | Tự động cài kèm khi bấm **`⚡ Cài App`** trên [Trang cài Online](https://ahkhoa.github.io/scr-manager/) |
 | **Fossify Messages (v1.10.3)** | **Khuyến nghị** để đọc/nhắn tin SMS giao diện đầy đủ, nhẹ và sạch quảng cáo | [FossifyOrg/Messages Releases](https://github.com/FossifyOrg/Messages/releases) | Tự động cài kèm khi bấm **`⚡ Cài App`** trên [Trang cài Online](https://ahkhoa.github.io/scr-manager/) |
 
 *(Ghi chú: **`scr01_overview_bridge`** không cần cho SCR01 Manager. Nếu bạn muốn giữ 2 nút Home/Back căn đều y hệt zin SCR01, hãy để module này ở trạng thái tắt.)*
@@ -174,7 +174,7 @@ adb shell am start -n com.scr01.manager/.MainActivity
 #### 📦 Auto-Installed Companion Apps (hosted under `apps/` with full author credits)
 | App | Role | Official Download |
 | --- | --- | --- |
-| **SCRoot (v1.1.1)** | Required for Root, AdBlock, VN SMS fix, TTL, bandwidth control & boot scripts | [hackintoanetwork/SCRoot Releases](https://github.com/hackintoanetwork/SCRoot/releases) |
+| **SCRoot Lite (v1.1.1-lite)** | Required for Root, AdBlock, VN SMS fix, TTL, bandwidth control & boot scripts. Noncommercial Lite build based on [hackintoanetwork/SCRoot](https://github.com/hackintoanetwork/SCRoot) (skips `MHSHome`/Recents patches, faster boot, auto-enables `Run at boot`) | [hackintoanetwork/SCRoot](https://github.com/hackintoanetwork/SCRoot) |
 | **Fossify Messages (v1.10.3)** | Recommended clean SMS client for SCR01 | [FossifyOrg/Messages Releases](https://github.com/FossifyOrg/Messages/releases) |
 
 ---
@@ -208,7 +208,7 @@ adb shell am start -n com.scr01.manager/.MainActivity
 ## 🙏 Credits & Licenses
 * **SCR01-SMS-Receive v0.1.2** — MIT License © 2026 Aaron / Earrmouth.
 * **SCR01-SMS-Vietnam (Nguồn module Fix SMS VN / Vietnam SMS Fix module source)** — [DUY NGUYỄN](https://www.facebook.com/share/1ACSpCZwwE/).
-* **SCRoot** — [hackintoanetwork/SCRoot](https://github.com/hackintoanetwork/SCRoot).
+* **SCRoot Lite v1.1.1-lite** — Noncommercial Lite build derived from [hackintoanetwork/SCRoot](https://github.com/hackintoanetwork/SCRoot) (`Copyright 2026 hackintoanetwork`, PolyForm Noncommercial License 1.0.0).
 * **Fossify Messages** — [FossifyOrg/Messages](https://github.com/FossifyOrg/Messages).
 * **Tango ADB (WebUSB)** — [yume-chan/ya-webadb](https://github.com/yume-chan/ya-webadb).
 
