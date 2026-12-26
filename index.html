@@ -136,10 +136,22 @@
     .stat .v { font-size: 13.5px; font-weight: 700; margin-top: 2px; word-break: break-all; }
 
     .opt-row {
-      display: none; align-items: center; gap: 8px; margin-top: 12px;
+      display: none; align-items: center; gap: 8px; margin-top: 10px;
       font-size: 12.5px; color: var(--muted);
     }
     .opt-row.show { display: flex; }
+
+    /* Post-Install Default Launcher Prompt */
+    .launcher-prompt {
+      display: none; margin-top: 14px; padding: 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(99, 102, 241, 0.14));
+      border: 1px solid rgba(56, 189, 248, 0.36);
+    }
+    .launcher-prompt.show { display: block; }
+    .launcher-prompt h4 { font-size: 14px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+    .launcher-prompt p { font-size: 12.5px; color: #cbd5e1; margin-bottom: 11px; }
+    .launcher-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
     /* Progress Bar */
     .progress-wrap { display: none; margin-top: 16px; flex-direction: column; gap: 6px; }
@@ -265,6 +277,11 @@
         <button id="btnUninstallAll" class="btn btn-danger" type="button" disabled data-i18n="btnUninstallAll">🗑 Gỡ cài đặt</button>
       </div>
 
+      <label id="optForceMgrRow" class="opt-row">
+        <input id="chkForceMgr" type="checkbox" />
+        <span data-i18n="chkForceMgr">Cài đè lại SCR01 Manager dù đã có bản hiện tại</span>
+      </label>
+
       <label id="optFossifyRow" class="opt-row">
         <input id="chkRemoveFossify" type="checkbox" />
         <span data-i18n="chkFossify">Gỡ luôn ứng dụng Fossify Messages khi gỡ cài đặt</span>
@@ -279,11 +296,34 @@
         </div>
       </div>
 
+      <!-- Inline Default Launcher Prompt (shown after install if not yet default Home) -->
+      <div id="launcherPrompt" class="launcher-prompt">
+        <h4 data-i18n="launcherTitle">🏠 Đặt SCR01 Manager làm màn hình chính (Launcher mặc định)?</h4>
+        <p data-i18n="launcherDesc">Giúp nút Home tròn luôn quay về SCR01 Manager. Bạn vẫn có thể quay về MHSHome gốc bất cứ lúc nào trong Tab Tổng quan.</p>
+        <div class="launcher-actions">
+          <button id="btnSetHomeYes" class="btn btn-primary btn-sm" type="button" data-i18n="btnSetHomeYes">✅ Đặt làm Launcher chính</button>
+          <button id="btnSetHomeLater" class="btn btn-sm" type="button" data-i18n="btnSetHomeLater">Để sau (chỉ mở app)</button>
+        </div>
+      </div>
+
       <div id="openRow" class="open-row">
         <button id="btnOpenApp" class="btn btn-sm" type="button" data-i18n="btnOpenApp">▶ Mở SCR01 Manager</button>
         <button id="btnRebootDev" class="btn btn-sm" type="button" data-i18n="btnReboot">🔄 Khởi động lại SCR01</button>
       </div>
     </section>
+
+    <!-- Collapsible Post-Install User Guide (auto-expands after install finishes) -->
+    <details id="postGuidePanel">
+      <summary><span data-i18n="postGuideTitle">📖 Hướng dẫn sử dụng sau khi cài xong</span><span>▾</span></summary>
+      <div class="panel-body">
+        <ol style="padding-left:18px;display:grid;gap:7px;">
+          <li data-i18n-html="pg1">Mở ứng dụng <strong>SCRoot</strong> để kích hoạt quyền Root (chờ khoảng <strong>15–35 giây</strong>; sau mỗi lần khởi động lại máy cũng chờ ~15–35 giây để Root tự bật).</li>
+          <li data-i18n-html="pg2">Đặt <strong>SCR01 Manager</strong> làm màn hình chính (ngay ở hộp thoại hỏi phía trên hoặc vào <strong>Tab Tổng quan → Launcher mặc định → SCR01</strong>). <strong>Cảnh báo:</strong> KHÔNG tắt hoặc gỡ <code>MHSHome</code> gốc vì nó quản lý modem 5G của máy.</li>
+          <li data-i18n-html="pg3"><strong>Nhắn tin SMS 4 nhà mạng VN:</strong> vào <strong>Tab Tin nhắn</strong> để app tự cập nhật cấu hình khi đổi SIM (khởi động lại 1 lần nếu có yêu cầu). Dùng nút <strong>Mở Fossify Messages</strong> để đọc và nhắn tin.</li>
+          <li data-i18n-html="pg4"><strong>Mục nên xem thêm:</strong> <strong>Tab Tweak → 📖 HDSD</strong> (hướng dẫn chi tiết &amp; bảng màu an toàn), <strong>Tab Tiện ích → 🌐 Web Quản trị</strong> (<code>http://192.168.1.2</code>), <strong>Tab Tiện ích → Góp Ý</strong> (góp ý 2 chiều với Admin), và nút <strong>Gỡ cài đặt</strong> trên web / cuối Tab Tweak khi muốn về nguyên bản.</li>
+        </ol>
+      </div>
+    </details>
 
     <!-- Collapsible Step-by-Step USB Debugging Guide -->
     <details>
@@ -369,9 +409,20 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
         kModel: "Thiết bị",
         kBatt: "Pin",
         btnInstallAll: "⚡ Cài App",
-        btnUpdateAll: "⚡ Cập nhật App (giữ config cũ)",
+        btnUpdateAll: "⚡ Cập nhật / Cài phần còn thiếu",
+        btnAllDone: "✅ Đã đủ bộ — Kiểm tra quyền",
         btnUninstallAll: "🗑 Gỡ cài đặt",
+        chkForceMgr: "Cài đè lại SCR01 Manager dù đã có bản hiện tại",
         chkFossify: "Gỡ luôn ứng dụng Fossify Messages khi gỡ cài đặt",
+        launcherTitle: "🏠 Đặt SCR01 Manager làm màn hình chính (Launcher mặc định)?",
+        launcherDesc: "Giúp nút Home tròn luôn quay về SCR01 Manager. Bạn vẫn có thể quay về MHSHome gốc bất cứ lúc nào trong Tab Tổng quan.",
+        btnSetHomeYes: "✅ Đặt làm Launcher chính",
+        btnSetHomeLater: "Để sau (chỉ mở app)",
+        postGuideTitle: "📖 Hướng dẫn sử dụng sau khi cài xong",
+        pg1: "Mở ứng dụng <strong>SCRoot</strong> để kích hoạt quyền Root (chờ khoảng <strong>15–35 giây</strong>; sau mỗi lần khởi động lại máy cũng chờ ~15–35 giây để Root tự bật).",
+        pg2: "Đặt <strong>SCR01 Manager</strong> làm màn hình chính (ngay ở hộp thoại hỏi phía trên hoặc vào <strong>Tab Tổng quan → Launcher mặc định → SCR01</strong>). <strong>Cảnh báo:</strong> KHÔNG tắt hoặc gỡ <code>MHSHome</code> gốc vì nó quản lý modem 5G của máy.",
+        pg3: "<strong>Nhắn tin SMS 4 nhà mạng VN:</strong> vào <strong>Tab Tin nhắn</strong> để app tự cập nhật cấu hình khi đổi SIM (khởi động lại 1 lần nếu có yêu cầu). Dùng nút <strong>Mở Fossify Messages</strong> để đọc và nhắn tin.",
+        pg4: "<strong>Mục nên xem thêm:</strong> <strong>Tab Tweak → 📖 HDSD</strong> (hướng dẫn chi tiết &amp; bảng màu an toàn), <strong>Tab Tiện ích → 🌐 Web Quản trị</strong> (<code>http://192.168.1.2</code>), <strong>Tab Tiện ích → Góp Ý</strong> (góp ý 2 chiều với Admin), và nút <strong>Gỡ cài đặt</strong> trên web / cuối Tab Tweak khi muốn về nguyên bản.",
         btnOpenApp: "▶ Mở SCR01 Manager",
         btnReboot: "🔄 Khởi động lại SCR01",
         guideTitle: "❓ Cách bật USB Debugging trên SCR01 (15 giây)",
@@ -406,9 +457,20 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
         kModel: "Device",
         kBatt: "Battery",
         btnInstallAll: "⚡ Install App",
-        btnUpdateAll: "⚡ Update App (keep config)",
+        btnUpdateAll: "⚡ Update / Install Missing",
+        btnAllDone: "✅ All Installed — Verify Permissions",
         btnUninstallAll: "🗑 Uninstall",
+        chkForceMgr: "Force reinstall SCR01 Manager even if up to date",
         chkFossify: "Also uninstall Fossify Messages",
+        launcherTitle: "🏠 Set SCR01 Manager as default Home launcher?",
+        launcherDesc: "Keeps the Home button returning to SCR01 Manager. You can switch back to stock MHSHome anytime in Dashboard.",
+        btnSetHomeYes: "✅ Set as Default Launcher",
+        btnSetHomeLater: "Later (just open app)",
+        postGuideTitle: "📖 Post-Install Quick Guide",
+        pg1: "Open <strong>SCRoot</strong> to activate Root (wait <strong>15–35 seconds</strong>; after each reboot also wait ~15–35s for Root to initialize).",
+        pg2: "Set <strong>SCR01 Manager</strong> as default launcher (using the prompt above or <strong>Dashboard → Default Launcher → SCR01</strong>). <strong>Warning:</strong> Do NOT disable or uninstall stock <code>MHSHome</code> (it controls the 5G modem).",
+        pg3: "<strong>Vietnam SMS (4 carriers):</strong> open the <strong>Messages tab</strong> so the app auto-configures on SIM swap (reboot once if prompted). Use <strong>Open Fossify Messages</strong> to read/send SMS.",
+        pg4: "<strong>More to explore:</strong> <strong>Tweaks → 📖 Guide</strong> (detailed docs &amp; safety badges), <strong>Tools → 🌐 Web Admin</strong> (<code>http://192.168.1.2</code>), <strong>Tools → Feedback</strong> (2-way replies), and <strong>Uninstall</strong> on this page or bottom of Tweaks to restore stock.",
         btnOpenApp: "▶ Open SCR01 Manager",
         btnReboot: "🔄 Reboot SCR01",
         guideTitle: "❓ How to enable USB Debugging on SCR01 (15s)",
@@ -439,10 +501,21 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
       "appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow",
     ];
 
+    const TARGET_MGR_CODE = 1;
+    const TARGET_MGR_VER = "1.0.0";
+
     let lang = "vi";
     let adb = null;
     let busy = false;
-    let pkgFlags = { mgr: false, scroot: false, fossify: false };
+    let pkgFlags = {
+      mgr: false,
+      mgrCode: 0,
+      mgrVer: "",
+      mgrDebug: false,
+      scroot: false,
+      fossify: false,
+      isDefaultHome: false
+    };
 
     const $ = (id) => document.getElementById(id);
     const t = (k) => (I18N[lang] && I18N[lang][k]) || k;
@@ -451,6 +524,17 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
       const box = $("logOut");
       box.textContent += `\n[${new Date().toLocaleTimeString()}] ${msg}`;
       box.scrollTop = box.scrollHeight;
+    }
+
+    function updateInstallBtnLabel() {
+      const allReady = pkgFlags.mgr && !pkgFlags.mgrDebug && pkgFlags.mgrCode >= TARGET_MGR_CODE && pkgFlags.scroot && pkgFlags.fossify;
+      if (allReady) {
+        $("btnInstallAll").textContent = t("btnAllDone");
+      } else if (pkgFlags.mgr) {
+        $("btnInstallAll").textContent = t("btnUpdateAll");
+      } else {
+        $("btnInstallAll").textContent = t("btnInstallAll");
+      }
     }
 
     function applyLang(next) {
@@ -462,7 +546,7 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
       document.querySelectorAll("[data-i18n-html]").forEach((el) => el.innerHTML = t(el.dataset.i18nHtml));
       if (adb) {
         $("connText").textContent = t("statusOk");
-        $("btnInstallAll").textContent = pkgFlags.mgr ? t("btnUpdateAll") : t("btnInstallAll");
+        updateInstallBtnLabel();
       }
     }
     $("btnVi").addEventListener("click", () => applyLang("vi"));
@@ -496,8 +580,10 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
       $("btnInstallAll").disabled = !connected || busy;
       $("btnUninstallAll").disabled = !connected || busy;
       $("deviceGrid").classList.toggle("show", connected);
+      $("optForceMgrRow").classList.toggle("show", connected && pkgFlags.mgr && !pkgFlags.mgrDebug);
       $("optFossifyRow").classList.toggle("show", connected);
       $("openRow").classList.toggle("show", connected && pkgFlags.mgr);
+      if (!connected) $("launcherPrompt").classList.remove("show");
     }
 
     function setProg(pct, label, danger = false) {
@@ -530,28 +616,40 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
 
     async function refreshInfo() {
       if (!adb) return;
-      const [model, androidVer, batt, pkgs, mgrDump] = await Promise.all([
+      const [model, androidVer, batt, pkgs, mgrDump, homeOut] = await Promise.all([
         shell("getprop ro.product.model"),
         shell("getprop ro.build.version.release"),
         shell("dumpsys battery"),
         shell("pm list packages"),
-        shell("dumpsys package com.scr01.manager | grep -m1 versionName || true")
+        shell("dumpsys package com.scr01.manager | grep -E 'versionCode=|versionName=|pkgFlags=' || true"),
+        shell("cmd role get-role-holders android.app.role.HOME 2>/dev/null || cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME 2>/dev/null || true")
       ]);
       const lv = (batt.match(/level:\s*(\d+)/i) || [])[1];
-      const ver = (mgrDump.match(/versionName=([^\s]+)/) || [])[1];
+      const mgrVer = (mgrDump.match(/versionName=([^\s]+)/) || [])[1] || "";
+      const mgrCode = parseInt((mgrDump.match(/versionCode=(\d+)/) || [])[1] || "0", 10);
+      const mgrDebug = /DEBUGGABLE/i.test(mgrDump);
+      const isDefaultHome = /com\.scr01\.manager/.test(homeOut);
       pkgFlags = {
         mgr: pkgs.includes("package:com.scr01.manager"),
+        mgrCode,
+        mgrVer,
+        mgrDebug,
         scroot: pkgs.includes("package:com.scr01.scroot"),
-        fossify: pkgs.includes("package:org.fossify.messages")
+        fossify: pkgs.includes("package:org.fossify.messages"),
+        isDefaultHome
       };
       $("devModel").textContent = model || "SCR01";
       $("devAndroid").textContent = androidVer ? `Android ${androidVer}` : "Android";
       $("devBatt").textContent = lv ? `${lv}%` : "—";
       $("devSerial").textContent = adb.serial || "—";
-      $("stMgr").textContent = pkgFlags.mgr ? `✅ v${ver || "1.0.0"}` : (lang === "vi" ? "Chưa cài" : "Not installed");
+      $("stMgr").textContent = pkgFlags.mgr
+        ? `✅ v${mgrVer || TARGET_MGR_VER}${mgrDebug ? " (Debug)" : ""}${isDefaultHome ? " • 🏠" : ""}`
+        : (lang === "vi" ? "Chưa cài" : "Not installed");
       $("stComp").textContent = `${pkgFlags.scroot ? "✅" : "○"} SCRoot • ${pkgFlags.fossify ? "✅" : "○"} Fossify`;
-      $("btnInstallAll").textContent = pkgFlags.mgr ? t("btnUpdateAll") : t("btnInstallAll");
+      $("optForceMgrRow").classList.toggle("show", pkgFlags.mgr && !pkgFlags.mgrDebug);
+      updateInstallBtnLabel();
       $("openRow").classList.toggle("show", pkgFlags.mgr);
+      if (isDefaultHome) $("launcherPrompt").classList.remove("show");
     }
 
     async function installUrl(url, label, basePct, spanPct, grantAll = false) {
@@ -680,27 +778,59 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
       if (!adb || busy) return;
       busy = true;
       setUi("ok", t("statusOk"));
+      $("launcherPrompt").classList.remove("show");
       try {
-        await installScr01WithAutoMigrate();
-        setProg(46, lang === "vi" ? "Đang cấp đủ quyền hệ thống..." : "Granting permissions...");
+        await refreshInfo();
+        const installedItems = [];
+        const skippedItems = [];
+        const forceMgr = Boolean($("chkForceMgr")?.checked);
+        const needMgr = !pkgFlags.mgr || pkgFlags.mgrDebug || pkgFlags.mgrCode < TARGET_MGR_CODE || forceMgr;
+
+        if (needMgr) {
+          await installScr01WithAutoMigrate();
+          installedItems.push("SCR01 Manager");
+        } else {
+          log(`SCR01 Manager v${pkgFlags.mgrVer || TARGET_MGR_VER} (Release) already installed — skipped.`);
+          setProg(38, lang === "vi" ? "SCR01 Manager đã có bản mới nhất — bỏ qua." : "SCR01 Manager already up to date — skipped.");
+          skippedItems.push("SCR01 Manager");
+        }
+
+        setProg(46, lang === "vi" ? "Đang kiểm tra & cấp đủ quyền hệ thống..." : "Verifying & granting permissions...");
         for (const c of PERMISSION_CMDS) {
           try { await shell(c); } catch (_) {}
         }
 
         if (!pkgFlags.scroot) {
           await installUrl("./apps/scroot.apk", "SCRoot v1.1.1", 50, 28, false);
+          installedItems.push("SCRoot");
         } else {
           log("SCRoot already installed — skipped.");
+          setProg(76, lang === "vi" ? "SCRoot đã cài sẵn — bỏ qua." : "SCRoot already installed — skipped.");
+          skippedItems.push("SCRoot");
         }
 
         if (!pkgFlags.fossify) {
           await installUrl("./apps/fossify-messages.apk", "Fossify Messages v1.10.3", 80, 18, false);
+          installedItems.push("Fossify Messages");
         } else {
           log("Fossify Messages already installed — skipped.");
+          setProg(96, lang === "vi" ? "Fossify Messages đã cài sẵn — bỏ qua." : "Fossify Messages already installed — skipped.");
+          skippedItems.push("Fossify Messages");
         }
 
-        setProg(100, lang === "vi" ? "✅ Hoàn tất! Toàn bộ ứng dụng đã sẵn sàng." : "✅ Complete! All apps are ready.");
+        const parts = [];
+        if (installedItems.length) parts.push(`${lang === "vi" ? "Đã cài" : "Installed"}: ${installedItems.join(", ")}`);
+        if (skippedItems.length) parts.push(`${lang === "vi" ? "Đã bỏ qua (có sẵn)" : "Skipped"}: ${skippedItems.join(", ")}`);
+        setProg(100, `✅ ${lang === "vi" ? "Hoàn tất!" : "Done!"} ${parts.join(" • ")}`);
+        log(`Install summary -> ${parts.join(" | ")}`);
+
         await refreshInfo();
+        $("postGuidePanel").open = true;
+        if (pkgFlags.mgr && !pkgFlags.isDefaultHome) {
+          const lp = $("launcherPrompt");
+          lp.classList.add("show");
+          lp.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
       } catch (e) {
         setProg(0, `❌ ${e.message}`, true);
         log(`Install error: ${e.message}`);
@@ -709,6 +839,37 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
         busy = false;
         if (adb) setUi("ok", t("statusOk"));
       }
+    });
+
+    $("btnSetHomeYes").addEventListener("click", async () => {
+      if (!adb || busy) return;
+      try {
+        log("Setting SCR01 Manager as default Home launcher...");
+        await shell("cmd role add-role-holder --user 0 android.app.role.HOME com.scr01.manager || true");
+        await shell("cmd package set-home-activity com.scr01.manager/.MainActivity || true");
+        await shell("am start -a android.intent.action.MAIN -c android.intent.category.HOME -n com.scr01.manager/.MainActivity || true");
+        $("launcherPrompt").classList.remove("show");
+        showConnHint(
+          lang === "vi"
+            ? "✅ Đã đặt <strong>SCR01 Manager</strong> làm màn hình chính mặc định!"
+            : "✅ <strong>SCR01 Manager</strong> is now set as the default Home launcher!",
+          "✅"
+        );
+        log("Default launcher set to com.scr01.manager.");
+        await refreshInfo();
+      } catch (e) {
+        log(`Set default launcher error: ${e.message}`);
+        $("logPanel").open = true;
+      }
+    });
+
+    $("btnSetHomeLater").addEventListener("click", async () => {
+      $("launcherPrompt").classList.remove("show");
+      if (!adb) return;
+      try {
+        await shell("am start -n com.scr01.manager/.MainActivity || true");
+        log("Opened SCR01 Manager (kept current default launcher).");
+      } catch (_) {}
     });
 
     // ONE button cleanly restores MHSHome, removes tweaks/modules, uninstalls SCR01 Manager + SCRoot (+ optional Fossify)
@@ -799,11 +960,8 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
         "mkdir \"%TMPDIR%\"",
         "echo [1/4] Checking ADB devices...",
         "adb devices",
-        "echo [2/4] Downloading SCR01 Manager, SCRoot, and Fossify Messages...",
+        "echo [2/4] Downloading & installing SCR01 Manager (if missing or older)...",
         `curl.exe -fL "${mgrUrl}" -o "%TMPDIR%\\SCR01-Manager-latest.apk" || goto :err`,
-        `curl.exe -fL "${scrootUrl}" -o "%TMPDIR%\\scroot.apk" || goto :err`,
-        `curl.exe -fL "${fossifyUrl}" -o "%TMPDIR%\\fossify-messages.apk" || goto :err`,
-        "echo [3/4] Installing APKs...",
         "adb install -r -d -g \"%TMPDIR%\\SCR01-Manager-latest.apk\" > \"%TMPDIR%\\install_mgr.log\" 2>&1",
         "type \"%TMPDIR%\\install_mgr.log\"",
         "findstr /I \"UPDATE_INCOMPATIBLE\" \"%TMPDIR%\\install_mgr.log\" >nul",
@@ -812,9 +970,20 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
         "  adb uninstall com.scr01.manager",
         "  adb install -r -d -g \"%TMPDIR%\\SCR01-Manager-latest.apk\" || goto :err",
         ")",
-        "adb install -r -d \"%TMPDIR%\\scroot.apk\"",
-        "adb install -r -d \"%TMPDIR%\\fossify-messages.apk\"",
-        "echo [4/4] Granting permissions and launching SCR01 Manager...",
+        "echo [3/4] Checking companion apps (skipping already installed)...",
+        "adb shell pm list packages com.scr01.scroot | findstr /C:\"package:com.scr01.scroot\" >nul",
+        "if errorlevel 1 (",
+        `  curl.exe -fL "${scrootUrl}" -o "%TMPDIR%\\scroot.apk" && adb install -r -d "%TMPDIR%\\scroot.apk"`,
+        ") else (",
+        "  echo SCRoot already installed - skipped.",
+        ")",
+        "adb shell pm list packages org.fossify.messages | findstr /C:\"package:org.fossify.messages\" >nul",
+        "if errorlevel 1 (",
+        `  curl.exe -fL "${fossifyUrl}" -o "%TMPDIR%\\fossify-messages.apk" && adb install -r -d "%TMPDIR%\\fossify-messages.apk"`,
+        ") else (",
+        "  echo Fossify Messages already installed - skipped.",
+        ")",
+        "echo [4/4] Granting permissions...",
         "adb shell pm grant com.scr01.manager android.permission.READ_PHONE_STATE",
         "adb shell pm grant com.scr01.manager android.permission.ACCESS_FINE_LOCATION",
         "adb shell pm grant com.scr01.manager android.permission.ACCESS_COARSE_LOCATION",
@@ -824,7 +993,14 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
         "adb shell appops set com.scr01.manager GET_USAGE_STATS allow",
         "adb shell appops set com.scr01.manager WRITE_SETTINGS allow",
         "adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow",
-        "adb shell am start -n com.scr01.manager/.MainActivity",
+        "set /p SETHOME=Dat SCR01 Manager lam man hinh chinh (Launcher mac dinh)? (Y/N): ",
+        "if /I \"%SETHOME%\"==\"Y\" (",
+        "  adb shell cmd role add-role-holder --user 0 android.app.role.HOME com.scr01.manager",
+        "  adb shell cmd package set-home-activity com.scr01.manager/.MainActivity",
+        "  adb shell am start -a android.intent.action.MAIN -c android.intent.category.HOME -n com.scr01.manager/.MainActivity",
+        ") else (",
+        "  adb shell am start -n com.scr01.manager/.MainActivity",
+        ")",
         "rmdir /s /q \"%TMPDIR%\"",
         "echo Done!",
         "pause",
