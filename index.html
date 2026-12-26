@@ -313,9 +313,10 @@
       <!-- Inline Reboot / Reset Notice (shown after install or uninstall) -->
       <div id="rebootPrompt" class="launcher-prompt reboot">
         <h4 data-i18n="rebootTitle">🔄 Hoàn tất — Hãy khởi động lại (Reset) máy SCR01 ngay!</h4>
-        <p data-i18n="rebootDesc">Khởi động lại máy giúp hệ thống nạp đầy đủ quyền, dịch vụ nền và cấu hình mới ổn định nhất.</p>
+        <p data-i18n-html="rebootDesc">Khởi động lại máy giúp nạp đầy đủ quyền &amp; dịch vụ nền. <strong>Lần cài đầu:</strong> bấm <strong>⚡ Mở SCRoot</strong> để bật <code>Run at boot</code> &amp; kích hoạt Root 1 lần trước khi khởi động lại.</p>
         <div class="launcher-actions">
           <button id="btnRebootPromptNow" class="btn btn-primary btn-sm" type="button" data-i18n="btnRebootNow">🔄 Khởi động lại SCR01 ngay</button>
+          <button id="btnOpenScrootNow" class="btn btn-sm" type="button" data-i18n="btnOpenScroot">⚡ Mở SCRoot</button>
         </div>
       </div>
 
@@ -353,9 +354,22 @@
     </details>
 
     <!-- Collapsible Manual Fallback -->
-    <details>
+    <details id="manualPanel">
       <summary><span data-i18n="manualTitle">💻 Dự phòng: Cài thủ công bằng ADB (.bat)</span><span>▾</span></summary>
-      <div class="panel-body" style="display:grid;gap:10px;">
+      <div class="panel-body" style="display:grid;gap:12px;">
+        <div style="background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.3);border-radius:12px;padding:11px 13px;font-size:12.5px;color:#e2e8f0;line-height:1.6;">
+          <div style="font-weight:800;color:#86efac;margin-bottom:4px;" data-i18n="mOpt1Title">Cách 1 — Chạy file .bat tự động (Khuyên dùng • KHÔNG cần tải sẵn file APK)</div>
+          <ol style="padding-left:18px;display:grid;gap:4px;">
+            <li data-i18n-html="mOpt1s1">File <code>install_scr_manager.bat</code> sẽ <strong>tự động tải</strong> cả 3 APK (<em>SCR01 Manager, SCRoot, Fossify</em>) từ trang web này vào thư mục tạm <code>%TEMP%</code> — <strong>bạn KHÔNG cần tải trước APK</strong>. Tự bỏ qua app nào máy đã có sẵn, cấp 9 quyền, miễn tối ưu pin cho SCRoot, hỏi đặt Launcher chính và hỏi khởi động lại máy.</li>
+            <li data-i18n-html="mOpt1s2">Chỉ cần máy tính có <strong>Internet</strong> và công cụ <code>adb.exe</code>: tải <a href="https://developer.android.com/tools/releases/platform-tools" target="_blank" rel="noopener"><strong>Android Platform-Tools (Google)</strong></a> → giải nén → chép file <code>install_scr_manager.bat</code> vào <strong>cùng thư mục chứa <code>adb.exe</code></strong> rồi nhấn đúp để chạy.</li>
+          </ol>
+        </div>
+
+        <div style="background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.24);border-radius:12px;padding:11px 13px;font-size:12.5px;color:#e2e8f0;line-height:1.6;">
+          <div style="font-weight:800;color:#7dd3fc;margin-bottom:4px;" data-i18n="mOpt2Title">Cách 2 — Tự tải APK lẻ &amp; gõ lệnh ADB thủ công</div>
+          <div data-i18n-html="mOpt2Desc">Tải file <code>SCR01-Manager-latest.apk</code> bằng nút bên dưới, đặt <strong>cùng thư mục với <code>adb.exe</code></strong> rồi mở CMD chạy bộ lệnh:</div>
+        </div>
+
         <pre id="adbBox" class="cmd">adb install -r -d -g SCR01-Manager-latest.apk
 adb shell pm grant com.scr01.manager android.permission.READ_PHONE_STATE
 adb shell pm grant com.scr01.manager android.permission.ACCESS_FINE_LOCATION
@@ -367,8 +381,9 @@ adb shell appops set com.scr01.manager GET_USAGE_STATS allow
 adb shell appops set com.scr01.manager WRITE_SETTINGS allow
 adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="btnDlBat" class="btn btn-primary btn-sm" type="button" data-i18n="btnBat">⬇ Tải file .bat tự cài</button>
+          <a class="btn btn-sm" href="./SCR01-Manager-latest.apk" download="SCR01-Manager-latest.apk" data-i18n="btnDlApk">⬇ Tải SCR01-Manager-latest.apk</a>
           <button id="btnCopyAdb" class="btn btn-sm" type="button" data-i18n="btnCopy">📋 Copy lệnh ADB</button>
-          <button id="btnDlBat" class="btn btn-sm" type="button" data-i18n="btnBat">⬇ Tải file .bat tự cài</button>
         </div>
       </div>
     </details>
@@ -433,8 +448,9 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
         btnSetHomeYes: "✅ Đặt làm Launcher chính",
         btnSetHomeLater: "Để sau (chỉ mở app)",
         rebootTitle: "🔄 Hoàn tất — Hãy khởi động lại (Reset) máy SCR01 ngay!",
-        rebootDesc: "Khởi động lại máy giúp hệ thống nạp đầy đủ quyền, dịch vụ nền và cấu hình mới ổn định nhất.",
+        rebootDesc: "Khởi động lại máy giúp nạp đầy đủ quyền &amp; dịch vụ nền. <strong>Lần cài đầu:</strong> bấm <strong>⚡ Mở SCRoot</strong> để bật <code>Run at boot</code> &amp; kích hoạt Root 1 lần trước khi khởi động lại.",
         btnRebootNow: "🔄 Khởi động lại SCR01 ngay",
+        btnOpenScroot: "⚡ Mở SCRoot",
         postGuideTitle: "📖 Hướng dẫn sử dụng sau khi cài xong",
         pg0: "<strong>Khởi động lại (Reset) máy SCR01 ngay sau khi cài xong</strong> để hệ thống nạp đầy đủ quyền và dịch vụ nền ổn định nhất.",
         pg1: "Mở ứng dụng <strong>SCRoot</strong> để kích hoạt quyền Root (chờ khoảng <strong>15–35 giây</strong>; sau mỗi lần khởi động lại máy cũng chờ ~15–35 giây để Root tự bật).",
@@ -449,6 +465,12 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
         g3: "Vào <strong>Developer Options → bật USB Debugging</strong>, cắm cáp dữ liệu vào máy tính rồi bấm <strong>Kết nối SCR01</strong>.",
         g4: "Trên Windows nếu báo bận cổng USB, chạy <code>adb kill-server</code> rồi bấm kết nối lại.",
         manualTitle: "💻 Dự phòng: Cài thủ công bằng ADB (.bat)",
+        mOpt1Title: "Cách 1 — Chạy file .bat tự động (Khuyên dùng • KHÔNG cần tải sẵn file APK)",
+        mOpt1s1: "File <code>install_scr_manager.bat</code> sẽ <strong>tự động tải</strong> cả 3 APK (<em>SCR01 Manager, SCRoot, Fossify</em>) từ trang web này vào thư mục tạm <code>%TEMP%</code> — <strong>bạn KHÔNG cần tải trước APK</strong>. Tự bỏ qua app nào máy đã có sẵn, cấp 9 quyền, miễn tối ưu pin cho SCRoot, hỏi đặt Launcher chính và hỏi khởi động lại máy.",
+        mOpt1s2: "Chỉ cần máy tính có <strong>Internet</strong> và công cụ <code>adb.exe</code>: tải <a href=\"https://developer.android.com/tools/releases/platform-tools\" target=\"_blank\" rel=\"noopener\"><strong>Android Platform-Tools (Google)</strong></a> → giải nén → chép file <code>install_scr_manager.bat</code> vào <strong>cùng thư mục chứa <code>adb.exe</code></strong> rồi nhấn đúp để chạy.",
+        mOpt2Title: "Cách 2 — Tự tải APK lẻ & gõ lệnh ADB thủ công",
+        mOpt2Desc: "Tải file <code>SCR01-Manager-latest.apk</code> bằng nút bên dưới, đặt <strong>cùng thư mục với <code>adb.exe</code></strong> rồi mở CMD chạy bộ lệnh:",
+        btnDlApk: "⬇ Tải SCR01-Manager-latest.apk",
         btnCopy: "📋 Copy lệnh ADB",
         btnCopied: "✅ Đã copy!",
         btnBat: "⬇ Tải file .bat tự cài",
@@ -485,8 +507,9 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
         btnSetHomeYes: "✅ Set as Default Launcher",
         btnSetHomeLater: "Later (just open app)",
         rebootTitle: "🔄 Complete — Please restart (reboot) your SCR01 now!",
-        rebootDesc: "Rebooting ensures all permissions, background services, and new configurations initialize cleanly.",
+        rebootDesc: "Rebooting ensures permissions &amp; background services load cleanly. <strong>First-time setup:</strong> tap <strong>⚡ Open SCRoot</strong> to enable <code>Run at boot</code> &amp; activate Root once before rebooting.",
         btnRebootNow: "🔄 Reboot SCR01 Now",
+        btnOpenScroot: "⚡ Open SCRoot",
         postGuideTitle: "📖 Post-Install Quick Guide",
         pg0: "<strong>Restart (reboot) your SCR01 right after installation finishes</strong> so all permissions and background services load cleanly.",
         pg1: "Open <strong>SCRoot</strong> to activate Root (wait <strong>15–35 seconds</strong>; after each reboot also wait ~15–35s for Root to initialize).",
@@ -501,6 +524,12 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
         g3: "Open <strong>Developer Options → enable USB Debugging</strong>, plug in a data USB cable, then click <strong>Connect SCR01</strong>.",
         g4: "On Windows, if USB is busy, run <code>adb kill-server</code> and reconnect.",
         manualTitle: "💻 Fallback: Manual ADB Install (.bat)",
+        mOpt1Title: "Option 1 — Auto .bat script (Recommended • NO pre-downloaded APKs needed)",
+        mOpt1s1: "<code>install_scr_manager.bat</code> <strong>automatically downloads</strong> all 3 APKs (<em>SCR01 Manager, SCRoot, Fossify</em>) from this site into <code>%TEMP%</code> — <strong>no manual APK download required</strong>. Skips already-installed apps, grants 9 permissions, whitelists SCRoot, asks for default Launcher, and prompts to reboot.",
+        mOpt1s2: "You only need <strong>Internet</strong> and <code>adb.exe</code>: download <a href=\"https://developer.android.com/tools/releases/platform-tools\" target=\"_blank\" rel=\"noopener\"><strong>Android Platform-Tools (Google)</strong></a> → unzip → put <code>install_scr_manager.bat</code> in the <strong>same folder as <code>adb.exe</code></strong> and double-click to run.",
+        mOpt2Title: "Option 2 — Manual APK download & ADB commands",
+        mOpt2Desc: "Download <code>SCR01-Manager-latest.apk</code> below, place it in the <strong>same folder as <code>adb.exe</code></strong>, then run:",
+        btnDlApk: "⬇ Download SCR01-Manager-latest.apk",
         btnCopy: "📋 Copy ADB Commands",
         btnCopied: "✅ Copied!",
         btnBat: "⬇ Download Windows .bat",
@@ -826,13 +855,23 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
           try { await shell(c); } catch (_) {}
         }
 
+        let scrootJustInstalled = false;
         if (!pkgFlags.scroot) {
           await installUrl("./apps/scroot.apk", "SCRoot v1.1.1", 50, 28, false);
           installedItems.push("SCRoot");
+          scrootJustInstalled = true;
         } else {
           log("SCRoot already installed — skipped.");
           setProg(76, lang === "vi" ? "SCRoot đã cài sẵn — bỏ qua." : "SCRoot already installed — skipped.");
           skippedItems.push("SCRoot");
+        }
+        // Allow SCRoot to run at boot & exempt from Doze battery killer
+        for (const c of [
+          "cmd appops set com.scr01.scroot RUN_IN_BACKGROUND allow || true",
+          "cmd appops set com.scr01.scroot RUN_ANY_IN_BACKGROUND allow || true",
+          "dumpsys deviceidle whitelist +com.scr01.scroot || true"
+        ]) {
+          try { await shell(c); } catch (_) {}
         }
 
         if (!pkgFlags.fossify) {
@@ -849,6 +888,13 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
         if (skippedItems.length) parts.push(`${lang === "vi" ? "Đã bỏ qua (có sẵn)" : "Skipped"}: ${skippedItems.join(", ")}`);
         setProg(100, `✅ ${lang === "vi" ? "Hoàn tất! 🔄 Hãy khởi động lại (Reset) máy SCR01 ngay!" : "Done! 🔄 Please restart your SCR01 now!"} ${parts.join(" • ")}`);
         log(`Install summary -> ${parts.join(" | ")}`);
+
+        if (scrootJustInstalled) {
+          try {
+            await shell("am start -n com.scr01.scroot/.MainActivity || true");
+            log("Opened SCRoot on SCR01 so user can toggle Run at boot & activate Root once.");
+          } catch (_) {}
+        }
 
         await refreshInfo();
         $("postGuidePanel").open = true;
@@ -874,17 +920,27 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
       if (!adb || busy) return;
       try {
         log("Setting SCR01 Manager as default Home launcher...");
-        await shell("cmd role add-role-holder --user 0 android.app.role.HOME com.scr01.manager || true");
-        await shell("cmd package set-home-activity com.scr01.manager/.MainActivity || true");
-        await shell("am start -a android.intent.action.MAIN -c android.intent.category.HOME -n com.scr01.manager/.MainActivity || true");
+        for (const cmd of [
+          "cmd role set-bypassing-role-qualification true || true",
+          "cmd role remove-role-holder --user 0 android.app.role.HOME com.samsung.android.mhshome || true",
+          "cmd role add-role-holder --user 0 android.app.role.HOME com.scr01.manager || true",
+          "cmd package set-home-activity --user 0 com.scr01.manager/.MainActivity || cmd package set-home-activity com.scr01.manager/.MainActivity || true",
+          "settings put secure scr01_prefer_home 1 || true",
+          "am start -a android.intent.action.MAIN -c android.intent.category.HOME -n com.scr01.manager/.MainActivity || true"
+        ]) {
+          try { await shell(cmd); } catch (_) {}
+        }
+        try {
+          await shell("su -c 'cmd role set-bypassing-role-qualification true; cmd role remove-role-holder --user 0 android.app.role.HOME com.samsung.android.mhshome; cmd role add-role-holder --user 0 android.app.role.HOME com.scr01.manager; cmd package set-home-activity --user 0 com.scr01.manager/.MainActivity; settings put secure scr01_prefer_home 1' 2>/dev/null || true");
+        } catch (_) {}
         $("launcherPrompt").classList.remove("show");
         showConnHint(
           lang === "vi"
-            ? "✅ Đã đặt <strong>SCR01 Manager</strong> làm màn hình chính mặc định!"
-            : "✅ <strong>SCR01 Manager</strong> is now set as the default Home launcher!",
+            ? "✅ Đã đặt <strong>SCR01 Manager</strong> làm màn hình chính mặc định (đã lưu ưu tiên khi khởi động lại)!"
+            : "✅ <strong>SCR01 Manager</strong> is now set as default Home launcher (persists across reboot)!",
           "✅"
         );
-        log("Default launcher set to com.scr01.manager.");
+        log("Default launcher set to com.scr01.manager (scr01_prefer_home=1).");
         await refreshInfo();
       } catch (e) {
         log(`Set default launcher error: ${e.message}`);
@@ -921,6 +977,9 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
           "for m in scr01_manager_boot scr01_sms_receive scr01_overview_bridge scr01_scroot_menu meta-overlayfs; do touch /data/adb/modules/$m/disable 2>/dev/null || true; rm -rf /data/adb/modules/$m 2>/dev/null || true; done",
           "settings delete global private_dns_mode 2>/dev/null || true",
           "settings delete global private_dns_specifier 2>/dev/null || true",
+          "settings delete global policy_control 2>/dev/null || true",
+          "wm overscan reset 2>/dev/null || true",
+          "settings delete secure scr01_prefer_home 2>/dev/null || true",
           "iptables -t nat -F PREROUTING 2>/dev/null || true",
           "iptables -t mangle -F POSTROUTING 2>/dev/null || true",
           "ip6tables -t mangle -F POSTROUTING 2>/dev/null || true",
@@ -928,7 +987,10 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
         ].join("; ");
         try { await shell(`su -c "${cleanupSh}" || true`); } catch (_) { log("No root shell — skipping root cleanup."); }
 
-        setProg(45, lang === "vi" ? "Đang gỡ quyền mặc định của SCR01 Manager..." : "Removing SCR01 Manager default Home role...", true);
+        setProg(45, lang === "vi" ? "Đang gỡ quyền mặc định & hiện lại thanh nút Home..." : "Restoring nav bar & removing default Home role...", true);
+        await shell("settings delete global policy_control || true");
+        await shell("wm overscan reset || true");
+        await shell("settings delete secure scr01_prefer_home || true");
         await shell("cmd role remove-role-holder --user 0 android.app.role.HOME com.scr01.manager || true");
         await shell("settings put secure enabled_accessibility_services '' || true");
 
@@ -989,6 +1051,13 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
     }
 
     $("btnRebootPromptNow").addEventListener("click", doRebootScr01);
+    $("btnOpenScrootNow").addEventListener("click", async () => {
+      if (!adb) return;
+      try {
+        await shell("am start -n com.scr01.scroot/.MainActivity || true");
+        log("Opened SCRoot on SCR01.");
+      } catch (_) {}
+    });
 
     $("btnRebootDev").addEventListener("click", async () => {
       if (!adb) return;
@@ -1051,10 +1120,16 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
         "adb shell appops set com.scr01.manager GET_USAGE_STATS allow",
         "adb shell appops set com.scr01.manager WRITE_SETTINGS allow",
         "adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow",
+        "adb shell cmd appops set com.scr01.scroot RUN_IN_BACKGROUND allow",
+        "adb shell cmd appops set com.scr01.scroot RUN_ANY_IN_BACKGROUND allow",
+        "adb shell dumpsys deviceidle whitelist +com.scr01.scroot",
         "set /p SETHOME=Dat SCR01 Manager lam man hinh chinh (Launcher mac dinh)? (Y/N): ",
         "if /I \"%SETHOME%\"==\"Y\" (",
+        "  adb shell cmd role set-bypassing-role-qualification true",
+        "  adb shell cmd role remove-role-holder --user 0 android.app.role.HOME com.samsung.android.mhshome",
         "  adb shell cmd role add-role-holder --user 0 android.app.role.HOME com.scr01.manager",
-        "  adb shell cmd package set-home-activity com.scr01.manager/.MainActivity",
+        "  adb shell cmd package set-home-activity --user 0 com.scr01.manager/.MainActivity",
+        "  adb shell settings put secure scr01_prefer_home 1",
         "  adb shell am start -a android.intent.action.MAIN -c android.intent.category.HOME -n com.scr01.manager/.MainActivity",
         ") else (",
         "  adb shell am start -n com.scr01.manager/.MainActivity",
