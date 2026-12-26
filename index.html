@@ -149,6 +149,10 @@
       border: 1px solid rgba(56, 189, 248, 0.36);
     }
     .launcher-prompt.show { display: block; }
+    .launcher-prompt.reboot {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(34, 197, 94, 0.12));
+      border-color: rgba(245, 158, 11, 0.42);
+    }
     .launcher-prompt h4 { font-size: 14px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
     .launcher-prompt p { font-size: 12.5px; color: #cbd5e1; margin-bottom: 11px; }
     .launcher-actions { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -306,6 +310,15 @@
         </div>
       </div>
 
+      <!-- Inline Reboot / Reset Notice (shown after install or uninstall) -->
+      <div id="rebootPrompt" class="launcher-prompt reboot">
+        <h4 data-i18n="rebootTitle">🔄 Hoàn tất — Hãy khởi động lại (Reset) máy SCR01 ngay!</h4>
+        <p data-i18n="rebootDesc">Khởi động lại máy giúp hệ thống nạp đầy đủ quyền, dịch vụ nền và cấu hình mới ổn định nhất.</p>
+        <div class="launcher-actions">
+          <button id="btnRebootPromptNow" class="btn btn-primary btn-sm" type="button" data-i18n="btnRebootNow">🔄 Khởi động lại SCR01 ngay</button>
+        </div>
+      </div>
+
       <div id="openRow" class="open-row">
         <button id="btnOpenApp" class="btn btn-sm" type="button" data-i18n="btnOpenApp">▶ Mở SCR01 Manager</button>
         <button id="btnRebootDev" class="btn btn-sm" type="button" data-i18n="btnReboot">🔄 Khởi động lại SCR01</button>
@@ -317,6 +330,7 @@
       <summary><span data-i18n="postGuideTitle">📖 Hướng dẫn sử dụng sau khi cài xong</span><span>▾</span></summary>
       <div class="panel-body">
         <ol style="padding-left:18px;display:grid;gap:7px;">
+          <li data-i18n-html="pg0"><strong>Khởi động lại (Reset) máy SCR01 ngay sau khi cài xong</strong> để hệ thống nạp đầy đủ quyền và dịch vụ nền ổn định nhất.</li>
           <li data-i18n-html="pg1">Mở ứng dụng <strong>SCRoot</strong> để kích hoạt quyền Root (chờ khoảng <strong>15–35 giây</strong>; sau mỗi lần khởi động lại máy cũng chờ ~15–35 giây để Root tự bật).</li>
           <li data-i18n-html="pg2">Đặt <strong>SCR01 Manager</strong> làm màn hình chính (ngay ở hộp thoại hỏi phía trên hoặc vào <strong>Tab Tổng quan → Launcher mặc định → SCR01</strong>). <strong>Cảnh báo:</strong> KHÔNG tắt hoặc gỡ <code>MHSHome</code> gốc vì nó quản lý modem 5G của máy.</li>
           <li data-i18n-html="pg3"><strong>Nhắn tin SMS 4 nhà mạng VN:</strong> vào <strong>Tab Tin nhắn</strong> để app tự cập nhật cấu hình khi đổi SIM (khởi động lại 1 lần nếu có yêu cầu). Dùng nút <strong>Mở Fossify Messages</strong> để đọc và nhắn tin.</li>
@@ -418,7 +432,11 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
         launcherDesc: "Giúp nút Home tròn luôn quay về SCR01 Manager. Bạn vẫn có thể quay về MHSHome gốc bất cứ lúc nào trong Tab Tổng quan.",
         btnSetHomeYes: "✅ Đặt làm Launcher chính",
         btnSetHomeLater: "Để sau (chỉ mở app)",
+        rebootTitle: "🔄 Hoàn tất — Hãy khởi động lại (Reset) máy SCR01 ngay!",
+        rebootDesc: "Khởi động lại máy giúp hệ thống nạp đầy đủ quyền, dịch vụ nền và cấu hình mới ổn định nhất.",
+        btnRebootNow: "🔄 Khởi động lại SCR01 ngay",
         postGuideTitle: "📖 Hướng dẫn sử dụng sau khi cài xong",
+        pg0: "<strong>Khởi động lại (Reset) máy SCR01 ngay sau khi cài xong</strong> để hệ thống nạp đầy đủ quyền và dịch vụ nền ổn định nhất.",
         pg1: "Mở ứng dụng <strong>SCRoot</strong> để kích hoạt quyền Root (chờ khoảng <strong>15–35 giây</strong>; sau mỗi lần khởi động lại máy cũng chờ ~15–35 giây để Root tự bật).",
         pg2: "Đặt <strong>SCR01 Manager</strong> làm màn hình chính (ngay ở hộp thoại hỏi phía trên hoặc vào <strong>Tab Tổng quan → Launcher mặc định → SCR01</strong>). <strong>Cảnh báo:</strong> KHÔNG tắt hoặc gỡ <code>MHSHome</code> gốc vì nó quản lý modem 5G của máy.",
         pg3: "<strong>Nhắn tin SMS 4 nhà mạng VN:</strong> vào <strong>Tab Tin nhắn</strong> để app tự cập nhật cấu hình khi đổi SIM (khởi động lại 1 lần nếu có yêu cầu). Dùng nút <strong>Mở Fossify Messages</strong> để đọc và nhắn tin.",
@@ -466,7 +484,11 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
         launcherDesc: "Keeps the Home button returning to SCR01 Manager. You can switch back to stock MHSHome anytime in Dashboard.",
         btnSetHomeYes: "✅ Set as Default Launcher",
         btnSetHomeLater: "Later (just open app)",
+        rebootTitle: "🔄 Complete — Please restart (reboot) your SCR01 now!",
+        rebootDesc: "Rebooting ensures all permissions, background services, and new configurations initialize cleanly.",
+        btnRebootNow: "🔄 Reboot SCR01 Now",
         postGuideTitle: "📖 Post-Install Quick Guide",
+        pg0: "<strong>Restart (reboot) your SCR01 right after installation finishes</strong> so all permissions and background services load cleanly.",
         pg1: "Open <strong>SCRoot</strong> to activate Root (wait <strong>15–35 seconds</strong>; after each reboot also wait ~15–35s for Root to initialize).",
         pg2: "Set <strong>SCR01 Manager</strong> as default launcher (using the prompt above or <strong>Dashboard → Default Launcher → SCR01</strong>). <strong>Warning:</strong> Do NOT disable or uninstall stock <code>MHSHome</code> (it controls the 5G modem).",
         pg3: "<strong>Vietnam SMS (4 carriers):</strong> open the <strong>Messages tab</strong> so the app auto-configures on SIM swap (reboot once if prompted). Use <strong>Open Fossify Messages</strong> to read/send SMS.",
@@ -583,7 +605,10 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
       $("optForceMgrRow").classList.toggle("show", connected && pkgFlags.mgr && !pkgFlags.mgrDebug);
       $("optFossifyRow").classList.toggle("show", connected);
       $("openRow").classList.toggle("show", connected && pkgFlags.mgr);
-      if (!connected) $("launcherPrompt").classList.remove("show");
+      if (!connected) {
+        $("launcherPrompt").classList.remove("show");
+        $("rebootPrompt").classList.remove("show");
+      }
     }
 
     function setProg(pct, label, danger = false) {
@@ -779,6 +804,7 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
       busy = true;
       setUi("ok", t("statusOk"));
       $("launcherPrompt").classList.remove("show");
+      $("rebootPrompt").classList.remove("show");
       try {
         await refreshInfo();
         const installedItems = [];
@@ -821,15 +847,18 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
         const parts = [];
         if (installedItems.length) parts.push(`${lang === "vi" ? "Đã cài" : "Installed"}: ${installedItems.join(", ")}`);
         if (skippedItems.length) parts.push(`${lang === "vi" ? "Đã bỏ qua (có sẵn)" : "Skipped"}: ${skippedItems.join(", ")}`);
-        setProg(100, `✅ ${lang === "vi" ? "Hoàn tất!" : "Done!"} ${parts.join(" • ")}`);
+        setProg(100, `✅ ${lang === "vi" ? "Hoàn tất! 🔄 Hãy khởi động lại (Reset) máy SCR01 ngay!" : "Done! 🔄 Please restart your SCR01 now!"} ${parts.join(" • ")}`);
         log(`Install summary -> ${parts.join(" | ")}`);
 
         await refreshInfo();
         $("postGuidePanel").open = true;
+        $("rebootPrompt").classList.add("show");
         if (pkgFlags.mgr && !pkgFlags.isDefaultHome) {
           const lp = $("launcherPrompt");
           lp.classList.add("show");
           lp.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        } else {
+          $("rebootPrompt").scrollIntoView({ behavior: "smooth", block: "nearest" });
         }
       } catch (e) {
         setProg(0, `❌ ${e.message}`, true);
@@ -899,12 +928,11 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
         ].join("; ");
         try { await shell(`su -c "${cleanupSh}" || true`); } catch (_) { log("No root shell — skipping root cleanup."); }
 
-        setProg(45, lang === "vi" ? "Đang khôi phục MHSHome gốc làm mặc định..." : "Restoring stock MHSHome launcher...", true);
-        await shell("cmd role add-role-holder --user 0 android.app.role.HOME com.samsung.android.mhshome || true");
-        await shell("cmd package set-home-activity com.samsung.android.mhshome/.MainActivity || true");
+        setProg(45, lang === "vi" ? "Đang gỡ quyền mặc định của SCR01 Manager..." : "Removing SCR01 Manager default Home role...", true);
+        await shell("cmd role remove-role-holder --user 0 android.app.role.HOME com.scr01.manager || true");
         await shell("settings put secure enabled_accessibility_services '' || true");
 
-        setProg(70, lang === "vi" ? "Đang gỡ SCR01 Manager, SCRoot & KernelSU..." : "Uninstalling SCR01 Manager, SCRoot & KernelSU...", true);
+        setProg(65, lang === "vi" ? "Đang gỡ SCR01 Manager, SCRoot & KernelSU..." : "Uninstalling SCR01 Manager, SCRoot & KernelSU...", true);
         const pkgsToDrop = ["com.scr01.manager", "com.scr01.scroot", "com.rifsxd.ksunext", "me.weishu.kernelsu"];
         if (removeFossify) pkgsToDrop.push("org.fossify.messages");
         for (const p of pkgsToDrop) {
@@ -914,9 +942,26 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
           } catch (_) {}
         }
 
-        setProg(92, lang === "vi" ? "Đang mở lại màn hình gốc MHSHome..." : "Opening stock MHSHome...", true);
-        await shell("am start -a android.intent.action.MAIN -c android.intent.category.HOME -n com.samsung.android.mhshome/.MainActivity || true");
-        setProg(100, lang === "vi" ? "✅ Đã gỡ sạch & khôi phục gốc! Hãy khởi động lại SCR01." : "✅ Restored & uninstalled! Please reboot SCR01.");
+        setProg(88, lang === "vi" ? "Đang khôi phục & nhảy thẳng về MHSHome gốc..." : "Restoring & jumping to stock MHSHome...", true);
+        const restoreHomeCmds = [
+          "pm enable com.samsung.android.mhshome || true",
+          "cmd role remove-role-holder --user 0 android.app.role.HOME com.scr01.manager || true",
+          "cmd role add-role-holder --user 0 android.app.role.HOME com.samsung.android.mhshome || true",
+          "cmd package set-home-activity --user 0 com.samsung.android.mhshome/.MainActivity || cmd package set-home-activity com.samsung.android.mhshome/.MainActivity || true",
+          "input keyevent KEYCODE_WAKEUP || true",
+          "am start -W -f 0x10200000 -a android.intent.action.MAIN -c android.intent.category.HOME -n com.samsung.android.mhshome/.MainActivity || true",
+          "am start -W -f 0x10200000 -a android.intent.action.MAIN -c android.intent.category.HOME || true",
+          "monkey -p com.samsung.android.mhshome -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || true",
+          "input keyevent KEYCODE_HOME || true"
+        ];
+        for (const cmd of restoreHomeCmds) {
+          try { await shell(cmd); } catch (_) {}
+        }
+        try {
+          await shell("su -c 'cmd role add-role-holder --user 0 android.app.role.HOME com.samsung.android.mhshome; cmd package set-home-activity --user 0 com.samsung.android.mhshome/.MainActivity; input keyevent KEYCODE_HOME' 2>/dev/null || true");
+        } catch (_) {}
+        setProg(100, lang === "vi" ? "✅ Đã gỡ sạch & quay về MHSHome! Hãy khởi động lại SCR01." : "✅ Restored MHSHome & uninstalled! Please reboot SCR01.");
+        $("rebootPrompt").classList.add("show");
         await refreshInfo();
       } catch (e) {
         setProg(0, `❌ ${e.message}`, true);
@@ -932,10 +977,23 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
       try { await shell("am start -n com.scr01.manager/.MainActivity"); } catch (_) {}
     });
 
+    async function doRebootScr01() {
+      if (!adb) return;
+      try {
+        setProg(100, lang === "vi" ? "🔄 Đang khởi động lại SCR01... Chờ máy lên nguồn (~30 giây)." : "🔄 Rebooting SCR01... Please wait ~30 seconds.");
+        log("Rebooting SCR01...");
+        await shell("reboot");
+      } catch (e) {
+        log(`Reboot error: ${e.message}`);
+      }
+    }
+
+    $("btnRebootPromptNow").addEventListener("click", doRebootScr01);
+
     $("btnRebootDev").addEventListener("click", async () => {
       if (!adb) return;
       if (!confirm(lang === "vi" ? "Khởi động lại thiết bị SCR01 ngay?" : "Reboot SCR01 now?")) return;
-      try { await shell("reboot"); } catch (_) {}
+      await doRebootScr01();
     });
 
     $("btnCopyAdb").addEventListener("click", async () => {
@@ -1002,6 +1060,12 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
         "  adb shell am start -n com.scr01.manager/.MainActivity",
         ")",
         "rmdir /s /q \"%TMPDIR%\"",
+        "echo.",
+        "echo ==========================================================",
+        "echo   CAI DAT HOAN TAT! KHUYEN NGHI KHOI DONG LAI (RESET) SCR01",
+        "echo ==========================================================",
+        "set /p DOREBOOT=Khoi dong lai (Reset) SCR01 ngay bay gio? (Y/N): ",
+        "if /I \"%DOREBOOT%\"==\"Y\" adb reboot",
         "echo Done!",
         "pause",
         "exit /b 0",
