@@ -9,7 +9,7 @@
 
 - **🌐 Cài đặt Online 1 chạm (khuyên dùng / recommended):** **[https://ahkhoa.github.io/scr-manager/](https://ahkhoa.github.io/scr-manager/)** *(chỉ cần bật USB Debugging, cắm cáp và bấm cài ngay trên Chrome/Edge/Brave — không cần cài ADB)*
 - **📥 Tải file APK trực tiếp / Direct APK:** **[GitHub Releases](https://github.com/ahkhoa/scr-manager/releases/latest)** (`SCR01-Manager-latest.apk`)
-- **⚡ All-in-One:** Đóng gói sẵn toàn bộ **6 script lõi**, cầu nối tự chạy khi khởi động, **module nền `SCR01-SMS-Receive v0.1.2` (MIT)** và bản vá IMS cho **4 nhà mạng Việt Nam** ngay bên trong APK.
+- **⚡ All-in-One:** Đóng gói sẵn toàn bộ **6 script lõi**, cầu nối tự chạy khi khởi động, **lõi Root `SCRoot Lite`** *(© 2026 hackintoanetwork • PolyForm Noncommercial 1.0.0)*, **module nền `SCR01-SMS-Receive v0.1.2` (MIT)** và bản vá IMS cho **4 nhà mạng Việt Nam** ngay bên trong APK.
 - **🌐 Song ngữ / Bilingual:** Chuyển đổi trực tiếp giữa **Tiếng Việt** và **English** trong ứng dụng và ngay trên trang cài Online.
 
 ---
@@ -40,6 +40,7 @@ Chỉ cần cài **1 file APK duy nhất** là có đủ:
   5. `adblock_hosts.sh` — Chặn quảng cáo dual-stack IPv4/IPv6.
   6. `auto_vpn.sh` — Tự khởi động lại VPN / Proxy sau reboot.
 * **Cầu nối `scr01_manager_boot`** — Tự sinh khi có Root để chạy toàn bộ script trong `/data/adb/service.d/` sau mỗi lần kích hoạt Root.
+* **Lõi Root `SCRoot Lite` tích hợp All-in-One** *(dựa trên [hackintoanetwork/SCRoot](https://github.com/hackintoanetwork/SCRoot), PolyForm Noncommercial 1.0.0 + KernelSU-Next GPL)* — **Miễn phí 100%, phi thương mại**. Chạy Root ngay trong `SCR01 Manager`, tự bật `Run at boot`, tự thử lại khi bị chặn preflight an toàn, tự khởi động lại nếu Root lỗi một phần, và bỏ vá UI `MHSHome`/Recents giúp boot nhanh & giữ 2 nút điều hướng căn đều gốc.
 * **Module `SCR01-SMS-Receive v0.1.2`** *(MIT License © 2026 Aaron / Earrmouth)* — Đã đóng gói sẵn (~40 KB) và tự cài offline vào `/data/adb/modules/scr01_sms_receive/` ngay khi máy có Root, không cần tải rời hay flash thủ công.
 * **Lớp vá IMS SMS cho cả 4 nhà mạng Việt Nam:**
   * **VinaPhone (`45202`)** — Dùng IMS gốc của máy + đảm bảo bật `volte` & `smsip`.
@@ -47,10 +48,9 @@ Chỉ cần cài **1 file APK duy nhất** là có đủ:
   * **MobiFone (`45201`)** — Bind-mount `mnomap_update` + `imsprofile_update` + `imsswitch_update`.
   * **Vietnamobile (`45205`)** — Bind-mount `imsprofile_update` + `imsswitch_update`.
 
-#### 📦 2 ứng dụng phụ trợ tự động cài kèm qua WebUSB (lưu sẵn tại `apps/` kèm đầy đủ nguồn tác giả)
+#### 📦 1 ứng dụng phụ trợ tự động cài kèm qua WebUSB
 | Ứng dụng | Vai trò | Link tải chính thức | Cách cài nhanh |
 | --- | --- | --- | --- |
-| **SCRoot Lite (v1.1.1-lite)** | **Bắt buộc** nếu muốn dùng Root, AdBlock, SMS VN, TTL, bóp băng thông & script tự động. Dựa trên [hackintoanetwork/SCRoot](https://github.com/hackintoanetwork/SCRoot) (PolyForm Noncommercial 1.0.0) — **bỏ vá UI `MHSHome`/Recents, boot nhanh hơn, không lỗi `Repair launcher integration`, tự bật `Run at boot` sau lần Root đầu** | [hackintoanetwork/SCRoot](https://github.com/hackintoanetwork/SCRoot) | Tự động cài kèm khi bấm **`⚡ Cài App`** trên [Trang cài Online](https://ahkhoa.github.io/scr-manager/) |
 | **Fossify Messages (v1.10.3)** | **Khuyến nghị** để đọc/nhắn tin SMS giao diện đầy đủ, nhẹ và sạch quảng cáo | [FossifyOrg/Messages Releases](https://github.com/FossifyOrg/Messages/releases) | Tự động cài kèm khi bấm **`⚡ Cài App`** trên [Trang cài Online](https://ahkhoa.github.io/scr-manager/) |
 
 *(Ghi chú: **`scr01_overview_bridge`** không cần cho SCR01 Manager. Nếu bạn muốn giữ 2 nút Home/Back căn đều y hệt zin SCR01, hãy để module này ở trạng thái tắt.)*
@@ -167,14 +167,14 @@ adb shell am start -n com.scr01.manager/.MainActivity
 
 #### ✅ Bundled Inside `SCR01-Manager-latest.apk`
 * **6 protected core scripts** (`scr01_system_boot.sh`, `scr01_sms_vn.sh`, `set_ttl.sh`, `auto_5ghz.sh`, `adblock_hosts.sh`, `auto_vpn.sh`).
+* **Integrated `SCRoot Lite`** *(based on [hackintoanetwork/SCRoot](https://github.com/hackintoanetwork/SCRoot), PolyForm Noncommercial 1.0.0 + KernelSU-Next GPL — 100% free & noncommercial)* with auto-retry on safe preflight blocks, auto-reboot recovery on partial root, auto-enabled `Run at boot`, and stock 2-button nav kept intact.
 * **`scr01_manager_boot` runner** — auto-created when Root is available so `/data/adb/service.d/*.sh` runs after every boot.
 * **`SCR01-SMS-Receive v0.1.2`** *(MIT License © 2026 Aaron / Earrmouth)* — bundled inside APK assets (~40 KB) and auto-extracted to `/data/adb/modules/scr01_sms_receive/` offline when Root is active.
 * **4-carrier Vietnam IMS Auto-Fix** (VinaPhone `45202`, Viettel `45204`, MobiFone `45201`, Vietnamobile `45205`) using systemless bind-mounts (zero `/prism` or `/system` permanent edits).
 
-#### 📦 Auto-Installed Companion Apps (hosted under `apps/` with full author credits)
+#### 📦 Auto-Installed Companion App
 | App | Role | Official Download |
 | --- | --- | --- |
-| **SCRoot Lite (v1.1.1-lite)** | Required for Root, AdBlock, VN SMS fix, TTL, bandwidth control & boot scripts. Noncommercial Lite build based on [hackintoanetwork/SCRoot](https://github.com/hackintoanetwork/SCRoot) (skips `MHSHome`/Recents patches, faster boot, auto-enables `Run at boot`) | [hackintoanetwork/SCRoot](https://github.com/hackintoanetwork/SCRoot) |
 | **Fossify Messages (v1.10.3)** | Recommended clean SMS client for SCR01 | [FossifyOrg/Messages Releases](https://github.com/FossifyOrg/Messages/releases) |
 
 ---
