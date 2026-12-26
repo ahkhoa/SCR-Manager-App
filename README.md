@@ -207,7 +207,7 @@ adb shell am start -n com.scr01.manager/.MainActivity
 
 ## 🙏 Credits & Licenses
 * **SCR01-SMS-Receive v0.1.2** — MIT License © 2026 Aaron / Earrmouth.
-* **SCR01-SMS-Vietnam** — DUY NGUYỄN.
+* **SCR01-SMS-Vietnam (Nguồn module Fix SMS VN / Vietnam SMS Fix module source)** — [DUY NGUYỄN](https://www.facebook.com/share/1ACSpCZwwE/).
 * **SCRoot** — [hackintoanetwork/SCRoot](https://github.com/hackintoanetwork/SCRoot).
 * **Fossify Messages** — [FossifyOrg/Messages](https://github.com/FossifyOrg/Messages).
 * **Tango ADB (WebUSB)** — [yume-chan/ya-webadb](https://github.com/yume-chan/ya-webadb).
