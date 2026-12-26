@@ -3,12 +3,12 @@
 > **🇻🇳 Ứng dụng quản trị All-in-One dành riêng cho bộ phát Samsung Galaxy 5G Mobile Wi-Fi (SCR01)**  
 > **🇬🇧 All-in-One Custom Launcher & Management Suite for Samsung Galaxy 5G Mobile Wi-Fi (SCR01)**
 
-[![Online Installer](https://img.shields.io/badge/🌐%20Web%20Installer-Cài%20qua%20cáp%20USB-38bdf8?style=for-the-badge)](https://ahkhoa.github.io/SCR-Manager-App/)
-[![Latest Release](https://img.shields.io/github/v/release/ahkhoa/SCR-Manager-App?label=Release&color=22c55e&style=for-the-badge)](https://github.com/ahkhoa/SCR-Manager-App/releases/latest)
+[![Online Installer](https://img.shields.io/badge/🌐%20Web%20Installer-Cài%20qua%20cáp%20USB-38bdf8?style=for-the-badge)](https://ahkhoa.github.io/scr-manager/)
+[![Latest Release](https://img.shields.io/github/v/release/ahkhoa/SCR-Manager-App?label=Release&color=22c55e&style=for-the-badge)](https://github.com/ahkhoa/scr-manager/releases/latest)
 [![Device](https://img.shields.io/badge/Device-Samsung%20SCR01%20(Android%2011)-818cf8?style=for-the-badge)](#)
 
-- **🌐 Cài đặt Online 1 chạm (khuyên dùng / recommended):** **[https://ahkhoa.github.io/SCR-Manager-App/](https://ahkhoa.github.io/SCR-Manager-App/)** *(chỉ cần bật USB Debugging, cắm cáp và bấm cài ngay trên Chrome/Edge/Brave — không cần cài ADB)*
-- **📥 Tải file APK trực tiếp / Direct APK:** **[GitHub Releases](https://github.com/ahkhoa/SCR-Manager-App/releases/latest)** (`SCR01-Manager-latest.apk`)
+- **🌐 Cài đặt Online 1 chạm (khuyên dùng / recommended):** **[https://ahkhoa.github.io/scr-manager/](https://ahkhoa.github.io/scr-manager/)** *(chỉ cần bật USB Debugging, cắm cáp và bấm cài ngay trên Chrome/Edge/Brave — không cần cài ADB)*
+- **📥 Tải file APK trực tiếp / Direct APK:** **[GitHub Releases](https://github.com/ahkhoa/scr-manager/releases/latest)** (`SCR01-Manager-latest.apk`)
 - **⚡ All-in-One:** Đóng gói sẵn toàn bộ **6 script lõi**, cầu nối tự chạy khi khởi động, **module nền `SCR01-SMS-Receive v0.1.2` (MIT)** và bản vá IMS cho **4 nhà mạng Việt Nam** ngay bên trong APK.
 - **🌐 Song ngữ / Bilingual:** Chuyển đổi trực tiếp giữa **Tiếng Việt** và **English** trong ứng dụng và ngay trên trang cài Online.
 
@@ -50,8 +50,8 @@ Chỉ cần cài **1 file APK duy nhất** là có đủ:
 #### 📦 2 ứng dụng ngoài KHÔNG đóng gói vào APK (tải miễn phí từ GitHub)
 | Ứng dụng | Vai trò | Link tải chính thức | Cách cài nhanh |
 | --- | --- | --- | --- |
-| **SCRoot** | **Bắt buộc** nếu muốn dùng Root, AdBlock, SMS VN, TTL, bóp băng thông & script tự động | [hackintoanetwork/SCRoot Releases](https://github.com/hackintoanetwork/SCRoot/releases) | Kéo-thả file `.apk` vào [Trang cài Online](https://ahkhoa.github.io/SCR-Manager-App/) hoặc tải qua Web Quản trị `192.168.1.2` |
-| **Fossify Messages** | **Khuyến nghị** để đọc/nhắn tin SMS giao diện đầy đủ, nhẹ và sạch quảng cáo | [FossifyOrg/Messages Releases](https://github.com/FossifyOrg/Messages/releases) | Kéo-thả file `.apk` vào [Trang cài Online](https://ahkhoa.github.io/SCR-Manager-App/) hoặc bấm nút trong Tab Tin nhắn |
+| **SCRoot** | **Bắt buộc** nếu muốn dùng Root, AdBlock, SMS VN, TTL, bóp băng thông & script tự động | [hackintoanetwork/SCRoot Releases](https://github.com/hackintoanetwork/SCRoot/releases) | Kéo-thả file `.apk` vào [Trang cài Online](https://ahkhoa.github.io/scr-manager/) hoặc tải qua Web Quản trị `192.168.1.2` |
+| **Fossify Messages** | **Khuyến nghị** để đọc/nhắn tin SMS giao diện đầy đủ, nhẹ và sạch quảng cáo | [FossifyOrg/Messages Releases](https://github.com/FossifyOrg/Messages/releases) | Kéo-thả file `.apk` vào [Trang cài Online](https://ahkhoa.github.io/scr-manager/) hoặc bấm nút trong Tab Tin nhắn |
 
 *(Ghi chú: **`scr01_overview_bridge`** không cần cho SCR01 Manager. Nếu bạn muốn giữ 2 nút Home/Back căn đều y hệt zin SCR01, hãy để module này ở trạng thái tắt.)*
 
@@ -65,13 +65,13 @@ Chỉ cần cài **1 file APK duy nhất** là có đủ:
    * Chạm liên tiếp **10 lần vào dòng IMEI** để mở khóa **Developer Options**.
    * Vào **Developer Options** → bật **USB Debugging**.
 2. Cắm cáp USB truyền dữ liệu từ SCR01 vào máy tính *(hoặc điện thoại Android qua OTG)*.
-3. Mở **[https://ahkhoa.github.io/SCR-Manager-App/](https://ahkhoa.github.io/SCR-Manager-App/)** bằng **Chrome, Edge hoặc Brave**.
+3. Mở **[https://ahkhoa.github.io/scr-manager/](https://ahkhoa.github.io/scr-manager/)** bằng **Chrome, Edge hoặc Brave**.
 4. Bấm **🔌 Kết nối SCR01** → chọn thiết bị → bấm **Allow / Cho phép** trên màn hình SCR01.
 5. Bấm **⚡ Cài SCR01 Manager + Cấp đủ quyền** → chờ thanh tiến trình đạt 100%.
 6. *(Tùy chọn)* Kéo-thả thêm file **SCRoot `.apk`** và **Fossify Messages `.apk`** vào khung bên cạnh để cài luôn qua cùng cáp USB đó!
 
 #### 💻 Cách 2 — Cài thủ công bằng ADB
-Tải **`SCR01-Manager-latest.apk`** từ **[Releases](https://github.com/ahkhoa/SCR-Manager-App/releases/latest)** rồi chạy:
+Tải **`SCR01-Manager-latest.apk`** từ **[Releases](https://github.com/ahkhoa/scr-manager/releases/latest)** rồi chạy:
 ```bash
 adb install -r -d -g SCR01-Manager-latest.apk
 adb shell pm grant com.scr01.manager android.permission.READ_PHONE_STATE
@@ -181,10 +181,10 @@ adb shell am start -n com.scr01.manager/.MainActivity
 1. **🌐 Online USB Installer (Recommended — Zero ADB setup):**
    * Enable **USB Debugging** on SCR01: `MHSHome → Menu (☰) → Status → tap IMEI 10 times → Developer Options → USB Debugging`.
    * Connect SCR01 with a data USB cable to your PC *(or Android phone via OTG)*.
-   * Open **[https://ahkhoa.github.io/SCR-Manager-App/](https://ahkhoa.github.io/SCR-Manager-App/)** in **Chrome, Edge, or Brave**.
+   * Open **[https://ahkhoa.github.io/scr-manager/](https://ahkhoa.github.io/scr-manager/)** in **Chrome, Edge, or Brave**.
    * Click **Connect SCR01** → tap **Allow** on SCR01 → click **Install SCR01 Manager + Grant Permissions**.
    * Optionally drop **SCRoot** / **Fossify Messages** `.apk` files into the companion dropzone to install them over the same cable!
-2. **💻 Manual ADB:** Download `SCR01-Manager-latest.apk` from **[Releases](https://github.com/ahkhoa/SCR-Manager-App/releases/latest)** and run the commands shown in Section 2 of the Vietnamese guide (or download `install_scr01_manager.bat` from the Online Installer).
+2. **💻 Manual ADB:** Download `SCR01-Manager-latest.apk` from **[Releases](https://github.com/ahkhoa/scr-manager/releases/latest)** and run the commands shown in Section 2 of the Vietnamese guide (or download `install_scr01_manager.bat` from the Online Installer).
 3. **📶 Wireless Web Admin (`http://192.168.1.2`):** Open **Tools → Web Admin**, turn it ON, scan the QR code for instant access (or sign in with `admin` / `scr01@2026`), and upload `.APK / .XAPK` packages wirelessly.
 
 ---

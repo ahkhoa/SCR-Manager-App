@@ -3,480 +3,301 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SCR01 Manager — WebUSB Online Installer</title>
-  <meta name="description" content="Cài đặt SCR01 Manager & các ứng dụng phụ trợ trực tiếp qua cáp USB bằng trình duyệt. Không cần cài ADB hay phần mềm phức tạp." />
+  <title>SCR Manager — One-Click USB Installer</title>
+  <meta name="description" content="Cài đặt & gỡ cài đặt trọn bộ SCR01 Manager qua cáp USB trực tiếp trên trình duyệt." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2338bdf8'/%3E%3Cstop offset='1' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b1224'/%3E%3Crect x='4' y='4' width='56' height='56' rx='13' fill='none' stroke='url(%23g)' stroke-width='2.5'/%3E%3Cpath d='M20 26a17 17 0 0 1 24 0' fill='none' stroke='%2338bdf8' stroke-width='3.5' stroke-linecap='round'/%3E%3Cpath d='M25 32a10 10 0 0 1 14 0' fill='none' stroke='%23818cf8' stroke-width='3.5' stroke-linecap='round'/%3E%3Crect x='17' y='37' width='30' height='14' rx='5' fill='url(%23g)'/%3E%3Ccircle cx='25' cy='44' r='2.2' fill='%23051225'/%3E%3Ccircle cx='33' cy='44' r='2.2' fill='%23051225'/%3E%3Crect x='39' y='42.2' width='5' height='3.6' rx='1.5' fill='%2322c55e'/%3E%3C/svg%3E" />
   <style>
     :root {
-      --bg: #0b1020;
-      --bg2: #111830;
-      --card: #151e36;
-      --card-elev: #1b2644;
+      --bg: #070c18;
+      --card: rgba(17, 25, 45, 0.88);
+      --card-elev: #192440;
       --border: rgba(148, 163, 184, 0.16);
       --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #38bdf8;
-      --accent-2: #818cf8;
+      --accent-2: #6366f1;
       --green: #22c55e;
       --amber: #f59e0b;
       --red: #ef4444;
-      --radius: 16px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: radial-gradient(circle at top right, #1e1b4b 0%, var(--bg) 42%, #070b16 100%);
+      background:
+        radial-gradient(600px circle at 15% 10%, rgba(56, 189, 248, 0.13), transparent 55%),
+        radial-gradient(600px circle at 85% 0%, rgba(99, 102, 241, 0.15), transparent 55%),
+        var(--bg);
       color: var(--text);
       line-height: 1.55;
       min-height: 100vh;
     }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .container { max-width: 1040px; margin: 0 auto; padding: 20px 16px 64px; }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 24px 16px 56px; }
 
-    /* Header */
+    /* Header (minimalist, no GitHub/Releases buttons) */
     .topbar {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; padding: 12px 0 20px; flex-wrap: wrap;
+      gap: 12px; margin-bottom: 22px;
     }
     .brand { display: flex; align-items: center; gap: 12px; }
-    .logo {
-      width: 44px; height: 44px; border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      display: grid; place-items: center; font-weight: 800; font-size: 16px; color: #fff;
-      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.25);
+    .brand svg {
+      width: 44px; height: 44px; flex-shrink: 0;
+      filter: drop-shadow(0 6px 18px rgba(56, 189, 248, 0.28));
     }
-    .brand h1 { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
-    .brand span { font-size: 12px; color: var(--muted); display: block; }
-    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .brand-text h1 { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-text span { font-size: 12px; color: var(--muted); display: block; }
     .lang-toggle {
       display: inline-flex; background: var(--card); border: 1px solid var(--border);
       border-radius: 999px; padding: 3px;
     }
     .lang-toggle button {
       border: 0; background: transparent; color: var(--muted);
-      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
-      cursor: pointer; transition: 0.18s;
+      padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
-    .lang-toggle button.active { background: var(--accent); color: #061224; }
+    .lang-toggle button.active { background: var(--accent); color: #051120; }
 
     /* Hero */
-    .hero {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(129, 140, 248, 0.1));
-      border: 1px solid var(--border);
-      border-radius: 22px; padding: 28px 24px; margin-bottom: 18px;
-      display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
-    }
-    .hero-copy { max-width: 640px; }
-    .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .hero { text-align: center; padding: 10px 6px 24px; }
+    .badges { display: inline-flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 12px; }
     .badge {
-      font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 700; padding: 4px 11px; border-radius: 999px;
       background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.28);
     }
     .badge.green { background: rgba(34, 197, 94, 0.14); color: #86efac; border-color: rgba(34, 197, 94, 0.3); }
-    .badge.purple { background: rgba(129, 140, 248, 0.14); color: #c7d2fe; border-color: rgba(129, 140, 248, 0.3); }
-    .hero h2 { font-size: clamp(22px, 3.6vw, 31px); line-height: 1.25; margin-bottom: 10px; letter-spacing: -0.02em; }
-    .hero p { color: var(--muted); font-size: 14.5px; }
-    .hero-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+    .hero h2 { font-size: clamp(23px, 4.4vw, 31px); font-weight: 800; letter-spacing: -0.025em; margin-bottom: 8px; }
+    .hero p { color: var(--muted); font-size: 14px; max-width: 520px; margin: 0 auto; }
+
+    /* Alert */
+    .banner {
+      display: none; gap: 10px; align-items: flex-start;
+      padding: 12px 14px; border-radius: 14px; margin-bottom: 16px;
+      background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fde68a; font-size: 13px;
+    }
+    .banner.show { display: flex; }
+
+    /* Main Card */
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 20px; margin-bottom: 14px;
+      backdrop-filter: blur(10px);
+    }
+    .status-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
+    }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      background: rgba(148, 163, 184, 0.12); color: var(--muted); border: 1px solid var(--border);
+    }
+    .status-pill .dot { width: 8px; height: 8px; border-radius: 999px; background: var(--muted); }
+    .status-pill.ok { background: rgba(34, 197, 94, 0.14); color: #86efac; border-color: rgba(34, 197, 94, 0.35); }
+    .status-pill.ok .dot { background: var(--green); box-shadow: 0 0 10px var(--green); }
+    .status-pill.busy { background: rgba(245, 158, 11, 0.14); color: #fde68a; border-color: rgba(245, 158, 11, 0.35); }
+    .status-pill.busy .dot { background: var(--amber); }
 
     /* Buttons */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       border: 1px solid var(--border); background: var(--card-elev); color: var(--text);
-      padding: 10px 16px; border-radius: 12px; font-size: 13.5px; font-weight: 600;
+      padding: 12px 18px; border-radius: 13px; font-size: 14px; font-weight: 700;
       cursor: pointer; transition: 0.16s; text-decoration: none !important;
     }
-    .btn:hover:not(:disabled) { transform: translateY(-1px); border-color: rgba(148, 163, 184, 0.4); }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn:hover:not(:disabled) { transform: translateY(-1px); border-color: rgba(148, 163, 184, 0.38); }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
     .btn-primary {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #061224; border: 0; font-weight: 700;
-      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.22);
+      color: #051120; border: 0; box-shadow: 0 10px 26px rgba(56, 189, 248, 0.24);
     }
-    .btn-green { background: var(--green); color: #052010; border: 0; font-weight: 700; }
-    .btn-danger { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
-    .btn-sm { padding: 8px 12px; font-size: 12.5px; border-radius: 10px; }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.14); color: #fca5a5; border-color: rgba(239, 68, 68, 0.38);
+    }
+    .btn-sm { padding: 7px 12px; font-size: 12.5px; border-radius: 10px; }
+    .btn-full { width: 100%; }
 
-    /* Alert Banner */
-    .banner {
-      display: none; align-items: flex-start; gap: 12px;
-      padding: 14px 16px; border-radius: 14px; margin-bottom: 18px;
-      background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35);
-      color: #fde68a; font-size: 13.5px;
+    .action-grid {
+      display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 16px;
     }
-    .banner.show { display: flex; }
-    .banner.error { background: rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.35); color: #fecaca; }
+    @media (min-width: 520px) { .action-grid { grid-template-columns: 1.35fr 1fr; } }
 
-    /* Cards & Steps */
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 20px; margin-bottom: 16px;
+    /* Device Info */
+    .info-grid {
+      display: none; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 9px; margin-top: 14px;
     }
-    .step-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
-    .step-num {
-      width: 30px; height: 30px; border-radius: 999px; flex-shrink: 0;
-      display: grid; place-items: center; font-weight: 800; font-size: 13px;
-      background: rgba(56, 189, 248, 0.18); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.35);
-    }
-    .step-head h3 { font-size: 16.5px; font-weight: 700; }
-    .step-head p { font-size: 12.5px; color: var(--muted); }
-
-    .checklist { display: grid; gap: 10px; }
-    .check-item {
-      display: flex; gap: 10px; align-items: flex-start;
-      background: rgba(255, 255, 255, 0.025); border: 1px solid var(--border);
-      padding: 11px 13px; border-radius: 12px; font-size: 13.5px;
-    }
-    .check-dot {
-      min-width: 22px; height: 22px; border-radius: 6px; font-size: 11.5px; font-weight: 700;
-      display: grid; place-items: center; background: var(--card-elev); color: var(--accent);
-    }
-    .inline-code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 12px; background: rgba(15, 23, 42, 0.8); padding: 2px 6px;
-      border-radius: 6px; border: 1px solid var(--border); color: #bae6fd;
-    }
-
-    /* Device Status */
-    .connect-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .status-pill {
-      display: inline-flex; align-items: center; gap: 7px;
-      padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
-      background: rgba(148, 163, 184, 0.12); color: var(--muted); border: 1px solid var(--border);
-    }
-    .status-pill .dot { width: 8px; height: 8px; border-radius: 999px; background: var(--muted); }
-    .status-pill.connected { background: rgba(34, 197, 94, 0.14); color: #86efac; border-color: rgba(34, 197, 94, 0.35); }
-    .status-pill.connected .dot { background: var(--green); box-shadow: 0 0 10px var(--green); }
-    .status-pill.busy { background: rgba(245, 158, 11, 0.14); color: #fde68a; border-color: rgba(245, 158, 11, 0.35); }
-    .status-pill.busy .dot { background: var(--amber); }
-
-    .device-grid {
-      display: none; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 10px; margin-top: 14px;
-    }
-    .device-grid.show { display: grid; }
-    .stat-box {
+    .info-grid.show { display: grid; }
+    .stat {
       background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border);
-      border-radius: 12px; padding: 11px 12px;
+      border-radius: 12px; padding: 10px 12px;
     }
-    .stat-box .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
-    .stat-box .val { font-size: 14px; font-weight: 700; margin-top: 2px; word-break: break-all; }
+    .stat .k { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .stat .v { font-size: 13.5px; font-weight: 700; margin-top: 2px; word-break: break-all; }
 
-    .tip-box {
-      margin-top: 12px; padding: 11px 13px; border-radius: 12px;
-      background: rgba(56, 189, 248, 0.07); border: 1px solid rgba(56, 189, 248, 0.2);
-      font-size: 12.5px; color: #cbd5e1;
+    .opt-row {
+      display: none; align-items: center; gap: 8px; margin-top: 12px;
+      font-size: 12.5px; color: var(--muted);
     }
-
-    /* Install Cards */
-    .install-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
-    @media (min-width: 780px) { .install-grid { grid-template-columns: 1.08fr 0.92fr; } }
-    .subcard {
-      background: rgba(255, 255, 255, 0.025); border: 1px solid var(--border);
-      border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px;
-    }
-    .subcard.highlight { border-color: rgba(56, 189, 248, 0.38); background: rgba(56, 189, 248, 0.05); }
-    .subcard-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .subcard-title h4 { font-size: 15px; font-weight: 700; }
-    .app-status {
-      font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 999px;
-      background: rgba(148, 163, 184, 0.14); color: var(--muted);
-    }
-    .app-status.ok { background: rgba(34, 197, 94, 0.16); color: #86efac; }
-    .app-status.miss { background: rgba(245, 158, 11, 0.16); color: #fde68a; }
-    .subcard p { font-size: 13px; color: var(--muted); }
-    .feature-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-    .feature-pills span {
-      font-size: 11.5px; padding: 3px 8px; border-radius: 8px;
-      background: var(--card-elev); color: #cbd5e1; border: 1px solid var(--border);
-    }
-    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .opt-row.show { display: flex; }
 
     /* Progress Bar */
-    .progress-wrap { display: none; flex-direction: column; gap: 6px; }
+    .progress-wrap { display: none; margin-top: 16px; flex-direction: column; gap: 6px; }
     .progress-wrap.show { display: flex; }
     .progress-track {
-      width: 100%; height: 10px; border-radius: 999px; overflow: hidden;
-      background: rgba(15, 23, 42, 0.9); border: 1px solid var(--border);
+      width: 100%; height: 11px; border-radius: 999px; overflow: hidden;
+      background: rgba(5, 10, 22, 0.9); border: 1px solid var(--border);
     }
     .progress-fill {
       height: 100%; width: 0%;
       background: linear-gradient(90deg, var(--accent), var(--green));
-      transition: width 0.18s linear;
+      transition: width 0.2s ease;
     }
-    .progress-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+    .progress-fill.danger { background: linear-gradient(90deg, var(--amber), var(--red)); }
+    .progress-meta { display: flex; justify-content: space-between; font-size: 12.5px; color: #cbd5e1; gap: 8px; }
 
-    /* Companion rows */
-    .companion-item {
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 12px; display: flex; flex-direction: column; gap: 8px;
-    }
-    .companion-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .companion-head strong { font-size: 13.5px; }
-    .companion-head small { color: var(--muted); font-size: 11.5px; display: block; }
+    .open-row { display: none; margin-top: 12px; }
+    .open-row.show { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 
-    /* Dropzone */
-    .dropzone {
-      border: 1.5px dashed rgba(56, 189, 248, 0.45); border-radius: 12px;
-      padding: 16px 12px; text-align: center; cursor: pointer;
-      background: rgba(15, 23, 42, 0.45); transition: 0.18s;
-      font-size: 12.5px; color: var(--muted);
-    }
-    .dropzone:hover, .dropzone.dragover {
-      border-color: var(--accent); background: rgba(56, 189, 248, 0.1); color: var(--text);
-    }
-    .dropzone strong { color: var(--text); display: block; margin-bottom: 3px; font-size: 13px; }
-    .file-selected { font-size: 12px; color: #7dd3fc; word-break: break-all; margin-top: 4px; }
-
-    /* Fallback ADB Box */
-    pre.cmd-box {
-      background: #070b14; border: 1px solid var(--border); border-radius: 12px;
-      padding: 12px 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 11.8px; color: #a5f3fc; overflow-x: auto; line-height: 1.65;
-    }
-
-    /* Console Log */
-    details.log-panel {
+    /* Collapsible Panels */
+    details {
       background: var(--card); border: 1px solid var(--border);
-      border-radius: var(--radius); overflow: hidden; margin-bottom: 18px;
+      border-radius: 16px; margin-bottom: 12px; overflow: hidden;
     }
-    details.log-panel summary {
-      padding: 13px 18px; cursor: pointer; font-weight: 600; font-size: 13.5px;
-      display: flex; align-items: center; justify-content: space-between; list-style: none;
+    summary {
+      padding: 13px 16px; cursor: pointer; font-weight: 700; font-size: 13.5px;
+      display: flex; justify-content: space-between; align-items: center; list-style: none;
     }
-    details.log-panel summary::-webkit-details-marker { display: none; }
-    #logOutput {
-      background: #060912; border-top: 1px solid var(--border);
-      padding: 12px 16px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 11.8px; color: #cbd5e1; max-height: 220px; overflow-y: auto;
-      white-space: pre-wrap; line-height: 1.55;
+    summary::-webkit-details-marker { display: none; }
+    .panel-body { padding: 0 16px 15px; font-size: 13px; color: var(--muted); }
+    pre.cmd {
+      background: #050912; border: 1px solid var(--border); border-radius: 11px;
+      padding: 11px 13px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px; color: #a5f3fc; overflow-x: auto; line-height: 1.6;
+    }
+    #logOut {
+      background: #050912; border-top: 1px solid var(--border);
+      padding: 11px 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px; color: #cbd5e1; max-height: 200px; overflow-y: auto; white-space: pre-wrap;
     }
 
-    /* Screenshots */
-    .gallery {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 12px; margin-top: 12px;
+    footer {
+      margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--border);
+      font-size: 12px; color: var(--muted); text-align: center; display: grid; gap: 8px;
     }
-    .shot {
-      background: rgba(255, 255, 255, 0.025); border: 1px solid var(--border);
-      border-radius: 12px; overflow: hidden; text-align: center;
-    }
-    .shot img { width: 100%; height: auto; display: block; }
-    .shot span { display: block; padding: 7px 6px; font-size: 11.5px; color: var(--muted); font-weight: 600; }
-
-    /* Footer */
-    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 16px; }
-    footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .credits { font-size: 11.8px; line-height: 1.6; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- Top Bar -->
+  <div class="wrap">
     <header class="topbar">
       <div class="brand">
-        <div class="logo">SCR</div>
-        <div>
-          <h1>SCR01 Manager</h1>
-          <span data-i18n="subtitle">Trang cài đặt Online qua cáp USB • All-in-One</span>
+        <!-- Custom Cyber 5G Router Vector Logo -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-label="SCR Manager Logo">
+          <defs>
+            <linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="100%" stop-color="#6366f1" />
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="16" fill="#0b1224" />
+          <rect x="3" y="3" width="58" height="58" rx="14" fill="none" stroke="url(#lg1)" stroke-width="2.5" />
+          <path d="M18 25a20 20 0 0 1 28 0" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" />
+          <path d="M24 31.5a11.5 11.5 0 0 1 16 0" fill="none" stroke="#818cf8" stroke-width="3.5" stroke-linecap="round" />
+          <rect x="16" y="37" width="32" height="15" rx="5.5" fill="url(#lg1)" />
+          <circle cx="24" cy="44.5" r="2.2" fill="#051120" />
+          <circle cx="32" cy="44.5" r="2.2" fill="#051120" />
+          <rect x="39" y="42.5" width="5.5" height="4" rx="1.6" fill="#22c55e" />
+        </svg>
+        <div class="brand-text">
+          <h1>SCR Manager</h1>
+          <span data-i18n="sub">Trình cài đặt Online qua cáp USB</span>
         </div>
       </div>
-      <div class="top-actions">
-        <a class="btn btn-sm" href="https://github.com/ahkhoa/SCR-Manager-App" target="_blank" rel="noopener">GitHub</a>
-        <div class="lang-toggle" role="group" aria-label="Language">
-          <button id="btnLangVi" class="active" type="button">VI</button>
-          <button id="btnLangEn" type="button">EN</button>
-        </div>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button id="btnVi" class="active" type="button">VI</button>
+        <button id="btnEn" type="button">EN</button>
       </div>
     </header>
 
-    <!-- Hero -->
     <section class="hero">
-      <div class="hero-copy">
-        <div class="badges">
-          <span class="badge">v1.0.0 • All-in-One</span>
-          <span class="badge green">Samsung SCR01 (Android 11)</span>
-          <span class="badge purple" data-i18n="badgeFree">100% Miễn phí</span>
-        </div>
-        <h2 data-i18n="heroTitle">Cài đặt SCR01 Manager trực tiếp qua trình duyệt</h2>
-        <p data-i18n="heroDesc">Chỉ cần bật USB Debugging trên SCR01, cắm cáp vào máy tính (hoặc điện thoại Android qua OTG) và bấm cài. Tự động đóng gói sẵn 6 script lõi, module SMS nền và vá IMS 4 nhà mạng Việt Nam.</p>
-        <div class="hero-btns">
-          <a href="#step2" class="btn btn-primary" data-i18n="ctaConnect">🔌 Bắt đầu kết nối SCR01</a>
-          <a href="./SCR01-Manager-latest.apk" download class="btn" data-i18n="ctaDownload">⬇ Tải trực tiếp .APK</a>
-          <a href="https://github.com/ahkhoa/SCR-Manager-App/releases/latest" target="_blank" rel="noopener" class="btn" data-i18n="ctaReleases">📦 Releases</a>
-        </div>
+      <div class="badges">
+        <span class="badge">v1.0.0 • Release</span>
+        <span class="badge green" data-i18n="badgeFree">100% Miễn phí</span>
       </div>
+      <h2 data-i18n="heroTitle">Cài trọn bộ SCR01 chỉ với 1 nút bấm</h2>
+      <p data-i18n="heroDesc">Bật USB Debugging, cắm cáp vào SCR01 rồi bấm Kết nối. Nếu đã cài sẵn, hệ thống tự động cập nhật bản mới nhất và giữ nguyên toàn bộ cấu hình cũ.</p>
     </section>
 
-    <!-- Browser Compatibility Banner -->
-    <div id="browserBanner" class="banner" role="alert">
-      <div>⚠️</div>
-      <div data-i18n-html="browserWarn">
-        <strong>Trình duyệt hiện tại chưa hỗ trợ WebUSB.</strong> Hãy mở trang này bằng <strong>Google Chrome, Microsoft Edge hoặc Brave</strong> trên máy tính (hoặc Android OTG). Bạn vẫn có thể tải file <code>.APK</code> trực tiếp hoặc dùng script cài thủ công bên dưới.
-      </div>
+    <div id="browserWarn" class="banner">
+      <span>⚠️</span>
+      <span data-i18n-html="browserWarn">Trình duyệt hiện tại chưa hỗ trợ WebUSB. Hãy mở bằng <strong>Chrome, Edge hoặc Brave</strong>. Bạn vẫn có thể tải lệnh thủ công ở mục dự phòng bên dưới.</span>
     </div>
 
-    <!-- Step 1: USB Debugging -->
-    <section class="card" id="step1">
-      <div class="step-head">
-        <div class="step-num">1</div>
-        <div>
-          <h3 data-i18n="step1Title">Bật Gỡ lỗi USB (USB Debugging) trên SCR01</h3>
-          <p data-i18n="step1Sub">Chỉ mất khoảng 15 giây thao tác trực tiếp trên màn hình bộ phát</p>
+    <!-- Single Minimalist Control Card -->
+    <section class="card">
+      <div class="status-row">
+        <span id="connPill" class="status-pill"><span class="dot"></span><span id="connText" data-i18n="statusOff">Chưa kết nối thiết bị</span></span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="btnConnect" class="btn btn-primary btn-sm" type="button" data-i18n="btnConnect">🔌 Kết nối SCR01</button>
+          <button id="btnDisconnect" class="btn btn-sm" type="button" disabled data-i18n="btnDisconnect">Ngắt kết nối</button>
         </div>
       </div>
-      <div class="checklist">
-        <div class="check-item"><span class="check-dot">1</span><div data-i18n-html="s1_1">Trên màn hình gốc <strong>MHSHome</strong>, mở <strong>Menu (☰) → Status</strong>.</div></div>
-        <div class="check-item"><span class="check-dot">2</span><div data-i18n-html="s1_2">Chạm liên tiếp <strong>10 lần vào dòng IMEI</strong> để mở khóa mục <strong>Developer Options</strong>.</div></div>
-        <div class="check-item"><span class="check-dot">3</span><div data-i18n-html="s1_3">Quay ra mở <strong>Developer Options → bật USB Debugging</strong>, sau đó cắm cáp USB vào máy tính (dùng cáp có truyền dữ liệu).</div></div>
+
+      <!-- Device Info Grid (auto-shown after connect) -->
+      <div id="deviceGrid" class="info-grid">
+        <div class="stat"><div class="k" data-i18n="kModel">Thiết bị</div><div class="v" id="devModel">—</div></div>
+        <div class="stat"><div class="k">Android</div><div class="v" id="devAndroid">—</div></div>
+        <div class="stat"><div class="k" data-i18n="kBatt">Pin</div><div class="v" id="devBatt">—</div></div>
+        <div class="stat"><div class="k">Serial</div><div class="v" id="devSerial">—</div></div>
+        <div class="stat"><div class="k">SCR01 Manager</div><div class="v" id="stMgr">—</div></div>
+        <div class="stat"><div class="k">SCRoot / Fossify</div><div class="v" id="stComp">—</div></div>
+      </div>
+
+      <!-- ONLY 2 Primary Buttons -->
+      <div class="action-grid">
+        <button id="btnInstallAll" class="btn btn-primary" type="button" disabled data-i18n="btnInstallAll">⚡ Cài App</button>
+        <button id="btnUninstallAll" class="btn btn-danger" type="button" disabled data-i18n="btnUninstallAll">🗑 Gỡ cài đặt</button>
+      </div>
+
+      <label id="optFossifyRow" class="opt-row">
+        <input id="chkRemoveFossify" type="checkbox" />
+        <span data-i18n="chkFossify">Gỡ luôn ứng dụng Fossify Messages khi gỡ cài đặt</span>
+      </label>
+
+      <!-- Live Progress Bar -->
+      <div id="progWrap" class="progress-wrap">
+        <div class="progress-track"><div id="progFill" class="progress-fill"></div></div>
+        <div class="progress-meta">
+          <span id="progLabel">—</span>
+          <span id="progPct">0%</span>
+        </div>
+      </div>
+
+      <div id="openRow" class="open-row">
+        <button id="btnOpenApp" class="btn btn-sm" type="button" data-i18n="btnOpenApp">▶ Mở SCR01 Manager</button>
+        <button id="btnRebootDev" class="btn btn-sm" type="button" data-i18n="btnReboot">🔄 Khởi động lại SCR01</button>
       </div>
     </section>
 
-    <!-- Step 2: Connect via WebUSB -->
-    <section class="card" id="step2">
-      <div class="step-head">
-        <div class="step-num">2</div>
-        <div>
-          <h3 data-i18n="step2Title">Kết nối SCR01 với trình duyệt</h3>
-          <p data-i18n="step2Sub">Chọn thiết bị ở hộp thoại trình duyệt rồi bấm “Allow / Cho phép” trên màn hình SCR01</p>
-        </div>
+    <!-- Collapsible Step-by-Step USB Debugging Guide -->
+    <details>
+      <summary><span data-i18n="guideTitle">❓ Cách bật USB Debugging trên SCR01 (15 giây)</span><span>▾</span></summary>
+      <div class="panel-body">
+        <ol style="padding-left:18px;display:grid;gap:5px;">
+          <li data-i18n-html="g1">Trên màn hình gốc <strong>MHSHome</strong>, mở <strong>Menu (☰) → Status</strong>.</li>
+          <li data-i18n-html="g2">Chạm liên tiếp <strong>10 lần vào dòng IMEI</strong> để mở <strong>Developer Options</strong>.</li>
+          <li data-i18n-html="g3">Vào <strong>Developer Options → bật USB Debugging</strong>, cắm cáp dữ liệu vào máy tính rồi bấm <strong>Kết nối SCR01</strong>.</li>
+          <li data-i18n-html="g4">Trên Windows nếu báo bận cổng USB, chạy <code>adb kill-server</code> rồi bấm kết nối lại.</li>
+        </ol>
       </div>
-
-      <div class="connect-bar">
-        <button id="btnConnect" class="btn btn-primary" type="button" data-i18n="btnConnect">🔌 Kết nối SCR01</button>
-        <button id="btnDisconnect" class="btn btn-danger" type="button" disabled data-i18n="btnDisconnect">Ngắt kết nối</button>
-        <button id="btnRefreshInfo" class="btn btn-sm" type="button" disabled data-i18n="btnRefresh">↻ Làm mới</button>
-        <span id="connStatus" class="status-pill"><span class="dot"></span><span id="connText" data-i18n="statusOff">Chưa kết nối</span></span>
-      </div>
-
-      <div id="deviceGrid" class="device-grid">
-        <div class="stat-box"><div class="lbl" data-i18n="lblModel">Thiết bị</div><div class="val" id="devModel">—</div></div>
-        <div class="stat-box"><div class="lbl">Android</div><div class="val" id="devAndroid">—</div></div>
-        <div class="stat-box"><div class="lbl" data-i18n="lblBattery">Pin</div><div class="val" id="devBattery">—</div></div>
-        <div class="stat-box"><div class="lbl">Serial</div><div class="val" id="devSerial">—</div></div>
-      </div>
-
-      <div class="tip-box" data-i18n-html="usbTip">
-        💡 <strong>Mẹo trên Windows:</strong> Nếu báo cổng USB đang bận (<em>Unable to claim interface</em>), hãy chạy <span class="inline-code">adb kill-server</span> trên máy tính hoặc đóng phần mềm Android Studio / scrcpy đang chạy ngầm rồi bấm kết nối lại.
-      </div>
-    </section>
-
-    <!-- Step 3: Install Full Suite -->
-    <section class="card" id="step3">
-      <div class="step-head">
-        <div class="step-num">3</div>
-        <div>
-          <h3 data-i18n="step3Title">Cài đặt đầy đủ SCR01 Manager & ứng dụng phụ trợ</h3>
-          <p data-i18n="step3Sub">Cài đặt tự động, cấp đủ quyền cần thiết và hỗ trợ kéo-thả thêm file .APK bất kỳ</p>
-        </div>
-      </div>
-
-      <div class="install-grid">
-        <!-- Main App Card -->
-        <div class="subcard highlight">
-          <div class="subcard-title">
-            <h4>🚀 SCR01 Manager (All-in-One)</h4>
-            <span id="stManager" class="app-status" data-i18n="appUnknown">Chưa kiểm tra</span>
-          </div>
-          <p data-i18n="mgrDesc">Đã đóng gói sẵn tất cả trong 1 file APK duy nhất — không cần chép file hay chạy script rời từ máy tính.</p>
-          <div class="feature-pills">
-            <span>Launcher & Data 5G</span>
-            <span>AdBlock IPv4/v6</span>
-            <span>VPN / V2Ray</span>
-            <span>Web Admin 192.168.1.2</span>
-            <span>6 Core Scripts</span>
-            <span>SCR01-SMS-Receive v0.1.2</span>
-            <span>SMS 4 nhà mạng VN</span>
-            <span>16 Tiện ích</span>
-          </div>
-          <div class="btn-row">
-            <button id="btnInstallMain" class="btn btn-primary" type="button" disabled data-i18n="btnInstallMain">⚡ Cài SCR01 Manager + Cấp đủ quyền</button>
-            <button id="btnLaunchMain" class="btn btn-green btn-sm" type="button" disabled data-i18n="btnLaunchMain">▶ Mở app</button>
-            <a href="./SCR01-Manager-latest.apk" download class="btn btn-sm" data-i18n="btnDlApk">⬇ Tải .APK</a>
-          </div>
-
-          <div id="mainProgressWrap" class="progress-wrap">
-            <div class="progress-track"><div id="mainProgressFill" class="progress-fill"></div></div>
-            <div class="progress-meta">
-              <span id="mainProgressLabel">—</span>
-              <span id="mainProgressPct">0%</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Companion Apps + Dropzone -->
-        <div class="subcard">
-          <div class="subcard-title">
-            <h4 data-i18n="compTitle">📦 Ứng dụng phụ trợ (cài ngoài)</h4>
-          </div>
-          <p data-i18n="compDesc">2 ứng dụng dưới đây phát triển độc lập nên không nhét vào APK chính. Hãy tải bản chính thức từ GitHub rồi kéo-thả vào khung bên dưới để cài thẳng qua cáp!</p>
-
-          <div class="companion-item">
-            <div class="companion-head">
-              <div>
-                <strong>SCRoot</strong>
-                <small data-i18n="scrootSub">Bắt buộc nếu muốn dùng Root, AdBlock, SMS VN & script</small>
-              </div>
-              <span id="stScroot" class="app-status" data-i18n="appUnknown">Chưa kiểm tra</span>
-            </div>
-            <div class="btn-row">
-              <a id="lnkScroot" href="https://github.com/hackintoanetwork/SCRoot/releases" target="_blank" rel="noopener" class="btn btn-sm" data-i18n="btnDlScroot">⬇ Tải SCRoot (GitHub)</a>
-              <span id="verScroot" style="font-size:11.5px;color:var(--muted);align-self:center;"></span>
-            </div>
-          </div>
-
-          <div class="companion-item">
-            <div class="companion-head">
-              <div>
-                <strong>Fossify Messages</strong>
-                <small data-i18n="fossifySub">Ứng dụng nhắn tin SMS khuyến nghị cho SCR01</small>
-              </div>
-              <span id="stFossify" class="app-status" data-i18n="appUnknown">Chưa kiểm tra</span>
-            </div>
-            <div class="btn-row">
-              <a id="lnkFossify" href="https://github.com/FossifyOrg/Messages/releases" target="_blank" rel="noopener" class="btn btn-sm" data-i18n="btnDlFossify">⬇ Tải Fossify (GitHub)</a>
-              <span id="verFossify" style="font-size:11.5px;color:var(--muted);align-self:center;"></span>
-            </div>
-          </div>
-
-          <div id="dropzone" class="dropzone" tabindex="0">
-            <input id="fileInputApk" type="file" accept=".apk" hidden />
-            <strong data-i18n="dropTitle">📂 Kéo-thả hoặc chọn file .APK bất kỳ</strong>
-            <span data-i18n="dropSub">Dùng để cài nhanh SCRoot, Fossify Messages hoặc app khác qua cùng cáp USB</span>
-            <div id="selectedFileName" class="file-selected"></div>
-          </div>
-
-          <button id="btnInstallCustom" class="btn btn-sm" type="button" disabled data-i18n="btnInstallCustom">📲 Cài file .APK đã chọn</button>
-
-          <div id="customProgressWrap" class="progress-wrap">
-            <div class="progress-track"><div id="customProgressFill" class="progress-fill"></div></div>
-            <div class="progress-meta">
-              <span id="customProgressLabel">—</span>
-              <span id="customProgressPct">0%</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Console Log -->
-    <details class="log-panel" id="logPanel">
-      <summary>
-        <span data-i18n="logTitle">🧾 Nhật ký cài đặt (Console Log)</span>
-        <span style="font-size:11.5px;color:var(--muted);" data-i18n="logToggle">Nhấn để mở / đóng</span>
-      </summary>
-      <div id="logOutput">[Ready] SCR01 Manager WebUSB Installer initialized.</div>
     </details>
 
-    <!-- Manual Fallback -->
-    <section class="card">
-      <div class="step-head">
-        <div class="step-num">⚙</div>
-        <div>
-          <h3 data-i18n="manualTitle">Cách cài thủ công (dự phòng khi không dùng WebUSB)</h3>
-          <p data-i18n="manualSub">Dành cho Safari/Firefox hoặc máy tính Windows bị driver Samsung cũ giữ cổng USB</p>
-        </div>
-      </div>
-      <pre id="adbCmdBox" class="cmd-box">adb install -r -d -g SCR01-Manager-latest.apk
+    <!-- Collapsible Manual Fallback -->
+    <details>
+      <summary><span data-i18n="manualTitle">💻 Dự phòng: Cài thủ công bằng ADB (.bat)</span><span>▾</span></summary>
+      <div class="panel-body" style="display:grid;gap:10px;">
+        <pre id="adbBox" class="cmd">adb install -r -d -g SCR01-Manager-latest.apk
 adb shell pm grant com.scr01.manager android.permission.READ_PHONE_STATE
 adb shell pm grant com.scr01.manager android.permission.ACCESS_FINE_LOCATION
 adb shell pm grant com.scr01.manager android.permission.ACCESS_COARSE_LOCATION
@@ -485,49 +306,32 @@ adb shell pm grant com.scr01.manager android.permission.RECEIVE_SMS
 adb shell pm grant com.scr01.manager android.permission.SEND_SMS
 adb shell appops set com.scr01.manager GET_USAGE_STATS allow
 adb shell appops set com.scr01.manager WRITE_SETTINGS allow
-adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow
-adb shell am start -n com.scr01.manager/.MainActivity</pre>
-      <div class="btn-row" style="margin-top:12px;">
-        <button id="btnCopyAdb" class="btn btn-sm" type="button" data-i18n="btnCopyAdb">📋 Copy lệnh ADB</button>
-        <button id="btnDownloadBat" class="btn btn-sm" type="button" data-i18n="btnDlBat">⬇ Tải script tự cài Windows (.bat)</button>
-        <a href="https://github.com/ahkhoa/SCR-Manager-App#readme" target="_blank" rel="noopener" class="btn btn-sm" data-i18n="btnReadGuide">📖 Xem README chi tiết</a>
+adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="btnCopyAdb" class="btn btn-sm" type="button" data-i18n="btnCopy">📋 Copy lệnh ADB</button>
+          <button id="btnDlBat" class="btn btn-sm" type="button" data-i18n="btnBat">⬇ Tải file .bat tự cài</button>
+        </div>
       </div>
-    </section>
+    </details>
 
-    <!-- Screenshots -->
-    <section class="card">
-      <h3 style="font-size:16.5px;margin-bottom:4px;" data-i18n="galleryTitle">📸 Ảnh chụp thực tế trên SCR01</h3>
-      <p style="font-size:12.5px;color:var(--muted);" data-i18n="gallerySub">Giao diện gọn gàng, tối ưu riêng cho màn hình Samsung Galaxy 5G Mobile Wi-Fi</p>
-      <div class="gallery">
-        <div class="shot"><img src="./docs/screenshots/01_dashboard.png" alt="Dashboard" loading="lazy" /><span data-i18n="capDash">Tổng quan</span></div>
-        <div class="shot"><img src="./docs/screenshots/02_tweaks_top.png" alt="Tweaks & AdBlock" loading="lazy" /><span data-i18n="capTw1">Giao diện & Chặn QC</span></div>
-        <div class="shot"><img src="./docs/screenshots/03_tweaks_network.png" alt="VPN & Network Tools" loading="lazy" /><span data-i18n="capTw2">VPN & Công cụ mạng</span></div>
-        <div class="shot"><img src="./docs/screenshots/04_tweaks_ttl_scripts.png" alt="TTL & Scripts" loading="lazy" /><span data-i18n="capTw3">TTL & Script</span></div>
-        <div class="shot"><img src="./docs/screenshots/05_sms.png" alt="SMS" loading="lazy" /><span data-i18n="capSms">Tin nhắn & SMS VN</span></div>
-        <div class="shot"><img src="./docs/screenshots/06_tools.png" alt="Tools" loading="lazy" /><span data-i18n="capTools">Tiện ích & Web</span></div>
-      </div>
-    </section>
-
-    <!-- Credits & Disclaimer -->
-    <div class="footer-grid">
-      <section class="card" style="margin-bottom:0;">
-        <h3 style="font-size:15px;margin-bottom:8px;" data-i18n="creditsTitle">🙏 Ghi nhận đóng góp cộng đồng</h3>
-        <ul style="padding-left:18px;font-size:13px;color:var(--muted);display:grid;gap:5px;">
-          <li><strong>SCR01-SMS-Receive v0.1.2</strong> — MIT License © 2026 Aaron / Earrmouth</li>
-          <li><strong>SCR01-SMS-Vietnam</strong> — DUY NGUYỄN</li>
-          <li><strong>SCRoot</strong> — <a href="https://github.com/hackintoanetwork/SCRoot" target="_blank" rel="noopener">hackintoanetwork/SCRoot</a></li>
-          <li><strong>Fossify Messages</strong> — <a href="https://github.com/FossifyOrg/Messages" target="_blank" rel="noopener">FossifyOrg/Messages</a></li>
-          <li><strong>Tango ADB (WebUSB)</strong> — <a href="https://github.com/yume-chan/ya-webadb" target="_blank" rel="noopener">yume-chan/ya-webadb</a></li>
-        </ul>
-      </section>
-      <section class="card" style="margin-bottom:0;">
-        <h3 style="font-size:15px;margin-bottom:8px;" data-i18n="discTitle">⚠ Tuyên bố miễn trừ trách nhiệm</h3>
-        <p style="font-size:13px;color:var(--muted);" data-i18n="discText">SCR01 Manager được phát triển và chia sẻ hoàn toàn miễn phí theo nguyên trạng (AS-IS). Tác giả không có nghĩa vụ hỗ trợ kỹ thuật và không chịu trách nhiệm đối với bất kỳ rủi ro phần cứng, phần mềm, mất dữ liệu hay hư hỏng thiết bị nào. Tuyệt đối KHÔNG tắt hoặc gỡ ứng dụng gốc MHSHome.</p>
-      </section>
-    </div>
+    <!-- Collapsible Live Log -->
+    <details id="logPanel">
+      <summary><span data-i18n="logTitle">🧾 Nhật ký thao tác</span><span>▾</span></summary>
+      <div id="logOut">[Ready] SCR Manager WebUSB Installer v1.0.0</div>
+    </details>
 
     <footer>
-      SCR01 Manager • <a href="https://github.com/ahkhoa/SCR-Manager-App" target="_blank" rel="noopener">github.com/ahkhoa/SCR-Manager-App</a>
+      <div class="credits" data-i18n-html="credits">
+        <strong>Nguồn & Ghi nhận bản quyền:</strong>
+        <a href="https://github.com/hackintoanetwork/SCRoot" target="_blank" rel="noopener">SCRoot (v1.1.1)</a> •
+        <a href="https://github.com/FossifyOrg/Messages" target="_blank" rel="noopener">Fossify Messages (v1.10.3)</a> •
+        <a href="https://github.com/27Aaron/SCR01-SMS-Receive" target="_blank" rel="noopener">SCR01-SMS-Receive v0.1.2 (MIT © Aaron / Earrmouth)</a> •
+        DUY NGUYỄN •
+        <a href="https://github.com/yume-chan/ya-webadb" target="_blank" rel="noopener">Tango ADB</a>
+      </div>
+      <div data-i18n="disc">
+        Miễn trừ trách nhiệm: Phần mềm được chia sẻ miễn phí theo nguyên trạng (AS-IS). Tác giả không chịu trách nhiệm đối với mọi rủi ro phát sinh trong quá trình sử dụng.
+      </div>
     </footer>
   </div>
 
@@ -540,142 +344,68 @@ adb shell am start -n com.scr01.manager/.MainActivity</pre>
 
     const I18N = {
       vi: {
-        subtitle: "Trang cài đặt Online qua cáp USB • All-in-One",
+        sub: "Trình cài đặt Online qua cáp USB",
         badgeFree: "100% Miễn phí",
-        heroTitle: "Cài đặt SCR01 Manager trực tiếp qua trình duyệt",
-        heroDesc: "Chỉ cần bật USB Debugging trên SCR01, cắm cáp vào máy tính (hoặc điện thoại Android qua OTG) và bấm cài. Tự động đóng gói sẵn 6 script lõi, module SMS nền và vá IMS 4 nhà mạng Việt Nam.",
-        ctaConnect: "🔌 Bắt đầu kết nối SCR01",
-        ctaDownload: "⬇ Tải trực tiếp .APK",
-        ctaReleases: "📦 Releases",
-        browserWarn: "<strong>Trình duyệt hiện tại chưa hỗ trợ WebUSB.</strong> Hãy mở trang này bằng <strong>Google Chrome, Microsoft Edge hoặc Brave</strong> trên máy tính (hoặc Android OTG). Bạn vẫn có thể tải file <code>.APK</code> trực tiếp hoặc dùng script cài thủ công bên dưới.",
-        step1Title: "Bật Gỡ lỗi USB (USB Debugging) trên SCR01",
-        step1Sub: "Chỉ mất khoảng 15 giây thao tác trực tiếp trên màn hình bộ phát",
-        s1_1: "Trên màn hình gốc <strong>MHSHome</strong>, mở <strong>Menu (☰) → Status</strong>.",
-        s1_2: "Chạm liên tiếp <strong>10 lần vào dòng IMEI</strong> để mở khóa mục <strong>Developer Options</strong>.",
-        s1_3: "Quay ra mở <strong>Developer Options → bật USB Debugging</strong>, sau đó cắm cáp USB vào máy tính (dùng cáp có truyền dữ liệu).",
-        step2Title: "Kết nối SCR01 với trình duyệt",
-        step2Sub: "Chọn thiết bị ở hộp thoại trình duyệt rồi bấm “Allow / Cho phép” trên màn hình SCR01",
+        heroTitle: "Cài trọn bộ SCR01 chỉ với 1 nút bấm",
+        heroDesc: "Bật USB Debugging, cắm cáp vào SCR01 rồi bấm Kết nối. Nếu đã cài sẵn, hệ thống tự động cập nhật bản mới nhất và giữ nguyên toàn bộ cấu hình cũ.",
+        browserWarn: "Trình duyệt hiện tại chưa hỗ trợ WebUSB. Hãy mở bằng <strong>Chrome, Edge hoặc Brave</strong>. Bạn vẫn có thể tải lệnh thủ công ở mục dự phòng bên dưới.",
+        statusOff: "Chưa kết nối thiết bị",
+        statusWait: "Đang chờ bấm Allow trên SCR01...",
+        statusOk: "Kết nối thành công",
         btnConnect: "🔌 Kết nối SCR01",
         btnDisconnect: "Ngắt kết nối",
-        btnRefresh: "↻ Làm mới",
-        statusOff: "Chưa kết nối",
-        statusWaitAuth: "Đang chờ xác nhận Allow trên SCR01...",
-        statusConnected: "Đã kết nối",
-        lblModel: "Thiết bị",
-        lblBattery: "Pin",
-        usbTip: "💡 <strong>Mẹo trên Windows:</strong> Nếu báo cổng USB đang bận (<em>Unable to claim interface</em>), hãy chạy <span class=\"inline-code\">adb kill-server</span> trên máy tính hoặc đóng phần mềm Android Studio / scrcpy đang chạy ngầm rồi bấm kết nối lại.",
-        step3Title: "Cài đặt đầy đủ SCR01 Manager & ứng dụng phụ trợ",
-        step3Sub: "Cài đặt tự động, cấp đủ quyền cần thiết và hỗ trợ kéo-thả thêm file .APK bất kỳ",
-        appUnknown: "Chưa kiểm tra",
-        appInstalled: "✅ Đã cài đặt",
-        appMissing: "Chưa cài",
-        mgrDesc: "Đã đóng gói sẵn tất cả trong 1 file APK duy nhất — không cần chép file hay chạy script rời từ máy tính.",
-        btnInstallMain: "⚡ Cài SCR01 Manager + Cấp đủ quyền",
-        btnLaunchMain: "▶ Mở app",
-        btnDlApk: "⬇ Tải .APK",
-        compTitle: "📦 Ứng dụng phụ trợ (cài ngoài)",
-        compDesc: "2 ứng dụng dưới đây phát triển độc lập nên không nhét vào APK chính. Hãy tải bản chính thức từ GitHub rồi kéo-thả vào khung bên dưới để cài thẳng qua cáp!",
-        scrootSub: "Bắt buộc nếu muốn dùng Root, AdBlock, SMS VN & script",
-        fossifySub: "Ứng dụng nhắn tin SMS khuyến nghị cho SCR01",
-        btnDlScroot: "⬇ Tải SCRoot (GitHub)",
-        btnDlFossify: "⬇ Tải Fossify (GitHub)",
-        dropTitle: "📂 Kéo-thả hoặc chọn file .APK bất kỳ",
-        dropSub: "Dùng để cài nhanh SCRoot, Fossify Messages hoặc app khác qua cùng cáp USB",
-        btnInstallCustom: "📲 Cài file .APK đã chọn",
-        logTitle: "🧾 Nhật ký cài đặt (Console Log)",
-        logToggle: "Nhấn để mở / đóng",
-        manualTitle: "Cách cài thủ công (dự phòng khi không dùng WebUSB)",
-        manualSub: "Dành cho Safari/Firefox hoặc máy tính Windows bị driver Samsung cũ giữ cổng USB",
-        btnCopyAdb: "📋 Copy lệnh ADB",
+        kModel: "Thiết bị",
+        kBatt: "Pin",
+        btnInstallAll: "⚡ Cài App",
+        btnUpdateAll: "⚡ Cập nhật App (giữ config cũ)",
+        btnUninstallAll: "🗑 Gỡ cài đặt",
+        chkFossify: "Gỡ luôn ứng dụng Fossify Messages khi gỡ cài đặt",
+        btnOpenApp: "▶ Mở SCR01 Manager",
+        btnReboot: "🔄 Khởi động lại SCR01",
+        guideTitle: "❓ Cách bật USB Debugging trên SCR01 (15 giây)",
+        g1: "Trên màn hình gốc <strong>MHSHome</strong>, mở <strong>Menu (☰) → Status</strong>.",
+        g2: "Chạm liên tiếp <strong>10 lần vào dòng IMEI</strong> để mở <strong>Developer Options</strong>.",
+        g3: "Vào <strong>Developer Options → bật USB Debugging</strong>, cắm cáp dữ liệu vào máy tính rồi bấm <strong>Kết nối SCR01</strong>.",
+        g4: "Trên Windows nếu báo bận cổng USB, chạy <code>adb kill-server</code> rồi bấm kết nối lại.",
+        manualTitle: "💻 Dự phòng: Cài thủ công bằng ADB (.bat)",
+        btnCopy: "📋 Copy lệnh ADB",
         btnCopied: "✅ Đã copy!",
-        btnDlBat: "⬇ Tải script tự cài Windows (.bat)",
-        btnReadGuide: "📖 Xem README chi tiết",
-        galleryTitle: "📸 Ảnh chụp thực tế trên SCR01",
-        gallerySub: "Giao diện gọn gàng, tối ưu riêng cho màn hình Samsung Galaxy 5G Mobile Wi-Fi",
-        capDash: "Tổng quan",
-        capTw1: "Giao diện & Chặn QC",
-        capTw2: "VPN & Công cụ mạng",
-        capTw3: "TTL & Script",
-        capSms: "Tin nhắn & SMS VN",
-        capTools: "Tiện ích & Web",
-        creditsTitle: "🙏 Ghi nhận đóng góp cộng đồng",
-        discTitle: "⚠ Tuyên bố miễn trừ trách nhiệm",
-        discText: "SCR01 Manager được phát triển và chia sẻ hoàn toàn miễn phí theo nguyên trạng (AS-IS). Tác giả không có nghĩa vụ hỗ trợ kỹ thuật và không chịu trách nhiệm đối với bất kỳ rủi ro phần cứng, phần mềm, mất dữ liệu hay hư hỏng thiết bị nào. Tuyệt đối KHÔNG tắt hoặc gỡ ứng dụng gốc MHSHome.",
-        lblDownloading: "Đang tải SCR01-Manager-latest.apk...",
-        lblStreaming: "Đang truyền & cài đặt vào SCR01...",
-        lblGranting: "Đang cấp đủ quyền tự động...",
-        lblDoneMain: "✅ Cài xong SCR01 Manager & đã cấp đủ quyền!",
-        lblDoneCustom: "✅ Đã cài đặt xong:",
-        lblErrNoDevice: "Bạn chưa chọn thiết bị SCR01 nào.",
+        btnBat: "⬇ Tải file .bat tự cài",
+        logTitle: "🧾 Nhật ký thao tác",
+        disc: "Miễn trừ trách nhiệm: Phần mềm được chia sẻ miễn phí theo nguyên trạng (AS-IS). Tác giả không chịu trách nhiệm đối với mọi rủi ro phát sinh trong quá trình sử dụng.",
+        confirmUninstall: "Bạn chắc chắn muốn gỡ toàn bộ SCR01 Manager, SCRoot, các module & khôi phục về MHSHome gốc?"
       },
       en: {
-        subtitle: "Online USB Browser Installer • All-in-One",
+        sub: "Online USB Browser Installer",
         badgeFree: "100% Free",
-        heroTitle: "Install SCR01 Manager directly from your browser",
-        heroDesc: "Simply enable USB Debugging on your SCR01, plug in a USB cable (PC or Android OTG), and click install. Bundles all 6 core scripts, base SMS module, and 4-carrier Vietnam IMS auto-fix.",
-        ctaConnect: "🔌 Connect SCR01",
-        ctaDownload: "⬇ Direct .APK Download",
-        ctaReleases: "📦 Releases",
-        browserWarn: "<strong>Your current browser does not support WebUSB.</strong> Please open this page in <strong>Google Chrome, Microsoft Edge, or Brave</strong> on desktop (or Android OTG). You can still download the <code>.APK</code> directly or use the manual ADB script below.",
-        step1Title: "Enable USB Debugging on SCR01",
-        step1Sub: "Takes about 15 seconds directly on your hotspot screen",
-        s1_1: "On the stock <strong>MHSHome</strong> screen, open <strong>Menu (☰) → Status</strong>.",
-        s1_2: "Tap the <strong>IMEI row 10 times</strong> in a row to unlock <strong>Developer Options</strong>.",
-        s1_3: "Open <strong>Developer Options → enable USB Debugging</strong>, then connect a data-capable USB cable to your computer.",
-        step2Title: "Connect SCR01 to your browser",
-        step2Sub: "Select your device in the browser prompt, then tap “Allow” on the SCR01 screen",
+        heroTitle: "Install full SCR01 suite in 1 click",
+        heroDesc: "Enable USB Debugging, plug in your SCR01, and click Connect. If already installed, it automatically updates to the latest version while keeping your config.",
+        browserWarn: "Your browser does not support WebUSB. Please open with <strong>Chrome, Edge, or Brave</strong>. Manual ADB fallback is available below.",
+        statusOff: "Disconnected",
+        statusWait: "Waiting for Allow prompt on SCR01...",
+        statusOk: "Connected successfully",
         btnConnect: "🔌 Connect SCR01",
         btnDisconnect: "Disconnect",
-        btnRefresh: "↻ Refresh",
-        statusOff: "Disconnected",
-        statusWaitAuth: "Waiting for Allow prompt on SCR01...",
-        statusConnected: "Connected",
-        lblModel: "Device",
-        lblBattery: "Battery",
-        usbTip: "💡 <strong>Windows tip:</strong> If you see <em>Unable to claim interface</em>, run <span class=\"inline-code\">adb kill-server</span> on your PC or close Android Studio / scrcpy, then click Connect again.",
-        step3Title: "Install SCR01 Manager & companion apps",
-        step3Sub: "Automated install with runtime permissions plus drag-and-drop installer for any .APK",
-        appUnknown: "Not checked",
-        appInstalled: "✅ Installed",
-        appMissing: "Not installed",
-        mgrDesc: "Everything is bundled inside a single APK — no manual file copying or PC scripts needed.",
-        btnInstallMain: "⚡ Install SCR01 Manager + Grant Permissions",
-        btnLaunchMain: "▶ Open App",
-        btnDlApk: "⬇ Download .APK",
-        compTitle: "📦 Companion apps (external)",
-        compDesc: "These 2 apps are maintained separately and not bundled inside the main APK. Download official releases from GitHub and drop them below to install over the same USB cable!",
-        scrootSub: "Required for Root, AdBlock, VN SMS & boot scripts",
-        fossifySub: "Recommended lightweight SMS app for SCR01",
-        btnDlScroot: "⬇ Download SCRoot (GitHub)",
-        btnDlFossify: "⬇ Download Fossify (GitHub)",
-        dropTitle: "📂 Drop or pick any .APK file",
-        dropSub: "Install SCRoot, Fossify Messages, or any APK over the same USB connection",
-        btnInstallCustom: "📲 Install selected .APK",
-        logTitle: "🧾 Installation Log (Console)",
-        logToggle: "Click to expand / collapse",
-        manualTitle: "Manual install fallback (without WebUSB)",
-        manualSub: "For Safari/Firefox or Windows PCs where Samsung USB drivers block WebUSB",
-        btnCopyAdb: "📋 Copy ADB Commands",
+        kModel: "Device",
+        kBatt: "Battery",
+        btnInstallAll: "⚡ Install App",
+        btnUpdateAll: "⚡ Update App (keep config)",
+        btnUninstallAll: "🗑 Uninstall",
+        chkFossify: "Also uninstall Fossify Messages",
+        btnOpenApp: "▶ Open SCR01 Manager",
+        btnReboot: "🔄 Reboot SCR01",
+        guideTitle: "❓ How to enable USB Debugging on SCR01 (15s)",
+        g1: "On stock <strong>MHSHome</strong>, open <strong>Menu (☰) → Status</strong>.",
+        g2: "Tap the <strong>IMEI row 10 times</strong> to unlock <strong>Developer Options</strong>.",
+        g3: "Open <strong>Developer Options → enable USB Debugging</strong>, plug in a data USB cable, then click <strong>Connect SCR01</strong>.",
+        g4: "On Windows, if USB is busy, run <code>adb kill-server</code> and reconnect.",
+        manualTitle: "💻 Fallback: Manual ADB Install (.bat)",
+        btnCopy: "📋 Copy ADB Commands",
         btnCopied: "✅ Copied!",
-        btnDlBat: "⬇ Download Windows Installer (.bat)",
-        btnReadGuide: "📖 Read Detailed README",
-        galleryTitle: "📸 Real SCR01 Screenshots",
-        gallerySub: "Clean modern UI tailored for Samsung Galaxy 5G Mobile Wi-Fi",
-        capDash: "Dashboard",
-        capTw1: "Theme & AdBlock",
-        capTw2: "VPN & Network Tools",
-        capTw3: "TTL & Scripts",
-        capSms: "Messages & SMS",
-        capTools: "Utilities & Web",
-        creditsTitle: "🙏 Community Credits",
-        discTitle: "⚠ Disclaimer",
-        discText: "SCR01 Manager is shared 100% free and AS-IS. The author has no obligation to provide technical support and assumes zero liability for any hardware, software, data loss, or device bricking. NEVER disable or uninstall stock MHSHome.",
-        lblDownloading: "Downloading SCR01-Manager-latest.apk...",
-        lblStreaming: "Streaming & installing to SCR01...",
-        lblGranting: "Granting permissions automatically...",
-        lblDoneMain: "✅ SCR01 Manager installed & permissions granted!",
-        lblDoneCustom: "✅ Installed successfully:",
-        lblErrNoDevice: "No SCR01 device was selected.",
+        btnBat: "⬇ Download Windows .bat",
+        logTitle: "🧾 Action Log",
+        disc: "Disclaimer: Provided 100% free and AS-IS. The author assumes zero liability for any issues arising from use." ,
+        confirmUninstall: "Uninstall SCR01 Manager, SCRoot, modules and restore stock MHSHome?"
       }
     };
 
@@ -693,302 +423,274 @@ adb shell am start -n com.scr01.manager/.MainActivity</pre>
 
     let lang = "vi";
     let adb = null;
-    let selectedApkFile = null;
-    let isBusy = false;
+    let busy = false;
+    let pkgFlags = { mgr: false, scroot: false, fossify: false };
 
     const $ = (id) => document.getElementById(id);
-    const t = (key) => (I18N[lang] && I18N[lang][key]) || key;
+    const t = (k) => (I18N[lang] && I18N[lang][k]) || k;
 
     function log(msg) {
-      const ts = new Date().toLocaleTimeString();
-      const box = $("logOutput");
-      box.textContent += `\n[${ts}] ${msg}`;
+      const box = $("logOut");
+      box.textContent += `\n[${new Date().toLocaleTimeString()}] ${msg}`;
       box.scrollTop = box.scrollHeight;
     }
 
     function applyLang(next) {
       lang = next;
       document.documentElement.lang = next;
-      $("btnLangVi").classList.toggle("active", next === "vi");
-      $("btnLangEn").classList.toggle("active", next === "en");
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        el.textContent = t(el.dataset.i18n);
-      });
-      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
-        el.innerHTML = t(el.dataset.i18nHtml);
-      });
+      $("btnVi").classList.toggle("active", next === "vi");
+      $("btnEn").classList.toggle("active", next === "en");
+      document.querySelectorAll("[data-i18n]").forEach((el) => el.textContent = t(el.dataset.i18n));
+      document.querySelectorAll("[data-i18n-html]").forEach((el) => el.innerHTML = t(el.dataset.i18nHtml));
       if (adb) {
-        $("connText").textContent = t("statusConnected");
+        $("connText").textContent = t("statusOk");
+        $("btnInstallAll").textContent = pkgFlags.mgr ? t("btnUpdateAll") : t("btnInstallAll");
       }
     }
+    $("btnVi").addEventListener("click", () => applyLang("vi"));
+    $("btnEn").addEventListener("click", () => applyLang("en"));
 
-    $("btnLangVi").addEventListener("click", () => applyLang("vi"));
-    $("btnLangEn").addEventListener("click", () => applyLang("en"));
-
-    // Detect WebUSB support
     if (!AdbDaemonWebUsbDeviceManager.BROWSER) {
-      $("browserBanner").classList.add("show");
+      $("browserWarn").classList.add("show");
       $("btnConnect").disabled = true;
-      log("WebUSB is not available in this browser.");
     }
 
-    function setConnUi(state, text) {
-      const pill = $("connStatus");
-      pill.className = "status-pill" + (state === "connected" ? " connected" : state === "busy" ? " busy" : "");
+    function setUi(state, text) {
+      const pill = $("connPill");
+      pill.className = "status-pill" + (state === "ok" ? " ok" : state === "busy" ? " busy" : "");
       $("connText").textContent = text;
-      const connected = state === "connected";
-      $("btnDisconnect").disabled = !connected;
-      $("btnRefreshInfo").disabled = !connected;
-      $("btnInstallMain").disabled = !connected || isBusy;
-      $("btnLaunchMain").disabled = !connected || isBusy;
-      $("btnInstallCustom").disabled = !connected || !selectedApkFile || isBusy;
+      const connected = state === "ok";
+      $("btnDisconnect").disabled = !connected || busy;
+      $("btnInstallAll").disabled = !connected || busy;
+      $("btnUninstallAll").disabled = !connected || busy;
       $("deviceGrid").classList.toggle("show", connected);
+      $("optFossifyRow").classList.toggle("show", connected);
+      $("openRow").classList.toggle("show", connected && pkgFlags.mgr);
     }
 
-    function setProgress(prefix, pct, label) {
-      $(`${prefix}ProgressWrap`).classList.add("show");
-      $(`${prefix}ProgressFill`).style.width = `${Math.max(0, Math.min(100, pct))}%`;
-      $(`${prefix}ProgressPct`).textContent = `${Math.max(0, Math.min(100, pct))}%`;
-      $(`${prefix}ProgressLabel`).textContent = label;
+    function setProg(pct, label, danger = false) {
+      $("progWrap").classList.add("show");
+      const fill = $("progFill");
+      fill.classList.toggle("danger", danger);
+      fill.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+      $("progPct").textContent = `${Math.max(0, Math.min(100, pct))}%`;
+      $("progLabel").textContent = label;
     }
 
-    function makeProgressStream(bytes, onProgress) {
+    function streamFromBytes(bytes, onPct) {
       const total = bytes.byteLength;
-      const chunkSize = 64 * 1024;
-      let offset = 0;
+      const chunk = 64 * 1024;
+      let off = 0;
       return new TangoReadableStream({
-        pull(controller) {
-          if (offset >= total) {
-            controller.close();
-            return;
-          }
-          const end = Math.min(offset + chunkSize, total);
-          controller.enqueue(bytes.subarray(offset, end));
-          offset = end;
-          onProgress(Math.round((offset / total) * 100), offset, total);
+        pull(ctrl) {
+          if (off >= total) { ctrl.close(); return; }
+          const end = Math.min(off + chunk, total);
+          ctrl.enqueue(bytes.subarray(off, end));
+          off = end;
+          onPct(Math.round((off / total) * 100));
         }
       });
     }
 
     async function shell(cmd) {
-      if (!adb) throw new Error("Not connected");
-      const out = await adb.subprocess.noneProtocol.spawnWaitText(cmd);
-      return out.trim();
+      return (await adb.subprocess.noneProtocol.spawnWaitText(cmd)).trim();
     }
 
-    function setAppBadge(id, installed) {
-      const el = $(id);
-      el.className = "app-status " + (installed ? "ok" : "miss");
-      el.textContent = installed ? t("appInstalled") : t("appMissing");
-    }
-
-    async function refreshDeviceInfo() {
+    async function refreshInfo() {
       if (!adb) return;
-      try {
-        const [model, androidVer, battDump, pkgsRaw] = await Promise.all([
-          shell("getprop ro.product.model"),
-          shell("getprop ro.build.version.release"),
-          shell("dumpsys battery"),
-          shell("pm list packages")
-        ]);
-        const levelMatch = battDump.match(/level:\s*(\d+)/i);
-        $("devModel").textContent = model || "SCR01";
-        $("devAndroid").textContent = androidVer ? `Android ${androidVer}` : "Android";
-        $("devBattery").textContent = levelMatch ? `${levelMatch[1]}%` : "—";
-        $("devSerial").textContent = adb.serial || "—";
-
-        setAppBadge("stManager", pkgsRaw.includes("package:com.scr01.manager"));
-        setAppBadge("stScroot", pkgsRaw.includes("package:com.scr01.scroot"));
-        setAppBadge("stFossify", pkgsRaw.includes("package:org.fossify.messages"));
-        log(`Device ready: ${model} (Android ${androidVer}, Battery ${levelMatch ? levelMatch[1] + "%" : "?"})`);
-      } catch (err) {
-        log(`Refresh warning: ${err.message}`);
-      }
+      const [model, androidVer, batt, pkgs, mgrDump] = await Promise.all([
+        shell("getprop ro.product.model"),
+        shell("getprop ro.build.version.release"),
+        shell("dumpsys battery"),
+        shell("pm list packages"),
+        shell("dumpsys package com.scr01.manager | grep -m1 versionName || true")
+      ]);
+      const lv = (batt.match(/level:\s*(\d+)/i) || [])[1];
+      const ver = (mgrDump.match(/versionName=([^\s]+)/) || [])[1];
+      pkgFlags = {
+        mgr: pkgs.includes("package:com.scr01.manager"),
+        scroot: pkgs.includes("package:com.scr01.scroot"),
+        fossify: pkgs.includes("package:org.fossify.messages")
+      };
+      $("devModel").textContent = model || "SCR01";
+      $("devAndroid").textContent = androidVer ? `Android ${androidVer}` : "Android";
+      $("devBatt").textContent = lv ? `${lv}%` : "—";
+      $("devSerial").textContent = adb.serial || "—";
+      $("stMgr").textContent = pkgFlags.mgr ? `✅ v${ver || "1.0.0"}` : (lang === "vi" ? "Chưa cài" : "Not installed");
+      $("stComp").textContent = `${pkgFlags.scroot ? "✅" : "○"} SCRoot • ${pkgFlags.fossify ? "✅" : "○"} Fossify`;
+      $("btnInstallAll").textContent = pkgFlags.mgr ? t("btnUpdateAll") : t("btnInstallAll");
+      $("openRow").classList.toggle("show", pkgFlags.mgr);
     }
 
-    async function connectDevice() {
-      const manager = AdbDaemonWebUsbDeviceManager.BROWSER;
-      if (!manager) return;
+    async function installUrl(url, label, basePct, spanPct, grantAll = false) {
+      setProg(basePct, `${lang === "vi" ? "Đang tải" : "Downloading"} ${label}...`);
+      log(`Fetching ${url}`);
+      const r = await fetch(url, { cache: "no-store" });
+      if (!r.ok) throw new Error(`${label}: HTTP ${r.status}`);
+      const bytes = new Uint8Array(await r.arrayBuffer());
+      log(`Downloaded ${label} (${(bytes.byteLength / 1024 / 1024).toFixed(2)} MB)`);
+      const pm = new PackageManager(adb);
+      await pm.installStream(
+        bytes.byteLength,
+        streamFromBytes(bytes, (p) => {
+          setProg(basePct + Math.round((p / 100) * spanPct), `${lang === "vi" ? "Đang cài" : "Installing"} ${label} (${p}%)`);
+        }),
+        { requestDowngrade: true, grantRuntimePermissions: grantAll }
+      );
+      log(`Installed ${label}`);
+    }
+
+    $("btnConnect").addEventListener("click", async () => {
+      const mgr = AdbDaemonWebUsbDeviceManager.BROWSER;
+      if (!mgr) return;
       try {
-        log("Requesting WebUSB device...");
-        const device = await manager.requestDevice();
-        if (!device) {
-          log(t("lblErrNoDevice"));
-          return;
-        }
-        setConnUi("busy", t("statusWaitAuth"));
-        log(`Selected ${device.name || device.serial}. Connecting...`);
+        const device = await mgr.requestDevice();
+        if (!device) return;
+        setUi("busy", t("statusWait"));
         const connection = await device.connect();
-        const credentialStore = new AdbWebCredentialStore("SCR01-Manager-Installer");
+        const credentialStore = new AdbWebCredentialStore("SCR-Manager-Installer");
         const transport = await AdbDaemonTransport.authenticate({
-          serial: device.serial,
-          connection,
-          credentialStore,
+          serial: device.serial, connection, credentialStore
         });
         adb = new Adb(transport);
         transport.disconnected.then(() => {
           adb = null;
-          setConnUi("off", t("statusOff"));
-          log("Device disconnected.");
+          setUi("off", t("statusOff"));
+          log("Disconnected.");
         }).catch(() => {});
-        setConnUi("connected", t("statusConnected"));
-        log("ADB session authenticated!");
-        await refreshDeviceInfo();
-      } catch (err) {
+        setUi("ok", t("statusOk"));
+        log(`Connected to ${device.serial}`);
+        await refreshInfo();
+      } catch (e) {
         adb = null;
-        setConnUi("off", t("statusOff"));
-        const msg = err && err.message ? err.message : String(err);
-        log(`Connection error: ${msg}`);
+        setUi("off", t("statusOff"));
+        log(`Connect error: ${e.message}`);
         $("logPanel").open = true;
-        alert((lang === "vi" ? "Không kết nối được SCR01: " : "Failed to connect SCR01: ") + msg);
+        alert((lang === "vi" ? "Không kết nối được: " : "Connection failed: ") + e.message);
       }
-    }
+    });
 
-    async function disconnectDevice() {
-      if (!adb) return;
-      try {
-        await adb.close();
-      } catch (_) {}
+    $("btnDisconnect").addEventListener("click", async () => {
+      try { await adb?.close(); } catch (_) {}
       adb = null;
-      setConnUi("off", t("statusOff"));
-      log("Disconnected by user.");
-    }
+      setUi("off", t("statusOff"));
+    });
 
-    async function installMainApp() {
-      if (!adb || isBusy) return;
-      isBusy = true;
-      setConnUi("connected", t("statusConnected"));
+    // ONE button installs/updates ALL (SCR01 Manager Release + Permissions + SCRoot + Fossify Messages)
+    $("btnInstallAll").addEventListener("click", async () => {
+      if (!adb || busy) return;
+      busy = true;
+      setUi("ok", t("statusOk"));
       try {
-        setProgress("main", 5, t("lblDownloading"));
-        log("Fetching ./SCR01-Manager-latest.apk ...");
-        const resp = await fetch("./SCR01-Manager-latest.apk", { cache: "no-store" });
-        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-        const bytes = new Uint8Array(await resp.arrayBuffer());
-        log(`Downloaded ${(bytes.byteLength / 1024 / 1024).toFixed(2)} MB.`);
+        await installUrl("./SCR01-Manager-latest.apk", "SCR01 Manager (Release)", 5, 38, true);
+        setProg(46, lang === "vi" ? "Đang cấp đủ quyền hệ thống..." : "Granting permissions...");
+        for (const c of PERMISSION_CMDS) {
+          try { await shell(c); } catch (_) {}
+        }
 
-        setProgress("main", 10, t("lblStreaming"));
-        const pm = new PackageManager(adb);
-        await pm.installStream(
-          bytes.byteLength,
-          makeProgressStream(bytes, (pct) => {
-            const mapped = 10 + Math.round(pct * 0.72);
-            setProgress("main", mapped, `${t("lblStreaming")} (${pct}%)`);
-          }),
-          { requestDowngrade: true, grantRuntimePermissions: true }
-        );
-        log("APK installed successfully!");
+        if (!pkgFlags.scroot) {
+          await installUrl("./apps/scroot.apk", "SCRoot v1.1.1", 50, 28, false);
+        } else {
+          log("SCRoot already installed — skipped.");
+        }
 
-        setProgress("main", 85, t("lblGranting"));
-        for (const cmd of PERMISSION_CMDS) {
+        if (!pkgFlags.fossify) {
+          await installUrl("./apps/fossify-messages.apk", "Fossify Messages v1.10.3", 80, 18, false);
+        } else {
+          log("Fossify Messages already installed — skipped.");
+        }
+
+        setProg(100, lang === "vi" ? "✅ Hoàn tất! Toàn bộ ứng dụng đã sẵn sàng." : "✅ Complete! All apps are ready.");
+        await refreshInfo();
+      } catch (e) {
+        setProg(0, `❌ ${e.message}`, true);
+        log(`Install error: ${e.message}`);
+        $("logPanel").open = true;
+      } finally {
+        busy = false;
+        if (adb) setUi("ok", t("statusOk"));
+      }
+    });
+
+    // ONE button cleanly restores MHSHome, removes tweaks/modules, uninstalls SCR01 Manager + SCRoot (+ optional Fossify)
+    $("btnUninstallAll").addEventListener("click", async () => {
+      if (!adb || busy) return;
+      if (!confirm(t("confirmUninstall"))) return;
+      busy = true;
+      setUi("ok", t("statusOk"));
+      const removeFossify = $("chkRemoveFossify").checked;
+      try {
+        setProg(15, lang === "vi" ? "Đang dọn dẹp cấu hình & module (nếu có Root)..." : "Cleaning tweaks & modules...", true);
+        const cleanupSh = [
+          "if grep -q ' /system/etc/hosts ' /proc/1/mountinfo 2>/dev/null; then nsenter -t 1 -m -- umount -l /system/etc/hosts 2>/dev/null || true; fi",
+          "if grep -q ' /prism/etc/carriers/KDI/imsupdate.json ' /proc/1/mountinfo 2>/dev/null; then nsenter -t 1 -m -- umount -l /prism/etc/carriers/KDI/imsupdate.json 2>/dev/null || true; fi",
+          "if [ -f /data/adb/modules/scr01_overview_bridge/uninstall.sh ]; then sh /data/adb/modules/scr01_overview_bridge/uninstall.sh >/dev/null 2>&1 || true; fi",
+          "if [ -f /data/adb/modules/scr01_sms_receive/rollback.sh ]; then sh /data/adb/modules/scr01_sms_receive/rollback.sh >/dev/null 2>&1 || true; fi",
+          "for p in $(ps -ef 2>/dev/null | grep -E 'scr01_system_boot|sing-box|tailscaled' | grep -v grep | awk '{print $2}'); do kill -9 $p 2>/dev/null || true; done",
+          "rm -rf /data/adb/scr01_adblock /data/adb/scr01_ipv4_only /data/adb/scr01_vpn /data/adb/scr01_tailscale /data/adb/scr01_viettel_smsip /data/adb/scr01_home_lock.enabled /dev/.scr01_home_guard.pid /dev/.scr01_allow_mhs",
+          "for s in scr01_system_boot.sh scr01_sms_vn.sh set_ttl.sh auto_5ghz.sh adblock_hosts.sh auto_vpn.sh; do rm -f /data/adb/service.d/$s; done",
+          "for m in scr01_manager_boot scr01_sms_receive scr01_overview_bridge scr01_scroot_menu meta-overlayfs; do touch /data/adb/modules/$m/disable 2>/dev/null || true; rm -rf /data/adb/modules/$m 2>/dev/null || true; done",
+          "settings delete global private_dns_mode 2>/dev/null || true",
+          "settings delete global private_dns_specifier 2>/dev/null || true",
+          "iptables -t nat -F PREROUTING 2>/dev/null || true",
+          "iptables -t mangle -F POSTROUTING 2>/dev/null || true",
+          "ip6tables -t mangle -F POSTROUTING 2>/dev/null || true",
+          "tc qdisc del dev swlan0 root 2>/dev/null || true"
+        ].join("; ");
+        try { await shell(`su -c "${cleanupSh}" || true`); } catch (_) { log("No root shell — skipping root cleanup."); }
+
+        setProg(45, lang === "vi" ? "Đang khôi phục MHSHome gốc làm mặc định..." : "Restoring stock MHSHome launcher...", true);
+        await shell("cmd role add-role-holder --user 0 android.app.role.HOME com.samsung.android.mhshome || true");
+        await shell("cmd package set-home-activity com.samsung.android.mhshome/.MainActivity || true");
+        await shell("settings put secure enabled_accessibility_services '' || true");
+
+        setProg(70, lang === "vi" ? "Đang gỡ SCR01 Manager, SCRoot & KernelSU..." : "Uninstalling SCR01 Manager, SCRoot & KernelSU...", true);
+        const pkgsToDrop = ["com.scr01.manager", "com.scr01.scroot", "com.rifsxd.ksunext", "me.weishu.kernelsu"];
+        if (removeFossify) pkgsToDrop.push("org.fossify.messages");
+        for (const p of pkgsToDrop) {
           try {
-            await shell(cmd);
-          } catch (e) {
-            log(`Permission notice (${cmd}): ${e.message}`);
-          }
+            const out = await shell(`pm uninstall ${p}`);
+            log(`uninstall ${p}: ${out}`);
+          } catch (_) {}
         }
-        setProgress("main", 100, t("lblDoneMain"));
-        log("All permissions granted. Ready to launch!");
-        await refreshDeviceInfo();
-      } catch (err) {
-        const msg = err && err.message ? err.message : String(err);
-        setProgress("main", 0, `❌ ${msg}`);
-        log(`Install failed: ${msg}`);
+
+        setProg(92, lang === "vi" ? "Đang mở lại màn hình gốc MHSHome..." : "Opening stock MHSHome...", true);
+        await shell("am start -a android.intent.action.MAIN -c android.intent.category.HOME -n com.samsung.android.mhshome/.MainActivity || true");
+        setProg(100, lang === "vi" ? "✅ Đã gỡ sạch & khôi phục gốc! Hãy khởi động lại SCR01." : "✅ Restored & uninstalled! Please reboot SCR01.");
+        await refreshInfo();
+      } catch (e) {
+        setProg(0, `❌ ${e.message}`, true);
+        log(`Uninstall error: ${e.message}`);
         $("logPanel").open = true;
       } finally {
-        isBusy = false;
-        if (adb) setConnUi("connected", t("statusConnected"));
+        busy = false;
+        if (adb) setUi("ok", t("statusOk"));
       }
-    }
+    });
 
-    async function launchMainApp() {
+    $("btnOpenApp").addEventListener("click", async () => {
+      try { await shell("am start -n com.scr01.manager/.MainActivity"); } catch (_) {}
+    });
+
+    $("btnRebootDev").addEventListener("click", async () => {
       if (!adb) return;
-      try {
-        await shell("am start -n com.scr01.manager/.MainActivity");
-        log("Launched com.scr01.manager/.MainActivity");
-      } catch (err) {
-        log(`Launch error: ${err.message}`);
-      }
-    }
+      if (!confirm(lang === "vi" ? "Khởi động lại thiết bị SCR01 ngay?" : "Reboot SCR01 now?")) return;
+      try { await shell("reboot"); } catch (_) {}
+    });
 
-    async function installCustomApk() {
-      if (!adb || !selectedApkFile || isBusy) return;
-      isBusy = true;
-      setConnUi("connected", t("statusConnected"));
-      try {
-        const bytes = new Uint8Array(await selectedApkFile.arrayBuffer());
-        log(`Installing custom APK: ${selectedApkFile.name} (${(bytes.byteLength / 1024 / 1024).toFixed(2)} MB)...`);
-        setProgress("custom", 5, `${t("lblStreaming")} (${selectedApkFile.name})`);
-        const pm = new PackageManager(adb);
-        await pm.installStream(
-          bytes.byteLength,
-          makeProgressStream(bytes, (pct) => {
-            setProgress("custom", Math.max(5, pct), `${selectedApkFile.name} (${pct}%)`);
-          }),
-          { requestDowngrade: true, grantRuntimePermissions: false }
-        );
-        setProgress("custom", 100, `${t("lblDoneCustom")} ${selectedApkFile.name}`);
-        log(`Custom APK installed: ${selectedApkFile.name}`);
-        await refreshDeviceInfo();
-      } catch (err) {
-        const msg = err && err.message ? err.message : String(err);
-        setProgress("custom", 0, `❌ ${msg}`);
-        log(`Custom APK failed: ${msg}`);
-        $("logPanel").open = true;
-      } finally {
-        isBusy = false;
-        if (adb) setConnUi("connected", t("statusConnected"));
-      }
-    }
-
-    // Companion latest release helpers (graceful fallback if API rate-limited)
-    async function loadLatestRelease(repo, linkId, verId) {
-      try {
-        const r = await fetch(`https://api.github.com/repos/${repo}/releases/latest`);
-        if (!r.ok) return;
-        const j = await r.json();
-        if (j.tag_name) $(verId).textContent = j.tag_name;
-        const apkAsset = (j.assets || []).find((a) => a.name && a.name.toLowerCase().endsWith(".apk"));
-        if (apkAsset && apkAsset.browser_download_url) {
-          $(linkId).href = apkAsset.browser_download_url;
-        }
-      } catch (_) {}
-    }
-
-    // Dropzone wiring
-    const dropzone = $("dropzone");
-    const fileInput = $("fileInputApk");
-    function setPickedFile(file) {
-      if (!file || !file.name.toLowerCase().endsWith(".apk")) {
-        alert(lang === "vi" ? "Vui lòng chọn file có đuôi .apk!" : "Please pick a valid .apk file!");
-        return;
-      }
-      selectedApkFile = file;
-      $("selectedFileName").textContent = `✅ ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
-      $("btnInstallCustom").disabled = !adb || isBusy;
-    }
-    dropzone.addEventListener("click", () => fileInput.click());
-    dropzone.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") fileInput.click(); });
-    fileInput.addEventListener("change", (e) => { if (e.target.files[0]) setPickedFile(e.target.files[0]); });
-    ["dragenter", "dragover"].forEach((ev) => dropzone.addEventListener(ev, (e) => { e.preventDefault(); dropzone.classList.add("dragover"); }));
-    ["dragleave", "drop"].forEach((ev) => dropzone.addEventListener(ev, (e) => { e.preventDefault(); dropzone.classList.remove("dragover"); }));
-    dropzone.addEventListener("drop", (e) => { if (e.dataTransfer.files[0]) setPickedFile(e.dataTransfer.files[0]); });
-
-    // Copy & Windows .bat fallback
     $("btnCopyAdb").addEventListener("click", async () => {
       try {
-        await navigator.clipboard.writeText($("adbCmdBox").textContent);
-        const btn = $("btnCopyAdb");
-        btn.textContent = t("btnCopied");
-        setTimeout(() => (btn.textContent = t("btnCopyAdb")), 1800);
+        await navigator.clipboard.writeText($("adbBox").textContent);
+        const b = $("btnCopyAdb");
+        b.textContent = t("btnCopied");
+        setTimeout(() => b.textContent = t("btnCopy"), 1600);
       } catch (_) {}
     });
 
-    $("btnDownloadBat").addEventListener("click", () => {
+    $("btnDlBat").addEventListener("click", () => {
       const bat = [
         "@echo off",
-        "title SCR01 Manager - ADB Auto Installer",
-        "echo === SCR01 Manager Auto Installer ===",
-        "echo Make sure SCR01-Manager-latest.apk is in the same folder and USB Debugging is ON.",
+        "title SCR Manager Installer",
         "adb devices",
         "adb install -r -d -g SCR01-Manager-latest.apk",
         "adb shell pm grant com.scr01.manager android.permission.READ_PHONE_STATE",
@@ -1001,26 +703,13 @@ adb shell am start -n com.scr01.manager/.MainActivity</pre>
         "adb shell appops set com.scr01.manager WRITE_SETTINGS allow",
         "adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow",
         "adb shell am start -n com.scr01.manager/.MainActivity",
-        "echo Done!",
         "pause"
       ].join("\r\n");
-      const blob = new Blob([bat], { type: "application/octet-stream" });
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "install_scr01_manager.bat";
+      a.href = URL.createObjectURL(new Blob([bat], { type: "application/octet-stream" }));
+      a.download = "install_scr_manager.bat";
       a.click();
-      URL.revokeObjectURL(a.href);
     });
-
-    $("btnConnect").addEventListener("click", connectDevice);
-    $("btnDisconnect").addEventListener("click", disconnectDevice);
-    $("btnRefreshInfo").addEventListener("click", refreshDeviceInfo);
-    $("btnInstallMain").addEventListener("click", installMainApp);
-    $("btnLaunchMain").addEventListener("click", launchMainApp);
-    $("btnInstallCustom").addEventListener("click", installCustomApk);
-
-    loadLatestRelease("hackintoanetwork/SCRoot", "lnkScroot", "verScroot");
-    loadLatestRelease("FossifyOrg/Messages", "lnkFossify", "verFossify");
   </script>
 </body>
 </html>
