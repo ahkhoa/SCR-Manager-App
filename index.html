@@ -1105,7 +1105,7 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
         "findstr /I \"unauthorized\" \"%TMPDIR%\\devs.txt\" >nul",
         "if not errorlevel 1 (",
         "  echo [!] SCR01 dang o trang thai UNAUTHORIZED!",
-        "  echo     Hay nhin man hinh SCR01 - tich Always allow - bam ALLOW (Cho phep).",
+        "  echo     Hay nhin man hinh SCR01 - tich Always allow - bam ALLOW / Cho phep.",
         "  if \"%RETRY%\"==\"2\" (",
         "    echo [*] Dang tu chay lai adb kill-server de kich hoat lai hop thoai Allow...",
         "    adb kill-server >nul 2>&1",
