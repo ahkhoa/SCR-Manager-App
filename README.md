@@ -75,7 +75,7 @@ Chỉ cần cài **1 file APK duy nhất** là có đủ:
 | 16 Tiện ích, Web Quản trị LAN, Khung ảnh, SMS & Telegram | ✅ Đầy đủ | ✅ Đầy đủ |
 | Private DNS, Mẫu DNS nhanh, Ẩn thanh điều hướng, Tắt màn hình, USB Debugging | ✅ Qua ADB+ | ✅ Đầy đủ |
 | Chế độ mạng ST/+A, Hiệu năng mạng, Tự tắt Wi-Fi, Khóa 4G/5G | ✅ Qua ADB+ | ✅ Đầy đủ |
-| Chặn QC `/etc/hosts` (600k domain) & Tắt IPv6 bộ phát | ❌ Ẩn | ✅ Đầy đủ |
+| Chặn QC `/etc/hosts` V3 (650k+ domain, chống DoT/DoH/HTTP-DNS) & Tắt IPv6 | ❌ Ẩn | ✅ Đầy đủ |
 | Bóp tốc độ / Chặn máy Wi-Fi, TTL, Ngắt sạc bảo vệ pin | ❌ Ẩn | ✅ Đầy đủ |
 | Vá SMS 4 nhà mạng VN, V2Ray Hotspot, Script, Terminal | ❌ Ẩn | ✅ Đầy đủ |
 | Nâng cấp Non-Root → Full Root ngay trong app (đếm ngược cảnh báo 5s) | ✅ Có sẵn | — |
@@ -123,7 +123,7 @@ adb shell am start -n com.scr01.manager/.MainActivity
 * **🔧 Tab 2 — Tweaks & Mạng:**
   * Nút **`📖 HDSD`** ngay trên thanh tiêu đề (kèm popup gợi ý đọc lần đầu), chuyển đổi 2 chiều **`Non-Root ↔ Full Root`** (có đếm ngược xác nhận 5s & tự khởi động lại khi chuyển ngược về Non-Root), nút làm mới gọn `↻`, và thẻ **`🗑 Gỡ cài đặt SCR01 Manager`** ở cuối tab (có thanh tiến trình `%`, khôi phục tweak/script và `MHSHome` gốc trước khi gỡ).
   * 6 giao diện phẳng (`Tối`, `Sáng`, `❄️ Băng`, `🏮 Đỏ Tết`, `🌿 Lục Bảo`, `Custom`), 7 màu nhấn, đổi nhanh VI/EN.
-  * **Chặn quảng cáo tích hợp:** 600.000+ tên miền dual-stack (IPv4 + IPv6), ép lọc DNS mọi máy Wi-Fi, tự phục hồi file hosts, Blacklist/Whitelist, Private DNS, công tắc **`Tắt IPv6`** (ép IPv4 để chặn QC đồng đều trên iPhone).
+  * **Chặn quảng cáo tích hợp (AdBlock V3):** **650.000+ tên miền** dual-stack (`0.0.0.0` + `::`) từ 4 nguồn cập nhật 2026 (`hostsVN + ABPVN`, `HaGeZi Multi Pro`, `AdGuard DNS`, `StevenBlack` + danh sách lõi chống HTTP-DNS của TikTok/Facebook/YouTube/VN), tự động nâng cấp bộ lọc cũ, ép lọc DNS mọi máy Wi-Fi, chặn lách DNS-over-TLS (`853`) / Google DoH (`8.8.8.8:443`) / rò rỉ bản ghi `HTTPS` Type 65 trên cả IPv4 lẫn SIM 5G IPv6, Blacklist/Whitelist, Private DNS, công tắc **`Tắt IPv6`**.
   * **Khóa Band & Chế độ mạng (CA / 5G EN-DC):** Hiển thị trực tiếp gộp băng tần & tổng MHz (`B3 + 5G n78 • 120 MHz`), nút **`⚡ Test CA (3s)`** & **`📖 Giải thích CA`**, **5 chip gộp nhanh band VN** (`VN 5G Tối ưu`, `5G Full VN`, `4G+ 2CA`, `5G Neo B3`, `Mặc định Auto`), **popup `🎛 Gộp Custom`** khóa tổ hợp 4G/5G trực tiếp qua Samsung OEM RIL, Samsung Band Selection, `*#2263#`, `Auto / 5G+4G / Chỉ 4G / Chỉ 5G`, `ST / +A`.
   * **VPN, V2Ray / Shadowrocket & Tailscale:** Mẫu nhanh 1 chạm (`1.1.1.1`, `Google`, `AdGuard`, `Quad9`, `Mullvad`, `ControlD`) + nhập node `vless://`, `vmess://`, `trojan://`, `ss://`, `hy2://`, Subscription URL, đo Ping và chia sẻ VPN cho Wi-Fi Hotspot.
   * **7 công cụ mạng:** Proxy & Đổi IP 5G, Radar dò sóng, Tự cứu mạng & Chống nóng, Đo tốc độ, Ping Game VN, Tính thời gian tải file, Truyền File LAN (Mini AirDrop 5 GHz).
@@ -207,6 +207,7 @@ adb shell am start -n com.scr01.manager/.MainActivity
 * **In-App Self-Uninstall (`Tweaks` bottom card):** Double confirmation + live `%` progress bar restoring tweaks, scripts, SMS carrier mounts, and stock `MHSHome` before uninstalling.
 * **Header Polish & Fast Popups:** `Send Report` (Dashboard), `Send History` + instant `Guide` popup (SMS), `Guide` button + compact `↻` refresh (Tweaks), `Feedback` button with reply dot (Tools), and **7-day (1 week) lottery history + calendar picker**.
 * **Live CA / 5G EN-DC & Hardware Band Lock:** Real-time LTE EARFCN + bandwidth aggregation display (e.g. `B3 + 5G n78 • 120 MHz`) on Dashboard/Radar, 1-tap **CA Trigger Probe (3s)**, built-in **Band Aggregation Guide**, **Vietnam Band-Combo quick chips** (`VN 5G Optimal`, `5G Full VN`, `4G+ 2CA`, `5G Anchor B3`, `Auto`), and **Custom Multi-Band Lock** dialog via Samsung OEM RIL (with pinned action footer).
+* **AdBlock V3 (650,000+ Dual-Stack Domains):** Auto-migrates dead filter mirrors to verified 2026 expanded subdomain lists (`HaGeZi Multi Pro`, `hostsVN + ABPVN`, `AdGuard DNS`, `StevenBlack` + built-in HTTP-DNS/DoH canary blocklist), enforces LAN DNS redirect on `swlan0`, blocks unfiltered DoT (`853`) & Google IP-literal DoH (`8.8.8.8:443`) bypasses, and blocks `HTTPS/SVCB` Type 65/64 upstream leaks across both IPv4 and 5G IPv6 while keeping Apple iOS, Cloudflare `1.1.1.1` app, and AdGuard Private DNS intact.
 * **Bidirectional Mode Switch (`Non-Root ↔ Full Root`):** Upgrade to Full Root with 5s red warning countdown, or switch back to safe Non-Root (ADB+) with 5s confirmation countdown, automatic permission preservation, `SCRoot Lite` Run-at-Boot disable, and device reboot to unload temp-root.
 
 ---
