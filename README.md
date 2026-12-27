@@ -67,7 +67,18 @@ Chỉ cần cài **1 file APK duy nhất** là có đủ:
 2. Cắm cáp USB truyền dữ liệu từ SCR01 vào máy tính *(hoặc điện thoại Android qua OTG)*.
 3. Mở **[https://ahkhoa.github.io/scr-manager/](https://ahkhoa.github.io/scr-manager/)** bằng **Chrome, Edge hoặc Brave**.
 4. Bấm **🔌 Kết nối SCR01** → chọn thiết bị → bấm **Allow / Cho phép** trên màn hình SCR01.
-5. Bấm **`⚡ Cài App`** → hệ thống tự động tải và cài/cập nhật bản Release mới nhất (tự giữ nguyên config cũ nếu đã cài bản Release; tự chuyển chữ ký nếu nâng từ bản Debug), cấp đủ 9 quyền, tự cài kèm **`Fossify Messages v1.10.3`** và tự gỡ **`SCRoot` rời cũ** (nếu có) do **`SCRoot Lite`** đã tích hợp sẵn All-in-One trong APK, tất cả chung 1 thanh tiến trình `%`.
+5. **Chọn chế độ cài đặt** ngay trên trang Web (`🟢 Non-Root (ADB+)` an toàn hoặc `⚡ Full Root (SCRoot Lite)`), xem bảng so sánh tính năng rồi bấm **`⚡ Cài App`**. Hệ thống tự động tải và cài/cập nhật bản Release mới nhất (tự giữ nguyên config cũ nếu đã cài bản Release; tự chuyển chữ ký nếu nâng từ bản Debug), cấp đủ quyền gồm cả `WRITE_SECURE_SETTINGS` (ADB+ bền sau reboot), tự cài kèm **`Fossify Messages v1.10.3`** và tự gỡ **`SCRoot` rời cũ** (nếu chọn Full Root), chung 1 thanh tiến trình `%`.
+
+| Nhóm tính năng | 🟢 Non-Root (ADB+) | ⚡ Full Root (`SCRoot Lite`) |
+| --- | :---: | :---: |
+| 6 theme, VI/EN, 14 kiểu Để bàn ngang (full-screen ẩn Status Bar) | ✅ Đầy đủ | ✅ Đầy đủ |
+| 16 Tiện ích, Web Quản trị LAN, Khung ảnh, SMS & Telegram | ✅ Đầy đủ | ✅ Đầy đủ |
+| Private DNS, Mẫu DNS nhanh, Ẩn thanh điều hướng, Tắt màn hình, USB Debugging | ✅ Qua ADB+ | ✅ Đầy đủ |
+| Chế độ mạng ST/+A, Hiệu năng mạng, Tự tắt Wi-Fi, Khóa 4G/5G | ✅ Qua ADB+ | ✅ Đầy đủ |
+| Chặn QC `/etc/hosts` (600k domain) & Tắt IPv6 bộ phát | ❌ Ẩn | ✅ Đầy đủ |
+| Bóp tốc độ / Chặn máy Wi-Fi, TTL, Ngắt sạc bảo vệ pin | ❌ Ẩn | ✅ Đầy đủ |
+| Vá SMS 4 nhà mạng VN, V2Ray Hotspot, Script, Terminal | ❌ Ẩn | ✅ Đầy đủ |
+| Nâng cấp Non-Root → Full Root ngay trong app (đếm ngược cảnh báo 5s) | ✅ Có sẵn | — |
 6. Khi cần gỡ bỏ hoàn toàn về zin, chỉ cần bấm **`🗑 Gỡ cài đặt`** để khôi phục `MHSHome` gốc, dọn tweak/module và gỡ app *(có tùy chọn gỡ luôn Fossify)*.
 
 #### 💻 Cách 2 — Cài thủ công bằng ADB
@@ -185,7 +196,8 @@ adb shell am start -n com.scr01.manager/.MainActivity
    * Enable **USB Debugging** on SCR01: `MHSHome → Menu (☰) → Status → tap IMEI 10 times → Developer Options → USB Debugging`.
    * Connect SCR01 with a data USB cable to your PC *(or Android phone via OTG)*.
    * Open **[https://ahkhoa.github.io/scr-manager/](https://ahkhoa.github.io/scr-manager/)** in **Chrome, Edge, or Brave**.
-   * Click **Connect SCR01** → tap **Allow** on SCR01 → click **`⚡ Install App`** to automatically install/update `SCR01 Manager (Release v1.0.0)` with integrated `SCRoot Lite`, grant all 9 permissions, auto-remove legacy standalone `SCRoot` (if present), and auto-install `Fossify Messages v1.10.3` with one unified `%` progress bar (preserving old config).
+   * Click **Connect SCR01** → tap **Allow** on SCR01 → choose **`🟢 Non-Root (ADB+)`** or **`⚡ Full Root (SCRoot Lite)`** → click **`⚡ Install App`**. The installer grants `WRITE_SECURE_SETTINGS` (persistent ADB+ tweaks without Root), saves `scr01_app_mode`, auto-removes legacy standalone `SCRoot` (in Full Root mode), and auto-installs `Fossify Messages v1.10.3` with one unified `%` progress bar (preserving old config).
+   * In **Non-Root (ADB+)** mode, Root-only cards are hidden cleanly while themes, 14 fullscreen landscape desk modes, 16 utilities, Private DNS, DNS presets, nav bar toggle, network perf, auto Wi-Fi off, and Web Admin stay active. You can still upgrade to Full Root anytime inside the app (5-second red warning countdown).
    * Click **`🗑 Uninstall`** anytime to cleanly restore stock `MHSHome`, remove tweaks/modules, and uninstall the suite (optional checkbox for Fossify).
 2. **💻 Manual ADB:** Download `SCR01-Manager-latest.apk` from **[Releases](https://github.com/ahkhoa/scr-manager/releases/latest)** and run the commands shown in Section 2 of the Vietnamese guide (or download `install_scr_manager.bat` from the Online Installer — it auto-downloads both APKs: All-in-One `SCR01 Manager` + `Fossify Messages`, and auto-removes legacy standalone `SCRoot`).
 3. **📶 Wireless Web Admin (`http://192.168.1.2`):** Open **Tools → Web Admin**, turn it ON, scan the QR code for instant access (or sign in with `admin` / `scr01@2026`), and upload `.APK / .XAPK` packages wirelessly.

@@ -157,6 +157,35 @@
     .launcher-prompt p { font-size: 12.5px; color: #cbd5e1; margin-bottom: 11px; }
     .launcher-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
+    /* Install Mode Selector (Non-Root ADB+ vs Full Root) */
+    .mode-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 14px;
+    }
+    @media (max-width: 480px) { .mode-grid { grid-template-columns: 1fr; } }
+    .mode-card {
+      text-align: left; cursor: pointer;
+      background: rgba(255, 255, 255, 0.03); border: 1.5px solid var(--border);
+      border-radius: 14px; padding: 11px 12px; color: var(--text);
+      transition: 0.16s; font-family: inherit;
+    }
+    .mode-card:hover { border-color: rgba(148, 163, 184, 0.42); }
+    .mode-card.active.nonroot {
+      background: rgba(34, 197, 94, 0.11); border-color: rgba(34, 197, 94, 0.65);
+    }
+    .mode-card.active.root {
+      background: rgba(56, 189, 248, 0.12); border-color: rgba(56, 189, 248, 0.7);
+    }
+    .mode-card .mt { font-size: 13px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+    .mode-card .md { font-size: 11.5px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+    .cmp-table {
+      width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 6px;
+    }
+    .cmp-table th, .cmp-table td {
+      padding: 7px 6px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top;
+    }
+    .cmp-table th { color: var(--text); font-weight: 800; font-size: 11.5px; }
+    .cmp-table td:not(:first-child), .cmp-table th:not(:first-child) { text-align: center; width: 24%; }
+
     /* Progress Bar */
     .progress-wrap { display: none; margin-top: 16px; flex-direction: column; gap: 6px; }
     .progress-wrap.show { display: flex; }
@@ -275,6 +304,18 @@
         <div class="stat"><div class="k" data-i18n="kComp">Root &amp; Fossify</div><div class="v" id="stComp">—</div></div>
       </div>
 
+      <!-- Install Mode Selector (Non-Root ADB+ vs Full Root) -->
+      <div class="mode-grid" role="radiogroup" aria-label="Install mode">
+        <button id="modeBtnNonRoot" class="mode-card nonroot" type="button">
+          <div class="mt" data-i18n="modeNonRootTitle">🟢 Non-Root (ADB+)</div>
+          <div class="md" data-i18n="modeNonRootDesc">An toàn, không can thiệp Kernel. Cấp WRITE_SECURE_SETTINGS mở khóa DNS, ẩn thanh Home, hiệu năng mạng… Ẩn gọn mục cần Root.</div>
+        </button>
+        <button id="modeBtnRoot" class="mode-card active root" type="button">
+          <div class="mt" data-i18n="modeRootTitle">⚡ Full Root (SCRoot Lite)</div>
+          <div class="md" data-i18n="modeRootDesc">Mở khóa 100% tính năng (Chặn QC hosts, bóp tốc độ Wi-Fi, TTL, ngắt sạc, vá SMS VN, V2Ray hotspot, Script…).</div>
+        </button>
+      </div>
+
       <!-- ONLY 2 Primary Buttons -->
       <div class="action-grid">
         <button id="btnInstallAll" class="btn btn-primary" type="button" disabled data-i18n="btnInstallAll">⚡ Cài App</button>
@@ -325,6 +366,28 @@
         <button id="btnRebootDev" class="btn btn-sm" type="button" data-i18n="btnReboot">🔄 Khởi động lại SCR01</button>
       </div>
     </section>
+
+    <!-- Mode Comparison Table (Non-Root ADB+ vs Full Root) -->
+    <details id="comparePanel">
+      <summary><span data-i18n="cmpTitle">⚖️ So sánh tính năng: Non-Root (ADB+) vs Full Root</span><span>▾</span></summary>
+      <div class="panel-body">
+        <div data-i18n-html="cmpBody">
+          <table class="cmp-table">
+            <thead><tr><th>Tính năng</th><th>🟢 Non-Root</th><th>⚡ Full Root</th></tr></thead>
+            <tbody>
+              <tr><td>Giao diện 6 theme, VI/EN, 14 kiểu để bàn ngang full-screen</td><td>✅ Đầy đủ</td><td>✅ Đầy đủ</td></tr>
+              <tr><td>16 Tiện ích, Web Quản trị, Khung ảnh, SMS &amp; Telegram</td><td>✅ Đầy đủ</td><td>✅ Đầy đủ</td></tr>
+              <tr><td>Private DNS, Mẫu DNS nhanh, Ẩn thanh Home, Tắt màn hình, USB Debugging</td><td>✅ Qua ADB+</td><td>✅ Đầy đủ</td></tr>
+              <tr><td>Chế độ mạng ST/+A, Hiệu năng mạng, Tự tắt Wi-Fi, Khóa 4G/5G</td><td>✅ Qua ADB+</td><td>✅ Đầy đủ</td></tr>
+              <tr><td>Chặn QC <code>/etc/hosts</code> (600k domain) &amp; Tắt IPv6 bộ phát</td><td>❌ Ẩn</td><td>✅ Đầy đủ</td></tr>
+              <tr><td>Bóp tốc độ / Chặn thiết bị Wi-Fi, đổi TTL, Ngắt sạc pin</td><td>❌ Ẩn</td><td>✅ Đầy đủ</td></tr>
+              <tr><td>Vá SMS 4 nhà mạng VN, V2Ray chia sẻ Hotspot, Script, Terminal</td><td>❌ Ẩn</td><td>✅ Đầy đủ</td></tr>
+              <tr><td>Nâng cấp từ Non-Root → Full Root ngay trong app (đếm ngược 5s)</td><td>✅ Có sẵn</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
 
     <!-- Collapsible Post-Install User Guide (auto-expands after install finishes) -->
     <details id="postGuidePanel">
@@ -379,7 +442,10 @@ adb shell pm grant com.scr01.manager android.permission.RECEIVE_SMS
 adb shell pm grant com.scr01.manager android.permission.SEND_SMS
 adb shell appops set com.scr01.manager GET_USAGE_STATS allow
 adb shell appops set com.scr01.manager WRITE_SETTINGS allow
-adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
+adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow
+adb shell pm grant com.scr01.manager android.permission.WRITE_SECURE_SETTINGS
+adb shell pm grant com.scr01.manager android.permission.DUMP
+adb shell settings put secure scr01_app_mode root</pre>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button id="btnDlBat" class="btn btn-primary btn-sm" type="button" data-i18n="btnBat">⬇ Tải file .bat tự cài</button>
           <a class="btn btn-sm" href="./SCR01-Manager-latest.apk" download="SCR01-Manager-latest.apk" data-i18n="btnDlApk">⬇ Tải SCR01-Manager-latest.apk</a>
@@ -454,6 +520,14 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
         rebootDescUninstall: "Đã khôi phục MHSHome gốc, dọn sạch module và gỡ SCR01 Manager. Hãy khởi động lại máy SCR01 ngay để hoàn tất.",
         btnRebootNow: "🔄 Khởi động lại SCR01 ngay",
         btnOpenScroot: "▶ Mở SCR01 Manager",
+        modeNonRootTitle: "🟢 Non-Root (ADB+)",
+        modeNonRootDesc: "An toàn, không can thiệp Kernel. Cấp WRITE_SECURE_SETTINGS mở khóa DNS, ẩn thanh Home, hiệu năng mạng… Ẩn gọn mục cần Root.",
+        modeRootTitle: "⚡ Full Root (SCRoot Lite)",
+        modeRootDesc: "Mở khóa 100% tính năng (Chặn QC hosts, bóp tốc độ Wi-Fi, TTL, ngắt sạc, vá SMS VN, V2Ray hotspot, Script…).",
+        cmpTitle: "⚖️ So sánh tính năng: Non-Root (ADB+) vs Full Root",
+        cmpBody: "<table class='cmp-table'><thead><tr><th>Tính năng</th><th>🟢 Non-Root</th><th>⚡ Full Root</th></tr></thead><tbody><tr><td>Giao diện 6 theme, VI/EN, 14 kiểu để bàn ngang full-screen</td><td>✅ Đầy đủ</td><td>✅ Đầy đủ</td></tr><tr><td>16 Tiện ích, Web Quản trị, Khung ảnh, SMS &amp; Telegram</td><td>✅ Đầy đủ</td><td>✅ Đầy đủ</td></tr><tr><td>Private DNS, Mẫu DNS nhanh, Ẩn thanh Home, Tắt màn hình, USB Debugging</td><td>✅ Qua ADB+</td><td>✅ Đầy đủ</td></tr><tr><td>Chế độ mạng ST/+A, Hiệu năng mạng, Tự tắt Wi-Fi, Khóa 4G/5G</td><td>✅ Qua ADB+</td><td>✅ Đầy đủ</td></tr><tr><td>Chặn QC <code>/etc/hosts</code> (600k domain) &amp; Tắt IPv6 bộ phát</td><td>❌ Ẩn</td><td>✅ Đầy đủ</td></tr><tr><td>Bóp tốc độ / Chặn thiết bị Wi-Fi, đổi TTL, Ngắt sạc pin</td><td>❌ Ẩn</td><td>✅ Đầy đủ</td></tr><tr><td>Vá SMS 4 nhà mạng VN, V2Ray chia sẻ Hotspot, Script, Terminal</td><td>❌ Ẩn</td><td>✅ Đầy đủ</td></tr><tr><td>Nâng cấp từ Non-Root → Full Root ngay trong app (đếm ngược 5s)</td><td>✅ Có sẵn</td><td>—</td></tr></tbody></table>",
+        rebootTitleNonRoot: "✅ Đã cài Non-Root (ADB+) — Khởi động lại để ổn định!",
+        rebootDescNonRoot: "Chế độ <strong>Non-Root an toàn</strong> đã sẵn sàng (không bật SCRoot Lite). Đã cấp quyền <code>WRITE_SECURE_SETTINGS</code> bền vững sau reboot. Khi cần nâng cấp Root sau này, vào <strong>Tab Tweaks</strong> hoặc <strong>HDSD</strong> trong app.",
         postGuideTitle: "📖 Hướng dẫn sử dụng sau khi cài xong",
         pg0: "<strong>Khởi động lại (Reset) máy SCR01 ngay sau khi cài xong</strong> để hệ thống nạp đầy đủ quyền và dịch vụ nền ổn định nhất.",
         pg1: "<strong>SCRoot Lite đã tích hợp All-in-One trong SCR01 Manager</strong> (không cần cài rời). Mở app → chạm huy hiệu <strong>Root</strong> góc trên → bấm <strong>⚡ Kích hoạt / Tự sửa Root ngay</strong> (tự bật <code>Run at boot</code>, bỏ vá UI để boot nhanh). Sau đó vào <strong>KernelSU Next → Siêu người dùng → bật công tắc cho <code>SCR01 Manager</code></strong> đúng 1 lần duy nhất.",
@@ -516,6 +590,14 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
         rebootDescUninstall: "Restored stock MHSHome, cleaned up modules, and uninstalled SCR01 Manager. Restart your SCR01 now to finish.",
         btnRebootNow: "🔄 Reboot SCR01 Now",
         btnOpenScroot: "▶ Open SCR01 Manager",
+        modeNonRootTitle: "🟢 Non-Root (ADB+)",
+        modeNonRootDesc: "Safe, zero kernel tweaks. Grants WRITE_SECURE_SETTINGS for Private DNS, nav bar toggle, network perf… Hides Root-only cards.",
+        modeRootTitle: "⚡ Full Root (SCRoot Lite)",
+        modeRootDesc: "Unlocks 100% features (hosts AdBlock, Wi-Fi speed cap, TTL, battery bypass, VN SMS fix, V2Ray hotspot, Scripts…).",
+        cmpTitle: "⚖️ Feature Comparison: Non-Root (ADB+) vs Full Root",
+        cmpBody: "<table class='cmp-table'><thead><tr><th>Feature</th><th>🟢 Non-Root</th><th>⚡ Full Root</th></tr></thead><tbody><tr><td>6 themes, VI/EN, 14 fullscreen landscape desk modes</td><td>✅ Full</td><td>✅ Full</td></tr><tr><td>16 utilities, Web Admin, Photo Frame, SMS &amp; Telegram</td><td>✅ Full</td><td>✅ Full</td></tr><tr><td>Private DNS, DNS presets, hide nav bar, timeout, USB Debugging</td><td>✅ Via ADB+</td><td>✅ Full</td></tr><tr><td>ST/+A mode, network perf, auto Wi-Fi off, 4G/5G lock</td><td>✅ Via ADB+</td><td>✅ Full</td></tr><tr><td>Hosts AdBlock (600k domains) &amp; Disable hotspot IPv6</td><td>❌ Hidden</td><td>✅ Full</td></tr><tr><td>Wi-Fi speed cap / MAC block, TTL, Battery bypass</td><td>❌ Hidden</td><td>✅ Full</td></tr><tr><td>Vietnam SMS fix, V2Ray hotspot share, Scripts, Terminal</td><td>❌ Hidden</td><td>✅ Full</td></tr><tr><td>In-app Non-Root → Full Root upgrade (5s red countdown)</td><td>✅ Built-in</td><td>—</td></tr></tbody></table>",
+        rebootTitleNonRoot: "✅ Installed Non-Root (ADB+) — Reboot for stability!",
+        rebootDescNonRoot: "<strong>Safe Non-Root mode</strong> is active (SCRoot Lite disabled on boot). <code>WRITE_SECURE_SETTINGS</code> persists across reboots. Upgrade to Full Root anytime from <strong>Tweaks</strong> or <strong>Guide</strong> inside the app.",
         postGuideTitle: "📖 Post-Install Quick Guide",
         pg0: "<strong>Restart (reboot) your SCR01 right after installation finishes</strong> so all permissions and background services load cleanly.",
         pg1: "<strong>SCRoot Lite is built right into SCR01 Manager</strong> (no separate APK). Tap the <strong>Root</strong> badge → <strong>⚡ Activate / Repair Root</strong> (auto-enables <code>Run at boot</code>, skips UI patches for faster boot). Then open <strong>KernelSU Next → Superuser → enable <code>SCR01 Manager</code></strong> once.",
@@ -556,6 +638,8 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
       "appops set com.scr01.manager GET_USAGE_STATS allow",
       "appops set com.scr01.manager WRITE_SETTINGS allow",
       "appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow",
+      "pm grant com.scr01.manager android.permission.WRITE_SECURE_SETTINGS",
+      "pm grant com.scr01.manager android.permission.DUMP",
     ];
 
     const TARGET_MGR_CODE = 1;
@@ -564,11 +648,13 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
     let lang = "vi";
     let adb = null;
     let busy = false;
+    let selectedMode = "root"; // "non_root" | "root"
     let pkgFlags = {
       mgr: false,
       mgrCode: 0,
       mgrVer: "",
       mgrDebug: false,
+      appMode: "root",
       hasRoot: false,
       scroot: false,
       fossify: false,
@@ -579,6 +665,14 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
     const $ = (id) => document.getElementById(id);
     const t = (k) => (I18N[lang] && I18N[lang][k]) || k;
 
+    function setSelectedMode(mode) {
+      selectedMode = mode === "non_root" ? "non_root" : "root";
+      $("modeBtnNonRoot").classList.toggle("active", selectedMode === "non_root");
+      $("modeBtnRoot").classList.toggle("active", selectedMode === "root");
+    }
+    $("modeBtnNonRoot").addEventListener("click", () => setSelectedMode("non_root"));
+    $("modeBtnRoot").addEventListener("click", () => setSelectedMode("root"));
+
     function log(msg) {
       const box = $("logOut");
       box.textContent += `\n[${new Date().toLocaleTimeString()}] ${msg}`;
@@ -587,10 +681,19 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
 
     function showRebootPrompt(mode = "install") {
       rebootMode = mode;
-      const isUninstall = mode === "uninstall";
-      $("rebootTitleEl").textContent = t(isUninstall ? "rebootTitleUninstall" : "rebootTitle");
-      $("rebootDescEl").innerHTML = t(isUninstall ? "rebootDescUninstall" : "rebootDesc");
-      $("btnOpenScrootNow").style.display = isUninstall ? "none" : "";
+      if (mode === "uninstall") {
+        $("rebootTitleEl").textContent = t("rebootTitleUninstall");
+        $("rebootDescEl").innerHTML = t("rebootDescUninstall");
+        $("btnOpenScrootNow").style.display = "none";
+      } else if (mode === "non_root") {
+        $("rebootTitleEl").textContent = t("rebootTitleNonRoot");
+        $("rebootDescEl").innerHTML = t("rebootDescNonRoot");
+        $("btnOpenScrootNow").style.display = "";
+      } else {
+        $("rebootTitleEl").textContent = t("rebootTitle");
+        $("rebootDescEl").innerHTML = t("rebootDesc");
+        $("btnOpenScrootNow").style.display = "";
+      }
       $("rebootPrompt").classList.add("show");
     }
 
@@ -691,26 +794,33 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
 
     async function refreshInfo() {
       if (!adb) return;
-      const [model, androidVer, batt, pkgs, mgrDump, uidOut, homeOut] = await Promise.all([
+      const [model, androidVer, batt, pkgs, mgrDump, uidOut, homeOut, modeOut] = await Promise.all([
         shell("getprop ro.product.model"),
         shell("getprop ro.build.version.release"),
         shell("dumpsys battery"),
         shell("pm list packages"),
         shell("dumpsys package com.scr01.manager | grep -E 'versionCode=|versionName=|pkgFlags=' || true"),
         shell("su -c id 2>/dev/null || true"),
-        shell("cmd role get-role-holders android.app.role.HOME 2>/dev/null || cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME 2>/dev/null || true")
+        shell("cmd role get-role-holders android.app.role.HOME 2>/dev/null || cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME 2>/dev/null || true"),
+        shell("settings get secure scr01_app_mode 2>/dev/null || true")
       ]);
       const lv = (batt.match(/level:\s*(\d+)/i) || [])[1];
       const mgrVer = (mgrDump.match(/versionName=([^\s]+)/) || [])[1] || "";
       const mgrCode = parseInt((mgrDump.match(/versionCode=(\d+)/) || [])[1] || "0", 10);
       const mgrDebug = /DEBUGGABLE/i.test(mgrDump);
       const hasRoot = /uid=0\b/.test(uidOut);
+      const rawMode = (modeOut || "").trim().toLowerCase();
+      const appMode = rawMode === "non_root" ? "non_root" : "root";
+      if (rawMode === "non_root" || rawMode === "root") {
+        setSelectedMode(appMode);
+      }
       const isDefaultHome = /com\.scr01\.manager/.test(homeOut);
       pkgFlags = {
         mgr: pkgs.includes("package:com.scr01.manager"),
         mgrCode,
         mgrVer,
         mgrDebug,
+        appMode,
         hasRoot,
         scroot: pkgs.includes("package:com.scr01.scroot"),
         fossify: pkgs.includes("package:org.fossify.messages"),
@@ -725,11 +835,13 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
         : (lang === "vi" ? "Chưa cài" : "Not installed");
       const rootTag = pkgFlags.scroot
         ? (lang === "vi" ? "⚠ SCRoot rời (sẽ gỡ)" : "⚠ Legacy SCRoot")
-        : pkgFlags.hasRoot
-          ? "✅ Root OK"
-          : pkgFlags.mgr
-            ? (lang === "vi" ? "✅ Lite tích hợp" : "✅ Lite built-in")
-            : (lang === "vi" ? "○ Chưa cài" : "○ Not installed");
+        : appMode === "non_root"
+          ? "🟢 Non-Root • ADB+"
+          : pkgFlags.hasRoot
+            ? "✅ Root OK"
+            : pkgFlags.mgr
+              ? (lang === "vi" ? "✅ Lite tích hợp" : "✅ Lite built-in")
+              : (lang === "vi" ? "○ Chưa cài" : "○ Not installed");
       $("stComp").textContent = `${rootTag} • ${pkgFlags.fossify ? "✅" : "○"} Fossify`;
       $("optForceMgrRow").classList.toggle("show", pkgFlags.mgr && !pkgFlags.mgrDebug);
       updateInstallBtnLabel();
@@ -881,29 +993,37 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
           skippedItems.push("SCR01 Manager");
         }
 
-        setProg(50, lang === "vi" ? "Đang kiểm tra & cấp đủ quyền hệ thống..." : "Verifying & granting permissions...");
+        setProg(50, lang === "vi" ? "Đang kiểm tra & cấp đủ quyền hệ thống (ADB+)..." : "Verifying & granting permissions (ADB+)...");
         for (const c of PERMISSION_CMDS) {
           try { await shell(c); } catch (_) {}
         }
-
-        setProg(58, lang === "vi" ? "Đang gỡ SCRoot rời cũ (nếu có) & miễn tối ưu pin..." : "Removing legacy standalone SCRoot & whitelisting...");
-        if (pkgFlags.scroot) {
-          try {
-            await shell("pm uninstall com.scr01.scroot || true");
-            log("Removed standalone com.scr01.scroot (SCRoot Lite is now integrated in SCR01 Manager).");
-          } catch (_) {}
-        }
-        // Clean up legacy UI patch modules if Root is already active
         try {
-          await shell("su -c 'for m in scr01_overview_bridge scr01_scroot_menu; do if [ -f /data/adb/modules/$m/uninstall.sh ]; then sh /data/adb/modules/$m/uninstall.sh >/dev/null 2>&1 || true; fi; rm -rf /data/adb/modules/$m 2>/dev/null || true; done' 2>/dev/null || true");
+          await shell(`settings put secure scr01_app_mode ${selectedMode}`);
+          log(`Applied scr01_app_mode=${selectedMode}`);
         } catch (_) {}
-        // Allow integrated AutoRootReceiver inside SCR01 Manager to run at boot & exempt from Doze
-        for (const c of [
-          "cmd appops set com.scr01.manager RUN_IN_BACKGROUND allow || true",
-          "cmd appops set com.scr01.manager RUN_ANY_IN_BACKGROUND allow || true",
-          "dumpsys deviceidle whitelist +com.scr01.manager || true"
-        ]) {
-          try { await shell(c); } catch (_) {}
+
+        setProg(58, lang === "vi"
+          ? (selectedMode === "non_root" ? "Đang cấu hình chế độ Non-Root (an toàn)..." : "Đang gỡ SCRoot rời cũ (nếu có) & miễn tối ưu pin...")
+          : (selectedMode === "non_root" ? "Configuring safe Non-Root mode..." : "Removing legacy standalone SCRoot & whitelisting..."));
+        if (selectedMode === "root") {
+          if (pkgFlags.scroot) {
+            try {
+              await shell("pm uninstall com.scr01.scroot || true");
+              log("Removed standalone com.scr01.scroot (SCRoot Lite is now integrated in SCR01 Manager).");
+            } catch (_) {}
+          }
+          // Clean up legacy UI patch modules if Root is already active
+          try {
+            await shell("su -c 'for m in scr01_overview_bridge scr01_scroot_menu; do if [ -f /data/adb/modules/$m/uninstall.sh ]; then sh /data/adb/modules/$m/uninstall.sh >/dev/null 2>&1 || true; fi; rm -rf /data/adb/modules/$m 2>/dev/null || true; done' 2>/dev/null || true");
+          } catch (_) {}
+          // Allow integrated AutoRootReceiver inside SCR01 Manager to run at boot & exempt from Doze
+          for (const c of [
+            "cmd appops set com.scr01.manager RUN_IN_BACKGROUND allow || true",
+            "cmd appops set com.scr01.manager RUN_ANY_IN_BACKGROUND allow || true",
+            "dumpsys deviceidle whitelist +com.scr01.manager || true"
+          ]) {
+            try { await shell(c); } catch (_) {}
+          }
         }
 
         if (!pkgFlags.fossify) {
@@ -923,7 +1043,7 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
 
         await refreshInfo();
         $("postGuidePanel").open = true;
-        showRebootPrompt("install");
+        showRebootPrompt(selectedMode === "non_root" ? "non_root" : "install");
         if (pkgFlags.mgr && !pkgFlags.isDefaultHome) {
           const lp = $("launcherPrompt");
           lp.classList.add("show");
@@ -1016,6 +1136,7 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
         await shell("settings delete global policy_control || true");
         await shell("wm overscan reset || true");
         await shell("settings delete secure scr01_prefer_home || true");
+        await shell("settings delete secure scr01_app_mode || true");
         await shell("cmd role remove-role-holder --user 0 android.app.role.HOME com.scr01.manager || true");
         await shell("settings put secure enabled_accessibility_services '' || true");
 
@@ -1168,7 +1289,7 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
         ") else (",
         "  echo Fossify Messages already installed - skipped.",
         ")",
-        "echo [4/4] Granting permissions and whitelisting SCR01 Manager...",
+        "echo [4/4] Granting permissions (ADB+) and choosing mode...",
         "adb shell pm grant com.scr01.manager android.permission.READ_PHONE_STATE",
         "adb shell pm grant com.scr01.manager android.permission.ACCESS_FINE_LOCATION",
         "adb shell pm grant com.scr01.manager android.permission.ACCESS_COARSE_LOCATION",
@@ -1178,9 +1299,23 @@ adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow</pre>
         "adb shell appops set com.scr01.manager GET_USAGE_STATS allow",
         "adb shell appops set com.scr01.manager WRITE_SETTINGS allow",
         "adb shell appops set com.scr01.manager SYSTEM_ALERT_WINDOW allow",
-        "adb shell cmd appops set com.scr01.manager RUN_IN_BACKGROUND allow",
-        "adb shell cmd appops set com.scr01.manager RUN_ANY_IN_BACKGROUND allow",
-        "adb shell dumpsys deviceidle whitelist +com.scr01.manager",
+        "adb shell pm grant com.scr01.manager android.permission.WRITE_SECURE_SETTINGS",
+        "adb shell pm grant com.scr01.manager android.permission.DUMP",
+        "echo.",
+        "echo Chon che do cai dat:",
+        "echo   [1] Non-Root (ADB+, an toan, khong can thiep Kernel)",
+        "echo   [2] Full Root (SCRoot Lite tich hop All-in-One)",
+        "set /p APPMODE=Nhap 1 hoac 2 (mac dinh 2): ",
+        "if \"%APPMODE%\"==\"1\" (",
+        "  adb shell settings put secure scr01_app_mode non_root",
+        "  echo [OK] Da dat che do Non-Root (ADB+).",
+        ") else (",
+        "  adb shell settings put secure scr01_app_mode root",
+        "  adb shell cmd appops set com.scr01.manager RUN_IN_BACKGROUND allow",
+        "  adb shell cmd appops set com.scr01.manager RUN_ANY_IN_BACKGROUND allow",
+        "  adb shell dumpsys deviceidle whitelist +com.scr01.manager",
+        "  echo [OK] Da dat che do Full Root (SCRoot Lite).",
+        ")",
         "set /p SETHOME=Dat SCR01 Manager lam man hinh chinh (Launcher mac dinh)? (Y/N): ",
         "if /I \"%SETHOME%\"==\"Y\" (",
         "  adb shell cmd role set-bypassing-role-qualification true",
