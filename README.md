@@ -41,7 +41,7 @@ Chỉ cần cài **1 file APK duy nhất** là có đủ:
 * **Cầu nối `scr01_manager_boot`** — Tự sinh khi có Root để chạy toàn bộ script trong `/data/adb/service.d/` sau mỗi lần kích hoạt Root.
 * **Lõi Root `SCRoot Lite` tích hợp All-in-One** *(dựa trên [hackintoanetwork/SCRoot](https://github.com/hackintoanetwork/SCRoot), PolyForm Noncommercial 1.0.0 + KernelSU-Next GPL)* — **Miễn phí 100%, phi thương mại**. Chạy Root ngay trong `SCR01 Manager`, tự bật `Run at boot`, tự thử lại khi bị chặn preflight an toàn, tự khởi động lại nếu Root lỗi một phần, và bỏ vá UI `MHSHome`/Recents giúp boot nhanh & giữ 2 nút điều hướng căn đều gốc.
 * **Module `SCR01-SMS-Receive v0.1.2`** *(MIT License © 2026 Aaron / Earrmouth)* — Đã đóng gói sẵn (~40 KB) và tự cài offline vào `/data/adb/modules/scr01_sms_receive/` ngay khi máy có Root, không cần tải rời hay flash thủ công.
-* **Bộ đồng bộ SMS nội bộ cho cả 4 nhà mạng Việt Nam:** Hỗ trợ tự động **VinaPhone (`45202`)**, **Viettel (`45204`)**, **MobiFone (`45201`)**, **Vietnamobile (`45205`)** và tự phát hiện đổi SIM để Rollback an toàn (không ghi đè phân vùng `/prism` hay `/system`).
+* **Bộ đồng bộ SMS nội bộ cho cả 4 nhà mạng Việt Nam:** Hỗ trợ tự động **VinaPhone**, **Viettel**, **MobiFone**, **Vietnamobile** và tự phát hiện đổi SIM để Rollback an toàn (không ghi đè phân vùng `/prism` hay `/system`).
 
 #### 📦 1 ứng dụng phụ trợ tự động cài kèm qua WebUSB
 | Ứng dụng | Vai trò | Link tải chính thức | Cách cài nhanh |
@@ -148,7 +148,7 @@ adb shell am start -n com.scr01.manager/.MainActivity
 * **WebUSB báo `Unable to claim interface` trên Windows:** Tiến trình `adb.exe` hoặc Android Studio / scrcpy đang giữ cổng USB. Chạy `adb kill-server` trong Command Prompt / PowerShell rồi bấm **Kết nối SCR01** lại.
 * **Trang cài Online không hiện thiết bị:** Kiểm tra đã bật **USB Debugging** chưa, thử **cáp USB khác** (có dây truyền dữ liệu, không phải cáp chỉ sạc), và mở bằng **Chrome / Edge / Brave**. Nếu driver Samsung cũ vẫn chặn, hãy dùng **Cách 2 (cài thủ công bằng `.bat` / ADB)**.
 * **Mới khởi động lại máy chưa thấy Root OK:** Lõi `SCRoot Lite` tích hợp sẵn cần ~15–25 giây sau khi boot để kích hoạt Root. Chờ một chút hoặc chạm huy hiệu **Root** ngay trong `SCR01 Manager` để xem tiến trình / bấm **⚡ Kích hoạt / Tự sửa Root ngay**.
-* **Đổi SIM khác nhà mạng bị lỗi gửi/nhận SMS:** Vào **Tab Tin nhắn**, app tự phát hiện lệch SIM và chạy cập nhật cấu hình SMS kèm thanh `%` tiến trình. Nếu máy yêu cầu khởi động lại 1 lần để làm mới bộ đệm IMS, hãy khởi động lại rồi chờ 1–2 phút.
+* **Đổi SIM khác nhà mạng bị lỗi gửi/nhận SMS:** Vào **Tab Tin nhắn**, app tự phát hiện lệch SIM và chạy đặt lại cấu hình SMS kèm thanh `%` tiến trình, sau đó hiện popup yêu cầu khởi động lại 1 lần rồi chờ 1–2 phút để đồng bộ mạng mới.
 * **iPhone chặn quảng cáo kém hơn Android:** Bật công tắc **`Tắt IPv6`** trong mục Chặn quảng cáo (Tab Tweaks) để chỉ cấp IPv4 qua bộ phát.
 * **2 nút điều hướng dưới đáy bị lệch sang phải:** Do module `scr01_overview_bridge` của SCRoot đổi layout thành 3 nút rồi ẩn nút đa nhiệm. Để về **2 nút Home/Back căn đều y như zin SCR01**, tạo file `/data/adb/modules/scr01_overview_bridge/disable` và chạy `/data/adb/modules/scr01_overview_bridge/uninstall.sh` (hoặc tắt module đó trong KernelSU-Next rồi reboot).
 * **Không được tắt/gỡ `MHSHome`:** `MHSHome` quản lý dịch vụ nền 5G/Hotspot của SCR01; gỡ nhầm có thể mất Wi-Fi/sóng.
@@ -176,7 +176,7 @@ adb shell am start -n com.scr01.manager/.MainActivity
 * **Integrated `SCRoot Lite`** *(based on [hackintoanetwork/SCRoot](https://github.com/hackintoanetwork/SCRoot), PolyForm Noncommercial 1.0.0 + KernelSU-Next GPL — 100% free & noncommercial)* with auto-retry on safe preflight blocks, auto-reboot recovery on partial root, auto-enabled `Run at boot`, and stock 2-button nav kept intact.
 * **`scr01_manager_boot` runner** — auto-created when Root is available so `/data/adb/service.d/*.sh` runs after every boot.
 * **`SCR01-SMS-Receive v0.1.2`** *(MIT License © 2026 Aaron / Earrmouth)* — bundled inside APK assets (~40 KB) and auto-extracted to `/data/adb/modules/scr01_sms_receive/` offline when Root is active.
-* **4-carrier Vietnam SMS Engine** (VinaPhone `45202`, Viettel `45204`, MobiFone `45201`, Vietnamobile `45205`) compiled internally with automatic SIM-swap rollback & Tab-SMS-only mandatory reboot guard (zero permanent `/prism` or `/system` edits).
+* **4-carrier Vietnam SMS Engine** (VinaPhone, Viettel, MobiFone, Vietnamobile) compiled internally with automatic SIM-swap rollback & Tab-SMS-only mandatory reboot guard (zero permanent `/prism` or `/system` edits).
 
 #### 📦 Auto-Installed Companion App
 | App | Role | Official Download |
