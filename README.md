@@ -9,7 +9,7 @@
 
 - **🌐 Cài đặt Online 1 chạm (khuyên dùng / recommended):** **[https://ahkhoa.github.io/scr-manager/](https://ahkhoa.github.io/scr-manager/)** *(chỉ cần bật USB Debugging, cắm cáp và bấm cài ngay trên Chrome/Edge/Brave — không cần cài ADB)*
 - **📥 Tải file APK trực tiếp / Direct APK:** **[GitHub Releases](https://github.com/ahkhoa/scr-manager/releases/latest)** (`SCR01-Manager-latest.apk`)
-- **⚡ All-in-One:** Đóng gói sẵn toàn bộ **6 script lõi**, cầu nối tự chạy khi khởi động, **lõi Root `SCRoot Lite`** *(© 2026 hackintoanetwork • PolyForm Noncommercial 1.0.0)*, **module nền `SCR01-SMS-Receive v0.1.2` (MIT)** và bản vá IMS cho **4 nhà mạng Việt Nam** ngay bên trong APK.
+- **⚡ All-in-One:** Đóng gói sẵn toàn bộ **5 script hệ thống lõi**, cầu nối tự chạy khi khởi động, **lõi Root `SCRoot Lite`** *(© 2026 hackintoanetwork • PolyForm Noncommercial 1.0.0)*, **module nền `SCR01-SMS-Receive v0.1.2` (MIT)** và bộ đồng bộ SMS nội bộ cho **4 nhà mạng Việt Nam** ngay bên trong APK.
 - **🌐 Song ngữ / Bilingual:** Chuyển đổi trực tiếp giữa **Tiếng Việt** và **English** trong ứng dụng và ngay trên trang cài Online.
 
 ---
@@ -32,21 +32,16 @@
 
 #### ✅ Đã tích hợp sẵn 100% bên trong `SCR01-Manager-latest.apk`
 Chỉ cần cài **1 file APK duy nhất** là có đủ:
-* **6 script hệ thống lõi** (tự bảo vệ chống xóa nhầm, có nút khôi phục mặc định):
+* **5 script hệ thống lõi** (tự bảo vệ chống xóa nhầm, có nút khôi phục mặc định):
   1. `scr01_system_boot.sh` — Tự sửa lỗi bắt Wi-Fi client (`wpa_supplicant`) + chờ module khởi động + daemon khóa nút Home 0% CPU.
-  2. `scr01_sms_vn.sh` — Tự vá IMS SMS 4 nhà mạng VN + phát hiện lệch SIM tự rollback.
-  3. `set_ttl.sh` — Đổi TTL IPv4/IPv6 (Kernel + `iptables`/`ip6tables mangle`).
-  4. `auto_5ghz.sh` — Tự chuyển phát Wi-Fi 5 GHz sau khi khởi động.
-  5. `adblock_hosts.sh` — Chặn quảng cáo dual-stack IPv4/IPv6.
-  6. `auto_vpn.sh` — Tự khởi động lại VPN / Proxy sau reboot.
+  2. `set_ttl.sh` — Đổi TTL IPv4/IPv6 (Kernel + `iptables`/`ip6tables mangle`).
+  3. `auto_5ghz.sh` — Tự chuyển phát Wi-Fi 5 GHz sau khi khởi động.
+  4. `adblock_hosts.sh` — Chặn quảng cáo dual-stack IPv4/IPv6.
+  5. `auto_vpn.sh` — Tự khởi động lại VPN / Proxy sau reboot.
 * **Cầu nối `scr01_manager_boot`** — Tự sinh khi có Root để chạy toàn bộ script trong `/data/adb/service.d/` sau mỗi lần kích hoạt Root.
 * **Lõi Root `SCRoot Lite` tích hợp All-in-One** *(dựa trên [hackintoanetwork/SCRoot](https://github.com/hackintoanetwork/SCRoot), PolyForm Noncommercial 1.0.0 + KernelSU-Next GPL)* — **Miễn phí 100%, phi thương mại**. Chạy Root ngay trong `SCR01 Manager`, tự bật `Run at boot`, tự thử lại khi bị chặn preflight an toàn, tự khởi động lại nếu Root lỗi một phần, và bỏ vá UI `MHSHome`/Recents giúp boot nhanh & giữ 2 nút điều hướng căn đều gốc.
 * **Module `SCR01-SMS-Receive v0.1.2`** *(MIT License © 2026 Aaron / Earrmouth)* — Đã đóng gói sẵn (~40 KB) và tự cài offline vào `/data/adb/modules/scr01_sms_receive/` ngay khi máy có Root, không cần tải rời hay flash thủ công.
-* **Lớp vá IMS SMS cho cả 4 nhà mạng Việt Nam:**
-  * **VinaPhone (`45202`)** — Dùng IMS gốc của máy + đảm bảo bật `volte` & `smsip`.
-  * **Viettel (`45204`)** — Bind-mount `imsupdate.json` (không ghi đè `/prism`).
-  * **MobiFone (`45201`)** — Bind-mount `mnomap_update` + `imsprofile_update` + `imsswitch_update`.
-  * **Vietnamobile (`45205`)** — Bind-mount `imsprofile_update` + `imsswitch_update`.
+* **Bộ đồng bộ SMS nội bộ cho cả 4 nhà mạng Việt Nam:** Hỗ trợ tự động **VinaPhone (`45202`)**, **Viettel (`45204`)**, **MobiFone (`45201`)**, **Vietnamobile (`45205`)** và tự phát hiện đổi SIM để Rollback an toàn (không ghi đè phân vùng `/prism` hay `/system`).
 
 #### 📦 1 ứng dụng phụ trợ tự động cài kèm qua WebUSB
 | Ứng dụng | Vai trò | Link tải chính thức | Cách cài nhanh |
@@ -129,7 +124,7 @@ adb shell am start -n com.scr01.manager/.MainActivity
   * **7 công cụ mạng:** Proxy & Đổi IP 5G, Radar dò sóng, Tự cứu mạng & Chống nóng, Đo tốc độ, Ping Game VN, Tính thời gian tải file, Truyền File LAN (Mini AirDrop 5 GHz).
   * **Hệ thống:** Set TTL (`64 / 65 / 128` hoặc tự nhập), Auto 5 GHz, cài nhanh APN 6 nhà mạng VN, USB Tethering/Debugging, ServiceMode, Terminal, tự sửa Wi-Fi sau Root và Quản lý Script.
 * **💬 Tab 3 — Tin nhắn & SMS Việt Nam:**
-  * **Tự sửa lỗi SMS 4 nhà mạng VN** (VinaPhone, Viettel, MobiFone, Vietnamobile) với màn hình `%` tiến trình riêng trên tab Tin nhắn khi đổi SIM (các tab khác vẫn dùng bình thường).
+  * **Tự sửa lỗi SMS 4 nhà mạng VN** (VinaPhone, Viettel, MobiFone, Vietnamobile) với màn hình `%` tiến trình riêng trên tab Tin nhắn; sau khi chạy Rollback đổi SIM xong sẽ hiện popup bắt buộc khởi động lại riêng trên tab Tin nhắn (các tab khác vẫn dùng bình thường).
   * Nút mở nhanh **Fossify Messages** *(nếu chưa cài sẽ hiện hướng dẫn & link tải GitHub)*.
   * Nút **`Lịch sử gửi`** & nút **`📖 Hướng dẫn`** mở popup tức thì (không chặn giao diện chờ Root).
   * Tự động chuyển tiếp SMS/OTP và cảnh báo Pin yếu / Quá nhiệt về **Telegram Bot**.
@@ -177,11 +172,11 @@ adb shell am start -n com.scr01.manager/.MainActivity
 ### 1. All-in-One Checklist: Bundled vs External Companion Apps
 
 #### ✅ Bundled Inside `SCR01-Manager-latest.apk`
-* **6 protected core scripts** (`scr01_system_boot.sh`, `scr01_sms_vn.sh`, `set_ttl.sh`, `auto_5ghz.sh`, `adblock_hosts.sh`, `auto_vpn.sh`).
+* **5 protected core scripts** (`scr01_system_boot.sh`, `set_ttl.sh`, `auto_5ghz.sh`, `adblock_hosts.sh`, `auto_vpn.sh`).
 * **Integrated `SCRoot Lite`** *(based on [hackintoanetwork/SCRoot](https://github.com/hackintoanetwork/SCRoot), PolyForm Noncommercial 1.0.0 + KernelSU-Next GPL — 100% free & noncommercial)* with auto-retry on safe preflight blocks, auto-reboot recovery on partial root, auto-enabled `Run at boot`, and stock 2-button nav kept intact.
 * **`scr01_manager_boot` runner** — auto-created when Root is available so `/data/adb/service.d/*.sh` runs after every boot.
 * **`SCR01-SMS-Receive v0.1.2`** *(MIT License © 2026 Aaron / Earrmouth)* — bundled inside APK assets (~40 KB) and auto-extracted to `/data/adb/modules/scr01_sms_receive/` offline when Root is active.
-* **4-carrier Vietnam IMS Auto-Fix** (VinaPhone `45202`, Viettel `45204`, MobiFone `45201`, Vietnamobile `45205`) using systemless bind-mounts (zero `/prism` or `/system` permanent edits).
+* **4-carrier Vietnam SMS Engine** (VinaPhone `45202`, Viettel `45204`, MobiFone `45201`, Vietnamobile `45205`) compiled internally with automatic SIM-swap rollback & Tab-SMS-only mandatory reboot guard (zero permanent `/prism` or `/system` edits).
 
 #### 📦 Auto-Installed Companion App
 | App | Role | Official Download |
